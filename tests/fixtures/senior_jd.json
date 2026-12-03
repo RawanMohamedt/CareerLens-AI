@@ -1,0 +1,13 @@
+{
+  "job_title": "Senior UI/UX Designer",
+  "seniority_level": "Senior",
+  "required_skills": ["Figma", "Design Systems", "Prototyping", "User Research", "Accessibility (WCAG)"],
+  "preferred_skills": ["HTML", "Motion Design"],
+  "responsibilities": [
+    "Lead the design of end to end product experiences",
+    "Run usability testing sessions with users",
+    "Build and maintain the design system in Figma"
+  ],
+  "experience_requirements": ["5+ years of product design experience"],
+  "education_requirements": ["Bachelor degree in Computer Science or a related field"]
+}
