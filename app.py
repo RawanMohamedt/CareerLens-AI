@@ -9,6 +9,8 @@ from pathlib import Path
 
 import streamlit as st
 
+import ui
+
 OUTPUT_DIR = Path("outputs")
 LOG_FILE = Path("careerlens.log")
 UPLOAD_TYPES = ["pdf", "docx", "txt"]
@@ -23,7 +25,7 @@ SPECIALTIES = [
     "أخرى",
 ]
 
-st.set_page_config(page_title="CareerLens", page_icon="📄", layout="wide")
+st.set_page_config(page_title="CareerLens", page_icon="📄", layout="centered")
 
 
 # =====================================================
@@ -56,64 +58,7 @@ log = get_logger()
 # 1. Style
 # =====================================================
 
-st.markdown(
-    """
-    <style>
-    .stApp {
-        direction: rtl;
-        background: #f7f9fc;
-    }
-
-    .stApp h1,
-    .stApp h2,
-    .stApp h3,
-    .stApp p,
-    .stApp label {
-        text-align: right;
-    }
-
-    .cl-hero {
-        background: linear-gradient(135deg, #0f766e, #1e3a8a);
-        color: #ffffff;
-        padding: 24px 28px;
-        border-radius: 16px;
-        margin-bottom: 16px;
-    }
-
-    .cl-hero h1 {
-        color: #ffffff;
-        margin: 0;
-        font-size: 2rem;
-    }
-
-    .cl-hero p {
-        color: #dbeafe;
-        margin: 6px 0 0 0;
-    }
-
-    .cl-chip {
-        display: inline-block;
-        padding: 4px 12px;
-        margin: 3px;
-        border-radius: 999px;
-        background: #e0f2fe;
-        color: #075985;
-        font-size: 14px;
-    }
-
-    .cl-chip-ok {
-        background: #dcfce7;
-        color: #166534;
-    }
-
-    .cl-chip-missing {
-        background: #fee2e2;
-        color: #991b1b;
-    }
-    </style>
-    """,
-    unsafe_allow_html=True,
-)
+st.markdown(f"<style>{ui.CSS}</style>", unsafe_allow_html=True)
 
 
 # =====================================================
@@ -304,19 +249,6 @@ def handle_submit(cv_file, job_file, job_text: str) -> None:
 # 6. Display helpers
 # =====================================================
 
-def chips(items, css_class: str = "cl-chip") -> str:
-
-    if not items:
-        return "—"
-
-    return "".join(
-        f'<span class="{css_class}">'
-        f'{html.escape(str(item))}'
-        f'</span>'
-        for item in items
-    )
-
-
 def show_cv_details(result: dict) -> None:
 
     if result.get("ai_extraction_status") == "success":
@@ -326,21 +258,6 @@ def show_cv_details(result: dict) -> None:
             "فشل الاستخراج بالذكاء الاصطناعي: "
             f"{result.get('ai_extraction_error')}"
         )
-
-    contact = result.get("contact_info") or {}
-
-    cols = st.columns(4)
-
-    cols[0].metric("Email", contact.get("email") or "—")
-    cols[1].metric("Phone", contact.get("phone") or "—")
-    cols[2].metric(
-        "LinkedIn",
-        "✓" if contact.get("linkedin") else "—"
-    )
-    cols[3].metric(
-        "GitHub",
-        "✓" if contact.get("github") else "—"
-    )
 
     ai = result["ai_extracted_info"]
 
@@ -399,7 +316,7 @@ def show_cv_details(result: dict) -> None:
             for line in project.get("description", []):
                 st.markdown(f"- {line}")
 
-            st.divider()
+            st.write("")
 
     with tab_skills:
 
@@ -437,17 +354,18 @@ def render_cv_summary(cv_result: dict) -> None:
 
     ai = cv_result["ai_extracted_info"]
 
-    st.markdown(
-        f"### {html.escape(ai.get('candidate_name') or '—')}"
-    )
+    with st.container(border=True):
+        st.markdown(
+            ui.candidate_html(
+                ai.get("candidate_name"),
+                ai.get("suggested_specialty"),
+                cv_result.get("contact_info") or {},
+            ),
+            unsafe_allow_html=True,
+        )
 
-    st.caption(
-        "التخصص المقترح من النظام: "
-        f"{ai.get('suggested_specialty') or '—'}"
-    )
-
-    with st.expander("تفاصيل السيرة الذاتية"):
-        show_cv_details(cv_result)
+        with st.expander("تفاصيل السيرة الذاتية"):
+            show_cv_details(cv_result)
 
 
 def save_specialty(
@@ -488,7 +406,7 @@ def render_specialty_confirmation(analysis: dict) -> None:
 
     confirmed = st.session_state.get("confirmed_specialty")
 
-    st.markdown("### تأكيد التخصص")
+    st.markdown(ui.section_html("تأكيد التخصص"), unsafe_allow_html=True)
 
     if confirmed:
 
@@ -565,89 +483,70 @@ def render_match(
     else:
         status_label = status or "غير محدد"
 
-    st.markdown("### نتيجة المطابقة")
-
-    st.caption(
-        f"الوظيفة: {job.get('job_title') or '—'}"
-    )
-
-    c1, c2 = st.columns(2)
-
-    c1.metric(
-        "نسبة التقارب",
-        f"{score_value:.1f}%"
-    )
-
-    c2.metric(
-        "الحالة",
-        status_label
-    )
-
-    st.progress(
-        min(max(score_value / 100, 0.0), 1.0)
-    )
-
-    # Read skills using the actual structure returned
-    # by matching_engine.py
-
     breakdown = match.get("breakdown") or {}
-
     skills_result = breakdown.get("skills") or {}
-
-    matched_names = skills_result.get(
-        "matched_required_skills",
-        []
-    )
-
-    review_names = skills_result.get(
-        "review_required_skills",
-        []
-    )
-
-    missing_names = skills_result.get(
-        "missing_required_skills",
-        []
-    )
-
-    st.markdown("**المهارات المتطابقة**")
+    resp_result = breakdown.get("responsibilities") or {}
 
     st.markdown(
-        chips(
-            matched_names,
-            "cl-chip cl-chip-ok"
+        ui.section_html("نتيجة المطابقة"),
+        unsafe_allow_html=True,
+    )
+
+    st.markdown(
+        ui.overview_html(
+            score_value,
+            job.get("job_title"),
+            status_label,
+            "النسبة النهائية مجموع أربع درجات فرعية بأوزان مختلفة، "
+            "كل واحدة موضحة تحت عشان تعرفي القوة والضعف فين.",
         ),
-        unsafe_allow_html=True
-    )
-
-    st.markdown("**المهارات التي تحتاج مراجعة**")
-
-    st.markdown(
-        chips(review_names),
-        unsafe_allow_html=True
-    )
-
-    st.markdown("**المهارات الناقصة**")
-
-    st.markdown(
-        chips(
-            missing_names,
-            "cl-chip cl-chip-missing"
-        ),
-        unsafe_allow_html=True
+        unsafe_allow_html=True,
     )
 
     if match.get("seniority_warning"):
-        st.warning(match["seniority_warning"])
+        st.markdown(
+            ui.alert_html(match["seniority_warning"]),
+            unsafe_allow_html=True,
+        )
 
-    st.markdown("### الخطوة الجاية")
+    st.markdown(
+        ui.section_html("الدرجات التفصيلية", "كل درجة بوزنها في النتيجة"),
+        unsafe_allow_html=True,
+    )
+    st.markdown(ui.subscores_html(match), unsafe_allow_html=True)
+
+    st.markdown(
+        ui.section_html("مطابقة المهارات المطلوبة"),
+        unsafe_allow_html=True,
+    )
+    st.markdown(
+        ui.skills_html(
+            skills_result.get("matched_required_skills", []),
+            skills_result.get("review_required_skills", []),
+            skills_result.get("missing_required_skills", []),
+        ),
+        unsafe_allow_html=True,
+    )
+
+    resp_rows = ui.responsibilities_html(resp_result)
+
+    if resp_rows:
+        with st.expander("تفاصيل مطابقة المسؤوليات"):
+            st.markdown(resp_rows, unsafe_allow_html=True)
+
+    st.markdown(
+        ui.section_html("الخطوة الجاية", "مصادر تقفل الفجوة"),
+        unsafe_allow_html=True,
+    )
 
     if not advisor:
         st.info("لا توجد توصيات متاحة حاليًا.")
         return
 
     if advisor.get("type") == "encouragement":
-        st.success(
-            advisor.get("message", "أداء جيد!")
+        st.markdown(
+            f'<div class="cl-success">{html.escape(advisor.get("message", "أداء جيد!"))}</div>',
+            unsafe_allow_html=True,
         )
         return
 
@@ -658,66 +557,68 @@ def render_match(
         return
 
     for item in links:
-
-        with st.container(border=True):
-
-            st.markdown(
-                f"**{html.escape(str(item.get('skill', '—')))}**"
-            )
-
-            if item.get("explanation"):
-                st.caption(item["explanation"])
-
-            if item.get("name") and item.get("url"):
-                st.markdown(
-                    f"[{item['name']}]({item['url']})"
-                )
+        st.markdown(
+            ui.resource_html(
+                item.get("skill"),
+                item.get("explanation"),
+                item.get("name"),
+                item.get("url"),
+            ),
+            unsafe_allow_html=True,
+        )
 
 
 # =====================================================
 # 8. Page
 # =====================================================
 
-st.markdown(
-    """
-    <div class="cl-hero">
-        <h1>CareerLens</h1>
-        <p>
-            ارفعي السيرة الذاتية والوظيفة،
-            واطّلعي على نسبة التقارب والخطوات اللي تقفل الفجوة
-        </p>
-    </div>
-    """,
-    unsafe_allow_html=True,
-)
+st.markdown(ui.hero_html(), unsafe_allow_html=True)
 
-st.markdown("### 1. السيرة الذاتية")
+col_cv, col_job = st.columns(2, gap="medium")
 
-cv_file = st.file_uploader(
-    "ارفعي ملف السيرة الذاتية",
-    type=UPLOAD_TYPES,
-    key="cv_upload"
-)
+with col_cv:
+    with st.container(border=True):
+        st.markdown(
+            ui.card_title_html(
+                "1", "السيرة الذاتية", "PDF أو DOCX أو TXT"
+            ),
+            unsafe_allow_html=True,
+        )
 
-st.markdown("### 2. الوظيفة")
+        cv_file = st.file_uploader(
+            "ارفعي ملف السيرة الذاتية",
+            type=UPLOAD_TYPES,
+            key="cv_upload",
+            label_visibility="collapsed",
+        )
 
-job_file = st.file_uploader(
-    "ارفعي ملف الوظيفة (اختياري)",
-    type=UPLOAD_TYPES,
-    key="job_upload"
-)
+with col_job:
+    with st.container(border=True):
+        st.markdown(
+            ui.card_title_html(
+                "2", "الوظيفة", "ارفعي ملف أو الصقي النص"
+            ),
+            unsafe_allow_html=True,
+        )
 
-job_text = st.text_area(
-    "أو الصقي نص الوظيفة هنا",
-    height=160,
-    key="job_text"
-)
+        job_file = st.file_uploader(
+            "ارفعي ملف الوظيفة (اختياري)",
+            type=UPLOAD_TYPES,
+            key="job_upload",
+            label_visibility="collapsed",
+        )
 
-st.caption(
-    "لو رفعتي ملف للوظيفة، هيتاخد بدل النص."
-)
+        job_text = st.text_area(
+            "أو الصقي نص الوظيفة هنا",
+            height=120,
+            key="job_text",
+            placeholder="أو الصقي نص الوصف الوظيفي هنا...",
+            label_visibility="collapsed",
+        )
 
-if st.button("حلل وقارن", type="primary"):
+        st.caption("لو رفعتي ملف للوظيفة، هيتاخد بدل النص.")
+
+if st.button("حلل وقارن", type="primary", use_container_width=True):
     handle_submit(
         cv_file,
         job_file,
@@ -728,15 +629,15 @@ analysis = st.session_state.get("analysis")
 
 if analysis:
 
-    st.divider()
+    st.write("")
 
     render_cv_summary(analysis["cv"])
 
-    st.divider()
+    st.write("")
 
     render_specialty_confirmation(analysis)
 
-    st.divider()
+    st.write("")
 
     render_match(
         analysis["match"],
