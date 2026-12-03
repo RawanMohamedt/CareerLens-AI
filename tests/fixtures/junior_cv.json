@@ -1,0 +1,29 @@
+{
+  "cleaned_text": "Junior UI/UX designer. Figma, wireframing, prototyping, user research. Internship at Pixel Studio.",
+  "ai_extracted_info": {
+    "skills": ["Figma", "Wireframing", "Prototyping", "User Research", "HTML", "CSS"],
+    "education": [
+      {"degree": "Bachelor of Computer Science", "institution": "Cairo University", "dates": "2024 - 2028", "grade": null}
+    ],
+    "experience": [
+      {
+        "title": "UI/UX Design Intern",
+        "company": "Pixel Studio",
+        "dates": "Jun 2025 - Aug 2025",
+        "description": [
+          "Designed mobile app screens in Figma",
+          "Ran usability testing sessions with five users"
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "name": "CareerLens",
+        "description": [
+          "Built a Streamlit app that matches resumes to job descriptions",
+          "Designed the Arabic RTL interface"
+        ]
+      }
+    ]
+  }
+}

@@ -1,4 +1,6 @@
 import re
+from datetime import date
+
 import numpy as np
 
 try:
@@ -15,11 +17,12 @@ MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
 
 ACCEPTANCE_THRESHOLD = 85
 
+# Weight of each axis in the overall score (they add up to 100).
 WEIGHTS = {
-    "required_skills": 60,
+    "skills": 45,
     "responsibilities": 25,
-    "experience": 10,
-    "education": 5,
+    "experience": 20,
+    "education": 10,
 }
 
 SKILL_MATCH_THRESHOLD = 0.72
@@ -139,6 +142,165 @@ def contains_phrase(text, phrase):
         return bool(re.search(pattern_js, t_no_dot))
 
     return False
+
+
+
+# ===================================================
+# 2b. Input Contract: job requirements and CV experience
+# ===================================================
+
+_YEARS_RANGE = re.compile(r"(\d+(?:\.\d+)?)\s*(?:-|\u2013|to)\s*(\d+(?:\.\d+)?)\s*\+?\s*(?:years?|yrs?)", re.I)
+_YEARS_SINGLE = re.compile(r"(\d+(?:\.\d+)?)\s*\+?\s*(?:years?|yrs?)", re.I)
+
+
+def parse_required_years(value):
+    """
+    Turn experience requirements into one number: the minimum years asked for.
+
+    "5+ years" -> 5, "3 years of design experience" -> 3, "0-2 years" -> 0,
+    ["2+ years in UX", "5 years overall"] -> 5 (the largest minimum).
+    A plain number is returned as is. Nothing parseable -> 0.
+    """
+    if value is None:
+        return 0.0
+    if isinstance(value, (int, float)):
+        return float(value)
+
+    best = 0.0
+    for item in to_list(value):
+        if isinstance(item, (int, float)):
+            best = max(best, float(item))
+            continue
+        text = str(item)
+        range_match = _YEARS_RANGE.search(text)
+        if range_match:
+            best = max(best, float(range_match.group(1)))
+            continue
+        single = _YEARS_SINGLE.search(text)
+        if single:
+            best = max(best, float(single.group(1)))
+    return best
+
+
+def normalize_job_requirements(job_data):
+    """
+    Map the job analyzer output onto the keys the matching engine reads.
+
+    The analyzer returns preferred_skills and experience_requirements; the engine
+    reads optional_skills and required_experience_years. Keys that already use the
+    engine names win, so already-normalized input passes through unchanged.
+    """
+    job = dict(job_data or {})
+
+    if not job.get("optional_skills"):
+        job["optional_skills"] = to_list(job.get("preferred_skills"))
+
+    if not job.get("required_experience_years"):
+        job["required_experience_years"] = parse_required_years(
+            job.get("experience_requirements")
+        )
+
+    return job
+
+
+_MONTHS = {
+    "jan": 1, "feb": 2, "mar": 3, "apr": 4, "may": 5, "jun": 6,
+    "jul": 7, "aug": 8, "sep": 9, "oct": 10, "nov": 11, "dec": 12,
+}
+_PRESENT_WORDS = ("present", "current", "now", "ongoing", "to date", "till date")
+_DATE_TOKEN = re.compile(
+    r"(?:(?P<mon>jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s*,?\s*)?(?P<y1>(?:19|20)\d{2})"
+    r"|(?P<m2>\d{1,2})\s*[/.\-]\s*(?P<y2>(?:19|20)\d{2})",
+    re.I,
+)
+
+
+def _month_index(year, month):
+    return year * 12 + (month - 1)
+
+
+def parse_date_range(text, today=None):
+    """Return (start, end) as month indexes from a range like 'Jan 2022 - Present', or None."""
+    if not text:
+        return None
+    today = today or date.today()
+    raw = str(text)
+    low = raw.lower()
+
+    points = []
+    for m in _DATE_TOKEN.finditer(raw):
+        if m.group("y1"):
+            month = _MONTHS.get((m.group("mon") or "jan").lower()[:3], 1)
+            points.append(_month_index(int(m.group("y1")), month))
+        else:
+            month = int(m.group("m2"))
+            if 1 <= month <= 12:
+                points.append(_month_index(int(m.group("y2")), month))
+
+    is_open = any(word in low for word in _PRESENT_WORDS)
+    now_idx = _month_index(today.year, today.month)
+
+    if is_open and points:
+        return points[0], now_idx
+    if len(points) >= 2:
+        start, end = points[0], points[1]
+        return (start, end) if end >= start else None
+    if len(points) == 1:
+        # A single year such as "2023" counts as that year only.
+        return points[0], points[0] + 12
+    return None
+
+
+def compute_experience_years(experience_items, today=None):
+    """
+    Total years of work experience from experience[].dates.
+    Overlapping periods are merged so parallel jobs are not double counted.
+    """
+    ranges = []
+    for item in to_list(experience_items):
+        dates = item.get("dates") if isinstance(item, dict) else None
+        parsed = parse_date_range(dates, today=today)
+        if parsed:
+            ranges.append(parsed)
+
+    if not ranges:
+        return 0.0
+
+    ranges.sort()
+    merged = [list(ranges[0])]
+    for start, end in ranges[1:]:
+        if start <= merged[-1][1]:
+            merged[-1][1] = max(merged[-1][1], end)
+        else:
+            merged.append([start, end])
+
+    months = sum(end - start for start, end in merged)
+    return round(months / 12.0, 1)
+
+
+def expand_entry_texts(items):
+    """
+    Split experience/project entries into one text per bullet.
+
+    A dict entry with a description list becomes one text per bullet, so each
+    bullet can be compared with a job responsibility on its own instead of
+    being averaged into one long blob. Entries without bullets stay one text.
+    """
+    texts = []
+    for item in to_list(items):
+        if isinstance(item, dict):
+            bullets = [clean_text(b) for b in to_list(item.get("description")) if clean_text(b)]
+            if bullets:
+                texts.extend(bullets)
+                continue
+            fallback = clean_text(item).strip()
+            if fallback:
+                texts.append(fallback)
+        else:
+            text = clean_text(item)
+            if text:
+                texts.append(text)
+    return texts
 
 
 def _token_overlap_similarity(text1: str, text2: str) -> float:
@@ -347,8 +509,8 @@ def evaluate_responsibilities_match(
             "details": "No responsibilities specified in job description."
         }
 
-    exp_texts = [clean_text(exp) for exp in to_list(candidate_experience_items) if clean_text(exp)]
-    proj_texts = [clean_text(proj) for proj in to_list(candidate_projects) if clean_text(proj)]
+    exp_texts = expand_entry_texts(candidate_experience_items)
+    proj_texts = expand_entry_texts(candidate_projects)
 
     candidate_texts = exp_texts + proj_texts
     if not candidate_texts:
@@ -499,27 +661,31 @@ def evaluate_education_match(candidate_education, job_education_reqs):
 # 7. Main Function: match_cv_to_job
 # ==========================================
 
+def _to_float(value):
+    try:
+        return float(value)
+    except (ValueError, TypeError):
+        return 0.0
+
+
 def match_cv_to_job(cv_data, job_requirements):
-    ai_info = cv_data.get("ai_extracted_info", {})
+    job_requirements = normalize_job_requirements(job_requirements)
+    ai_info = cv_data.get("ai_extracted_info") or {}
     sections = cv_data.get("sections", {})
 
     cand_skills = ai_info.get("skills") or cv_data.get("skills") or sections.get("skills", [])
-    cand_exp_items = ai_info.get("work_experience") or sections.get("experience", [])
+    cand_exp_items = ai_info.get("experience") or ai_info.get("work_experience") or sections.get("experience", [])
     cand_projects = ai_info.get("projects") or sections.get("projects", [])
     cand_edu = ai_info.get("education") or sections.get("education", [])
     full_cv_text = cv_data.get("cleaned_text") or cv_data.get("full_text") or clean_text(sections)
 
     cand_years = 0.0
-    if "total_experience_years" in ai_info and ai_info["total_experience_years"] is not None:
-        try:
-            cand_years = float(ai_info["total_experience_years"])
-        except (ValueError, TypeError):
-            cand_years = 0.0
-    elif "experience_years" in cv_data and cv_data["experience_years"] is not None:
-        try:
-            cand_years = float(cv_data["experience_years"])
-        except (ValueError, TypeError):
-            cand_years = 0.0
+    if ai_info.get("total_experience_years") is not None:
+        cand_years = _to_float(ai_info["total_experience_years"])
+    elif cv_data.get("experience_years") is not None:
+        cand_years = _to_float(cv_data["experience_years"])
+    if cand_years <= 0:
+        cand_years = compute_experience_years(cand_exp_items)
 
     job_req_skills = job_requirements.get("required_skills", [])
     job_opt_skills = job_requirements.get("optional_skills", [])
@@ -533,20 +699,23 @@ def match_cv_to_job(cv_data, job_requirements):
     exp_res = evaluate_experience_years_match(cand_years, job_exp_years, job_seniority)
     edu_res = evaluate_education_match(cand_edu, job_edu)
 
-    # Balanced weights: Skills (45%), Responsibilities (25%), Experience (20%), Education (10%)
-    overall_score = (
-        (skills_res["score"] * 0.45) +
-        (resp_res["score"] * 0.25) +
-        (exp_res["score"] * 0.20) +
-        (edu_res["score"] * 0.10)
-    )
+    sub_scores = {
+        "skills": skills_res["score"],
+        "responsibilities": resp_res["score"],
+        "experience": exp_res["score"],
+        "education": edu_res["score"],
+    }
+
+    overall_score = sum(
+        sub_scores[axis] * WEIGHTS[axis] for axis in WEIGHTS
+    ) / sum(WEIGHTS.values())
     overall_score = round(overall_score, 2)
 
     seniority_warning = None
     if float(job_exp_years or 0) >= 3 and cand_years < (float(job_exp_years) * 0.5):
         seniority_warning = (
-            f"Seniority Gap: Role requires {job_exp_years}+ years ({job_seniority}), "
-            f"while candidate has {cand_years} years of professional experience."
+            f"Seniority Gap: Role requires {job_exp_years:g}+ years ({job_seniority}), "
+            f"while candidate has {cand_years:g} years of professional experience."
         )
 
     if overall_score >= ACCEPTANCE_THRESHOLD and not seniority_warning:
@@ -562,6 +731,16 @@ def match_cv_to_job(cv_data, job_requirements):
         fit_level = "Low Match"
         status = "Rejected"
 
+    # Share of the score based on job requirements that were actually given.
+    # An axis with nothing to check scores a free 100, so it does not count as covered.
+    covered = {
+        "skills": bool(to_list(job_req_skills)),
+        "responsibilities": bool(to_list(job_resp)),
+        "experience": _to_float(job_exp_years) > 0,
+        "education": bool(to_list(job_edu)),
+    }
+    coverage = round(sum(WEIGHTS[a] for a, ok in covered.items() if ok) / sum(WEIGHTS.values()) * 100)
+
     skill_gaps = skills_res.get("missing_required_skills", []) + skills_res.get("review_required_skills", [])
     missing_skills_structured = [{"requirement": s} for s in skill_gaps]
 
@@ -569,16 +748,11 @@ def match_cv_to_job(cv_data, job_requirements):
         "job_title": job_requirements.get("job_title", "Not Specified"),
         "overall_score": overall_score,
         "matching_score": overall_score,
-        "evaluation_coverage": "100%",
+        "evaluation_coverage": f"{coverage}%",
         "fit_level": fit_level,
         "status": status,
         "seniority_warning": seniority_warning,
-        "sub_scores": {
-            "skills": skills_res["score"],
-            "responsibilities": resp_res["score"],
-            "experience": exp_res["score"],
-            "education": edu_res["score"],
-        },
+        "sub_scores": sub_scores,
         "breakdown": {
             "skills": skills_res,
             "responsibilities": resp_res,
