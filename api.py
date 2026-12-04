@@ -85,6 +85,33 @@ def require_api_key(x_api_key: Optional[str] = Header(default=None)) -> None:
 # Pipeline (same steps as the web app, no saving to disk)
 # =====================================================
 
+UPLOAD_CHUNK_BYTES = 1024 * 1024
+
+
+async def _read_upload(upload: UploadFile, limit: int, field: str) -> bytes:
+    """Read an upload in chunks and stop as soon as it passes the size limit.
+
+    Reading the whole file first would let one large request use the memory the
+    limit exists to protect, and a compressed DOCX can be far larger when it is
+    unpacked than it is on the wire.
+    """
+    chunks: list[bytes] = []
+    total = 0
+    while True:
+        chunk = await upload.read(UPLOAD_CHUNK_BYTES)
+        if not chunk:
+            break
+        total += len(chunk)
+        if total > limit:
+            raise ApiError(
+                413,
+                "file_too_large",
+                f"{field} is larger than {limit // (1024 * 1024)} MB.",
+            )
+        chunks.append(chunk)
+    return b"".join(chunks)
+
+
 def _save_temp(data: bytes, suffix: str) -> Path:
     with tempfile.NamedTemporaryFile(delete=False, suffix=suffix) as tmp:
         tmp.write(data)
@@ -127,9 +154,11 @@ def run_pipeline(cv_bytes: bytes, cv_name: str, job_text: str) -> dict[str, Any]
 
 def build_response(raw: dict[str, Any], seconds: float, request_id: str) -> dict[str, Any]:
     """Shape the pipeline output into the documented response."""
-    from matching_engine import WEIGHTS
+    from matching_engine import WEIGHTS, normalize_job_requirements
 
-    cv, job, match, advisor = raw["cv"], raw["job"], raw["match"], raw["advisor"]
+    # The analyzer returns experience_requirements; the engine (and this
+    # response) use required_experience_years, so normalize before reporting.
+    cv, job, match, advisor = raw["cv"], normalize_job_requirements(raw["job"]), raw["match"], raw["advisor"]
     ai = cv.get("ai_extracted_info") or {}
     breakdown = match.get("breakdown") or {}
     skills = breakdown.get("skills") or {}
@@ -246,20 +275,16 @@ async def analyze(
     cv_name = cv_file.filename or "cv"
     if Path(cv_name).suffix.lower() not in ALLOWED_EXTENSIONS:
         raise ApiError(415, "unsupported_file_type", "cv_file must be a PDF, DOCX or TXT file.")
-    cv_bytes = await cv_file.read()
     limit = _max_upload_bytes()
+    cv_bytes = await _read_upload(cv_file, limit, "cv_file")
     if not cv_bytes:
         raise ApiError(400, "empty_file", "cv_file is empty.")
-    if len(cv_bytes) > limit:
-        raise ApiError(413, "file_too_large", f"cv_file is larger than {limit // (1024 * 1024)} MB.")
 
     job_source = (job_text or "").strip()
     if job_file is not None and job_file.filename:
         if Path(job_file.filename).suffix.lower() not in ALLOWED_EXTENSIONS:
             raise ApiError(415, "unsupported_file_type", "job_file must be a PDF, DOCX or TXT file.")
-        job_bytes = await job_file.read()
-        if len(job_bytes) > limit:
-            raise ApiError(413, "file_too_large", f"job_file is larger than {limit // (1024 * 1024)} MB.")
+        job_bytes = await _read_upload(job_file, limit, "job_file")
         try:
             job_source = await _run(_file_text, job_bytes, job_file.filename)
         except Exception:
