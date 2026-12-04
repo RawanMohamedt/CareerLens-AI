@@ -4,6 +4,7 @@ import re
 from urllib.parse import quote_plus
 
 import requests
+from security import clean_model_text
 from dotenv import load_dotenv
 
 try:
@@ -236,7 +237,9 @@ def get_learning_links(missing_skills, target_role="Target Role", verify_reachab
         if not domain or domain == "search" or domain not in TRUSTED_DOMAINS:
             domain = kw_domain
 
-        explanation = ai_item.get("explanation") or kw_explanation
+        # The explanation comes from a model that saw the job text, so a link, markup
+        # or an overlong answer is replaced by the built-in sentence.
+        explanation = clean_model_text(ai_item.get("explanation")) or kw_explanation
         official_url = build_official_url(domain) if domain else None
 
         if official_url and (not verify_reachability or is_url_reachable(official_url)):

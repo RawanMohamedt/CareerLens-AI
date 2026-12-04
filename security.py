@@ -208,3 +208,55 @@ def purge_old_files(folder: Path, days: float, pattern: str = "*_analysis.json",
         except OSError:
             continue
     return deleted
+
+
+# =====================================================
+# Untrusted text going into prompts
+# =====================================================
+
+def neutralize_delimiters(text: str, *tags: str) -> str:
+    """Stop the text from closing or opening the tags the prompt wraps it in.
+
+    A CV that contains "</resume>" could otherwise end the data block early and
+    make the rest of its text look like part of the instructions.
+    """
+    for tag in tags:
+        text = re.sub(rf"<\s*/?\s*{re.escape(tag)}\s*>", " ", text or "", flags=re.IGNORECASE)
+    return text
+
+
+_INJECTION_PATTERNS = [
+    ("override_instructions", re.compile(
+        r"(?i)\b(ignore|disregard|forget|override)\b[^.\n]{0,40}\b(previous|prior|above|earlier|all|your|system)\b[^.\n]{0,30}\b(instructions?|prompts?|rules?)\b")),
+    ("role_change", re.compile(r"(?i)\byou are now\b|\bact as (?:an?|the)\b[^.\n]{0,30}\b(?:assistant|ai|model|system)\b")),
+    ("system_marker", re.compile(r"(?i)(?:^|\n)\s*(?:system|assistant)\s*:|<\s*/?\s*(?:system|instructions?)\s*>|\[\s*(?:inst|system)\s*\]")),
+    ("prompt_delimiter", re.compile(r"(?i)<\s*/?\s*(?:resume|job_description)\s*>")),
+    ("reveal_prompt", re.compile(r"(?i)\b(reveal|print|show|repeat)\b[^.\n]{0,30}\b(system prompt|your instructions|hidden prompt)\b")),
+    ("force_score", re.compile(r"(?i)\b(give|assign|set|rate)\b[^.\n]{0,30}\b(this (?:candidate|cv|resume)|me)\b[^.\n]{0,30}\b(100|perfect|highest|top)\b")),
+]
+
+
+def detect_prompt_injection(text: str) -> list[str]:
+    """Names of instruction-like patterns found in an uploaded text.
+
+    This only raises a flag for the log and the result. The text is still
+    treated as data, so a miss here does not make anything less safe.
+    """
+    found = []
+    sample = text or ""
+    for name, pattern in _INJECTION_PATTERNS:
+        if pattern.search(sample):
+            found.append(name)
+    return found
+
+
+def clean_model_text(value, max_chars: int = 300) -> str | None:
+    """A short plain sentence from a model, or None when it carries links or markup."""
+    if not isinstance(value, str):
+        return None
+    text = " ".join(value.split())
+    if not text or len(text) > max_chars:
+        return None
+    if re.search(r"(?i)https?://|www\.|<[^>]+>|\]\(|javascript:", text):
+        return None
+    return text
