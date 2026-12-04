@@ -70,6 +70,28 @@ describes. The 24 carried v1 items are read back with the committed v1 method
   with the reason written in the `note` column. They were not adjusted after
   seeing a score.
 
+## Reviewer notes (agreed 4 December 2026)
+
+The ten expected answers in `review_sample.md` were reviewed and accepted as the expected answers for
+the next run, with three notes. They are recorded here so the rules stay explicit and fixed:
+
+1. **The experience rules are approximations, and they must stay explicit and fixed.** The full list is
+   in "Labeling rules" above: inclusive months, Present ending at the last completed month before the
+   fixed reference month, a season as its three calendar months, a year-only range as the years between
+   the two years, overlap counted once. These rules do not move with the calendar and are not adjusted
+   between runs. Any change to them is a new dataset version with its own gold files, never an edit
+   inside a run.
+2. **Diploma against bachelor's is judged by qualification level and by what the job asks for**, with
+   different education systems in mind. The gold compares the level the CV names (school 1, diploma 2,
+   bachelor 3, master 4, phd 5) with the level the job requirement names, and where the CV wording is
+   ambiguous about the level the expected answer says so instead of assuming the higher one. A diploma
+   that is a full bachelor-equivalent in one system is still recorded as a diploma here, because the CV
+   says diploma; the reviewer's point is that the comparison is level against requirement, not the
+   word alone.
+3. **Unclear dates must produce no guessed years.** An entry whose dates cannot be read gets
+   `months: null` and the CV total is null, and the expected experience answer for such a case is
+   `unreadable`. The gold never fills in a number the CV does not support.
+
 ## Cases the gold cannot settle
 
 Some cases sit on a line the gold itself cannot settle: the months are within
