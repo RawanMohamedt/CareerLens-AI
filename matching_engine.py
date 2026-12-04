@@ -634,6 +634,47 @@ def _is_more_general(cv_canon, req_canon):
     return False
 
 
+def _word_related(a, b):
+    """True when two skill words are the same word or a form of the same word."""
+    if a == b:
+        return True
+    if len(a) >= 4 and len(b) >= 4 and (a.startswith(b) or b.startswith(a)):
+        return True
+    common = 0
+    for ca, cb in zip(a, b):
+        if ca != cb:
+            break
+        common += 1
+    return common >= 5
+
+
+def _name_words_covered(inner, outer):
+    """True when every skill word of `inner` has a matching word in `outer`."""
+    outer_words = [w for w in outer.split() if w not in _FILLER_WORDS]
+    seen = 0
+    for word in inner.split():
+        if word in _FILLER_WORDS:
+            continue
+        if not any(_word_related(word, other) for other in outer_words):
+            return False
+        seen += 1
+    return seen > 0
+
+
+def _can_confirm_match(cv_canon, req_canon):
+    """True when a semantic score is backed by more than the score itself.
+
+    Either one name's skill words all appear in the other ("data analysis" /
+    "data analytics"), or the CV skill is a known tool for a word in the
+    requirement. One shared word out of two ("machine learning" / "deep
+    learning") is not enough, and neither is a score on its own ("sql" against
+    "data warehousing"): those can only ask for a review.
+    """
+    if _name_words_covered(cv_canon, req_canon) or _name_words_covered(req_canon, cv_canon):
+        return True
+    return any(cv_canon in SKILL_IMPLIES.get(t, []) for t in req_canon.split())
+
+
 def explain_skill_requirement(requirement, candidate_clean, full_cv_text="", contact_info=None):
     """
     Decide one required skill and say why.
@@ -833,6 +874,14 @@ def evaluate_skills_match(candidate_skills, job_required_skills, job_optional_sk
                         else:
                             # only a broader skill is close: at most a review
                             match_sim = min(max_sim, SKILL_MATCH_THRESHOLD - 1e-6)
+                # A high score is not proof on its own: a general skill can score
+                # high against a specialised requirement ("SQL" vs "Data
+                # Warehousing"). Unless the names themselves back it up, the best
+                # it can be is a review.
+                similarity_only = False
+                if best_cv is not None and not _can_confirm_match(canonical_skill(best_cv), req_canon):
+                    similarity_only = True
+                    match_sim = min(match_sim, SKILL_MATCH_THRESHOLD - 1e-6)
                 if match_sim >= SKILL_MATCH_THRESHOLD:
                     matched_req.append(t_skill)
                     if entry is not None:
@@ -841,8 +890,12 @@ def evaluate_skills_match(candidate_skills, job_required_skills, job_optional_sk
                 elif match_sim >= SKILL_REVIEW_THRESHOLD:
                     review_req.append(t_skill)
                     if entry is not None:
-                        entry.update(status="review", matched_with=best_cv, method="semantic",
-                                     reason=f"'{best_cv}' is possibly related to '{t_skill}' ({max_sim:.2f}); needs a human check.")
+                        if similarity_only:
+                            why = (f"'{best_cv}' is only similar to '{t_skill}' ({max_sim:.2f}) "
+                                   f"and the names do not match; needs a human check.")
+                        else:
+                            why = f"'{best_cv}' is possibly related to '{t_skill}' ({max_sim:.2f}); needs a human check."
+                        entry.update(status="review", matched_with=best_cv, method="semantic", reason=why)
                 else:
                     still_missing.append(t_skill)
                     if entry is not None:

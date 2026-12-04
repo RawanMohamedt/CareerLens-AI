@@ -108,11 +108,71 @@ def test_compound_requirement_head_only_is_a_review(mocked_similarity):
     assert res["review_required_skills"] == ["Figma (auto layout, components, variants)"]
 
 
-# Semantic matching itself is not disabled: unrelated names, close meaning, still a match.
-def test_semantic_fallback_still_matches_related_skills(mocked_similarity):
+# Semantic matching itself is not disabled: it still raises related skills to review.
+def test_semantic_fallback_keeps_related_skill_as_review(mocked_similarity):
     res = _match(["Kubernetes"], ["Container Orchestration"], mocked_similarity, 0.85)
-    assert res["matched_required_skills"] == ["Container Orchestration"]
+    assert res["matched_required_skills"] == []
+    assert res["review_required_skills"] == ["Container Orchestration"]
     assert res["skill_explanations"][0]["method"] == "semantic"
+
+
+# A legitimate semantic match, where the names themselves back the score, is kept.
+def test_legitimate_semantic_match_is_preserved(mocked_similarity):
+    res = _match(["Data Analysis"], ["Data Analytics"], mocked_similarity, 0.85)
+    assert res["matched_required_skills"] == ["Data Analytics"]
+    assert res["skill_explanations"][0]["method"] == "semantic"
+
+
+# A general skill against a specialised requirement: similarity alone is not a match.
+@pytest.mark.parametrize("sim", SIMILARITIES)
+def test_sql_does_not_match_data_warehousing(sim, mocked_similarity):
+    res = _match(["SQL"], ["Data Warehousing"], mocked_similarity, sim)
+    assert res["matched_required_skills"] == []
+    assert res["skill_explanations"][0]["status"] in {"missing", "review"}
+
+
+GENERAL_TO_SPECIALISED = [
+    ("SQL", "Data Warehousing"),
+    ("SQL", "ETL Pipelines"),
+    ("SQL", "Data Modeling"),
+    ("SQL", "Business Intelligence"),
+    ("SQL", "Query Optimization"),
+    ("SQL", "Data Architecture"),
+    ("Python", "Machine Learning"),
+    ("Python", "Data Science"),
+    ("Python", "Backend Development"),
+    ("Python", "Data Pipelines"),
+    ("Excel", "Financial Modeling"),
+    ("Excel", "Pivot Tables"),
+    ("Git", "CI/CD Pipelines"),
+    ("Git", "Release Management"),
+    ("AWS", "Cloud Architecture"),
+    ("AWS", "Infrastructure as Code"),
+    ("JavaScript", "Frontend Architecture"),
+    ("HTML", "Responsive Design"),
+    ("Communication", "Stakeholder Management"),
+    ("Machine Learning", "Deep Learning"),
+    ("Docker", "Kubernetes Orchestration"),
+    ("Docker", "Microservices Architecture"),
+]
+
+
+@pytest.mark.parametrize("cv,req", GENERAL_TO_SPECIALISED)
+@pytest.mark.parametrize("sim", [0.99, 0.8, 0.6])
+def test_general_skill_does_not_satisfy_specialised_requirement(cv, req, sim, mocked_similarity):
+    res = _match([cv], [req], mocked_similarity, sim)
+    assert res["matched_required_skills"] == []
+    assert res["skill_explanations"][0]["status"] in {"missing", "review"}
+
+
+def test_semantic_confirmation_helpers():
+    assert engine._word_related("analysis", "analytics")
+    assert engine._word_related("test", "testing")
+    assert not engine._word_related("sql", "warehousing")
+    assert engine._can_confirm_match("data analysis", "data analytics")
+    assert not engine._can_confirm_match("sql", "data warehousing")
+    assert not engine._can_confirm_match("machine learning", "deep learning")
+    assert engine._can_confirm_match("sql", "postgresql")
 
 
 # A broader skill that is only name-level missing can still be pulled up to review,
