@@ -1,0 +1,623 @@
+{
+ "meta": {
+  "label": "baseline-v0-recheck",
+  "mode": "metrics",
+  "date": "2026-12-04T18:53:06",
+  "git_commit": "a10d07a",
+  "dataset": "v1",
+  "cases_total": 24,
+  "cases_scored": 24,
+  "llm_models": {
+   "groq": "openai/gpt-oss-20b",
+   "gemini": "gemini-flash-latest"
+  },
+  "prompt_versions": {
+   "resume": "resume-v1",
+   "job": "job-v1"
+  },
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "weights": {
+   "skills": 45,
+   "responsibilities": 25,
+   "experience": 20,
+   "education": 10
+  },
+  "thresholds": {
+   "acceptance": 85,
+   "skill_match": 0.72,
+   "skill_review": 0.55,
+   "responsibility": 0.48,
+   "relevance_full_credit": 50.0
+  },
+  "total_seconds": 0.0,
+  "mean_case_seconds": null,
+  "errors": []
+ },
+ "metrics": {
+  "verdict": {
+   "cases": 24,
+   "scored": 24,
+   "failed": [],
+   "accuracy": 0.708,
+   "correct": 17,
+   "macro_f1": 0.723,
+   "within_one_step": 24,
+   "per_class": {
+    "suitable": {
+     "precision": 1.0,
+     "recall": 0.833,
+     "f1": 0.909,
+     "support": 6
+    },
+    "partial": {
+     "precision": 0.8,
+     "recall": 0.4,
+     "f1": 0.533,
+     "support": 10
+    },
+    "not_suitable": {
+     "precision": 0.571,
+     "recall": 1.0,
+     "f1": 0.727,
+     "support": 8
+    }
+   },
+   "confusion": {
+    "suitable": {
+     "suitable": 5,
+     "partial": 1,
+     "not_suitable": 0
+    },
+    "partial": {
+     "suitable": 0,
+     "partial": 4,
+     "not_suitable": 6
+    },
+    "not_suitable": {
+     "suitable": 0,
+     "partial": 0,
+     "not_suitable": 8
+    }
+   },
+   "false_accepts": [],
+   "false_rejects": [],
+   "wrong": [
+    "F08-J2",
+    "F09-J2",
+    "F16-J4",
+    "F18-J5",
+    "F22-J6",
+    "F28-J7en",
+    "F30-J7en"
+   ]
+  },
+  "separation": {
+   "mean_score": {
+    "suitable": 70.91,
+    "partial": 34.56,
+    "not_suitable": 11.74
+   },
+   "auc_suitable_vs_rest": 0.972,
+   "auc_suitable_vs_partial": 0.95,
+   "auc_partial_vs_not_suitable": 0.95
+  },
+  "ranking": {
+   "pairwise_agreement": 1.0,
+   "pairs": 28,
+   "per_job": {
+    "J1": 1.0,
+    "J2": 1.0,
+    "J3": 1.0,
+    "J4": 1.0,
+    "J5": 1.0,
+    "J6": 1.0
+   }
+  }
+ },
+ "cases": {
+  "F01-J1": {
+   "score": 73.6,
+   "status": "Potentially Suitable",
+   "predicted": "suitable",
+   "seniority_warning": false,
+   "sub_scores": {
+    "skills": 75.0,
+    "responsibilities": 39.4,
+    "experience": 100.0,
+    "education": 100.0
+   },
+   "relevance": {
+    "score": 62.29,
+    "gate": 1.0
+   },
+   "job_provider": "Groq",
+   "job_title_read": "Senior Backend Engineer (Python)",
+   "job_field_read": "Software Engineering",
+   "expected": "suitable",
+   "language": "en"
+  },
+  "F02-J1": {
+   "score": 51.21,
+   "status": "Needs Review",
+   "predicted": "partial",
+   "seniority_warning": false,
+   "sub_scores": {
+    "skills": 56.25,
+    "responsibilities": 17.4,
+    "experience": 100.0,
+    "education": 100.0
+   },
+   "relevance": {
+    "score": 42.38,
+    "gate": 0.7183
+   },
+   "job_provider": "Groq",
+   "job_title_read": "Senior Backend Engineer (Python)",
+   "job_field_read": "Software Engineering",
+   "expected": "partial",
+   "language": "en"
+  },
+  "F03-J1": {
+   "score": 17.92,
+   "status": "Rejected",
+   "predicted": "not_suitable",
+   "seniority_warning": true,
+   "sub_scores": {
+    "skills": 25.0,
+    "responsibilities": 17.46,
+    "experience": 8.0,
+    "education": 100.0
+   },
+   "relevance": {
+    "score": 22.31,
+    "gate": 0.199
+   },
+   "job_provider": "Groq",
+   "job_title_read": "Senior Backend Engineer (Python)",
+   "job_field_read": "Software Engineering",
+   "expected": "not_suitable",
+   "language": "en"
+  },
+  "F04-J1": {
+   "score": 47.4,
+   "status": "Needs Review",
+   "predicted": "partial",
+   "seniority_warning": false,
+   "sub_scores": {
+    "skills": 50.0,
+    "responsibilities": 22.34,
+    "experience": 100.0,
+    "education": 100.0
+   },
+   "relevance": {
+    "score": 40.12,
+    "gate": 0.6439
+   },
+   "job_provider": "Groq",
+   "job_title_read": "Senior Backend Engineer (Python)",
+   "job_field_read": "Software Engineering",
+   "expected": "partial",
+   "language": "en"
+  },
+  "F05-J1": {
+   "score": 14.53,
+   "status": "Rejected",
+   "predicted": "not_suitable",
+   "seniority_warning": false,
+   "sub_scores": {
+    "skills": 12.5,
+    "responsibilities": 22.96,
+    "experience": 100.0,
+    "education": 100.0
+   },
+   "relevance": {
+    "score": 16.24,
+    "gate": 0.1054
+   },
+   "job_provider": "Groq",
+   "job_title_read": "Senior Backend Engineer (Python)",
+   "job_field_read": "Software Engineering",
+   "expected": "not_suitable",
+   "language": "en"
+  },
+  "F06-J1": {
+   "score": 4.87,
+   "status": "Rejected",
+   "predicted": "not_suitable",
+   "seniority_warning": false,
+   "sub_scores": {
+    "skills": 0.0,
+    "responsibilities": 17.58,
+    "experience": 100.0,
+    "education": 100.0
+   },
+   "relevance": {
+    "score": 6.28,
+    "gate": 0.0158
+   },
+   "job_provider": "Groq",
+   "job_title_read": "Senior Backend Engineer (Python)",
+   "job_field_read": "Software Engineering",
+   "expected": "not_suitable",
+   "language": "en"
+  },
+  "F07-J2": {
+   "score": 83.78,
+   "status": "Potentially Suitable",
+   "predicted": "suitable",
+   "seniority_warning": false,
+   "sub_scores": {
+    "skills": 87.5,
+    "responsibilities": 57.62,
+    "experience": 100.0,
+    "education": 100.0
+   },
+   "relevance": {
+    "score": 76.83,
+    "gate": 1.0
+   },
+   "job_provider": "Groq",
+   "job_title_read": "UI/UX Designer",
+   "job_field_read": "UI/UX Design",
+   "expected": "suitable",
+   "language": "en"
+  },
+  "F08-J2": {
+   "score": 33.51,
+   "status": "Rejected",
+   "predicted": "not_suitable",
+   "seniority_warning": true,
+   "sub_scores": {
+    "skills": 37.5,
+    "responsibilities": 30.95,
+    "experience": 40.0,
+    "education": 100.0
+   },
+   "relevance": {
+    "score": 35.16,
+    "gate": 0.4945
+   },
+   "job_provider": "Groq",
+   "job_title_read": "UI/UX Designer",
+   "job_field_read": "UI/UX Design",
+   "expected": "partial",
+   "language": "en"
+  },
+  "F09-J2": {
+   "score": 16.26,
+   "status": "Rejected",
+   "predicted": "not_suitable",
+   "seniority_warning": false,
+   "sub_scores": {
+    "skills": 12.5,
+    "responsibilities": 27.34,
+    "experience": 100.0,
+    "education": 100.0
+   },
+   "relevance": {
+    "score": 17.8,
+    "gate": 0.1267
+   },
+   "job_provider": "Groq",
+   "job_title_read": "UI/UX Designer",
+   "job_field_read": "UI/UX Design",
+   "expected": "partial",
+   "language": "en"
+  },
+  "F10-J2": {
+   "score": 2.69,
+   "status": "Rejected",
+   "predicted": "not_suitable",
+   "seniority_warning": false,
+   "sub_scores": {
+    "skills": 0.0,
+    "responsibilities": 10.14,
+    "experience": 100.0,
+    "education": 100.0
+   },
+   "relevance": {
+    "score": 3.62,
+    "gate": 0.0052
+   },
+   "job_provider": "text",
+   "job_title_read": "UI/UX Designer",
+   "job_field_read": null,
+   "expected": "not_suitable",
+   "language": "en"
+  },
+  "F11-J2": {
+   "score": 41.89,
+   "status": "Needs Review",
+   "predicted": "partial",
+   "seniority_warning": false,
+   "sub_scores": {
+    "skills": 37.5,
+    "responsibilities": 35.33,
+    "experience": 100.0,
+    "education": 100.0
+   },
+   "relevance": {
+    "score": 36.73,
+    "gate": 0.5395
+   },
+   "job_provider": "text",
+   "job_title_read": "UI/UX Designer",
+   "job_field_read": null,
+   "expected": "partial",
+   "language": "en"
+  },
+  "F12-J3": {
+   "score": 85.43,
+   "status": "Accepted for Interview",
+   "predicted": "suitable",
+   "seniority_warning": false,
+   "sub_scores": {
+    "skills": 100.0,
+    "responsibilities": 50.09,
+    "experience": 100.0,
+    "education": 79.05
+   },
+   "relevance": {
+    "score": 82.17,
+    "gate": 1.0
+   },
+   "job_provider": "text",
+   "job_title_read": "Senior UX Designer (Design System team)",
+   "job_field_read": null,
+   "expected": "suitable",
+   "language": "en"
+  },
+  "F13-J3": {
+   "score": 26.72,
+   "status": "Rejected",
+   "predicted": "not_suitable",
+   "seniority_warning": true,
+   "sub_scores": {
+    "skills": 33.33,
+    "responsibilities": 27.2,
+    "experience": 24.0,
+    "education": 78.87
+   },
+   "relevance": {
+    "score": 31.14,
+    "gate": 0.3879
+   },
+   "job_provider": "text",
+   "job_title_read": "Senior UX Designer (Design System team)",
+   "job_field_read": null,
+   "expected": "not_suitable",
+   "language": "en"
+  },
+  "F14-J4": {
+   "score": 70.56,
+   "status": "Potentially Suitable",
+   "predicted": "suitable",
+   "seniority_warning": false,
+   "sub_scores": {
+    "skills": 66.67,
+    "responsibilities": 50.79,
+    "experience": 100.0,
+    "education": 78.6
+   },
+   "relevance": {
+    "score": 61.0,
+    "gate": 1.0
+   },
+   "job_provider": "text",
+   "job_title_read": "Junior Data Scientist",
+   "job_field_read": null,
+   "expected": "suitable",
+   "language": "en"
+  },
+  "F15-J4": {
+   "score": 46.82,
+   "status": "Needs Review",
+   "predicted": "partial",
+   "seniority_warning": false,
+   "sub_scores": {
+    "skills": 50.0,
+    "responsibilities": 25.04,
+    "experience": 100.0,
+    "education": 67.51
+   },
+   "relevance": {
+    "score": 41.09,
+    "gate": 0.6752
+   },
+   "job_provider": "text",
+   "job_title_read": "Junior Data Scientist",
+   "job_field_read": null,
+   "expected": "partial",
+   "language": "en"
+  },
+  "F16-J4": {
+   "score": 29.63,
+   "status": "Rejected",
+   "predicted": "not_suitable",
+   "seniority_warning": false,
+   "sub_scores": {
+    "skills": 33.33,
+    "responsibilities": 20.93,
+    "experience": 100.0,
+    "education": 81.35
+   },
+   "relevance": {
+    "score": 28.9,
+    "gate": 0.3341
+   },
+   "job_provider": "text",
+   "job_title_read": "Junior Data Scientist",
+   "job_field_read": null,
+   "expected": "partial",
+   "language": "en"
+  },
+  "F17-J4": {
+   "score": 4.76,
+   "status": "Rejected",
+   "predicted": "not_suitable",
+   "seniority_warning": false,
+   "sub_scores": {
+    "skills": 0.0,
+    "responsibilities": 17.39,
+    "experience": 100.0,
+    "education": 70.41
+   },
+   "relevance": {
+    "score": 6.21,
+    "gate": 0.0154
+   },
+   "job_provider": "text",
+   "job_title_read": "Junior Data Scientist",
+   "job_field_read": null,
+   "expected": "not_suitable",
+   "language": "en"
+  },
+  "F18-J5": {
+   "score": 45.51,
+   "status": "Needs Review",
+   "predicted": "partial",
+   "seniority_warning": false,
+   "sub_scores": {
+    "skills": 43.75,
+    "responsibilities": 30.37,
+    "experience": 100.0,
+    "education": 100.0
+   },
+   "relevance": {
+    "score": 38.97,
+    "gate": 0.6075
+   },
+   "job_provider": "Groq",
+   "job_title_read": "AI Engineer Intern",
+   "job_field_read": "Artificial Intelligence",
+   "expected": "suitable",
+   "language": "en"
+  },
+  "F19-J5": {
+   "score": 14.55,
+   "status": "Rejected",
+   "predicted": "not_suitable",
+   "seniority_warning": false,
+   "sub_scores": {
+    "skills": 18.75,
+    "responsibilities": 11.76,
+    "experience": 100.0,
+    "education": 100.0
+   },
+   "relevance": {
+    "score": 16.25,
+    "gate": 0.1057
+   },
+   "job_provider": "Groq",
+   "job_title_read": "AI Engineer Intern",
+   "job_field_read": "Artificial Intelligence",
+   "expected": "not_suitable",
+   "language": "en"
+  },
+  "F21-J6": {
+   "score": 66.56,
+   "status": "Potentially Suitable",
+   "predicted": "suitable",
+   "seniority_warning": false,
+   "sub_scores": {
+    "skills": 50.0,
+    "responsibilities": 56.24,
+    "experience": 100.0,
+    "education": 100.0
+   },
+   "relevance": {
+    "score": 52.23,
+    "gate": 1.0
+   },
+   "job_provider": "text",
+   "job_title_read": "Digital Marketing Specialist",
+   "job_field_read": null,
+   "expected": "suitable",
+   "language": "en"
+  },
+  "F22-J6": {
+   "score": 17.23,
+   "status": "Rejected",
+   "predicted": "not_suitable",
+   "seniority_warning": false,
+   "sub_scores": {
+    "skills": 14.29,
+    "responsibilities": 26.51,
+    "experience": 100.0,
+    "education": 100.0
+   },
+   "relevance": {
+    "score": 18.65,
+    "gate": 0.1392
+   },
+   "job_provider": "text",
+   "job_title_read": "Digital Marketing Specialist",
+   "job_field_read": null,
+   "expected": "partial",
+   "language": "en"
+  },
+  "F23-J6": {
+   "score": 7.86,
+   "status": "Rejected",
+   "predicted": "not_suitable",
+   "seniority_warning": false,
+   "sub_scores": {
+    "skills": 0.0,
+    "responsibilities": 26.99,
+    "experience": 100.0,
+    "education": 100.0
+   },
+   "relevance": {
+    "score": 9.64,
+    "gate": 0.0372
+   },
+   "job_provider": "text",
+   "job_title_read": "Digital Marketing Specialist",
+   "job_field_read": null,
+   "expected": "not_suitable",
+   "language": "en"
+  },
+  "F28-J7en": {
+   "score": 31.67,
+   "status": "Rejected",
+   "predicted": "not_suitable",
+   "seniority_warning": false,
+   "sub_scores": {
+    "skills": 28.57,
+    "responsibilities": 33.36,
+    "experience": 100.0,
+    "education": 85.67
+   },
+   "relevance": {
+    "score": 30.28,
+    "gate": 0.3668
+   },
+   "job_provider": "Groq",
+   "job_title_read": "Node.js Backend Engineer",
+   "job_field_read": "Software Engineering",
+   "expected": "partial",
+   "language": "en"
+  },
+  "F30-J7en": {
+   "score": 29.95,
+   "status": "Rejected",
+   "predicted": "not_suitable",
+   "seniority_warning": false,
+   "sub_scores": {
+    "skills": 28.57,
+    "responsibilities": 29.86,
+    "experience": 100.0,
+    "education": 85.67
+   },
+   "relevance": {
+    "score": 29.03,
+    "gate": 0.3371
+   },
+   "job_provider": "Groq",
+   "job_title_read": "Node.js Backend Engineer",
+   "job_field_read": "Software Engineering",
+   "expected": "partial",
+   "language": "en"
+  }
+ }
+}

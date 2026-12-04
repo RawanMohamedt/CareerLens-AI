@@ -1,0 +1,40 @@
+{
+ "cv_id": "C12",
+ "language": "en",
+ "file": "cvs/C12.txt",
+ "skills": [
+  "NodeJS",
+  "postgres",
+  "CI-CD",
+  "C++",
+  "bash",
+  "k8s",
+  "terraform"
+ ],
+ "soft_skills": [],
+ "education": [
+  {
+   "degree": "B.Sc. in Computer Science",
+   "institution": "Fictional Institute",
+   "dates": "2020"
+  }
+ ],
+ "projects": [],
+ "certifications": [],
+ "notes": "Skill names in unusual casing and punctuation: NodeJS, postgres, CI-CD, k8s.",
+ "total_months": 70,
+ "experience": [
+  {
+   "title": "Platform Engineer",
+   "company": "Fictional Cloud Co",
+   "dates": "Feb 2021 - Present",
+   "description": [
+    "Ran Kubernetes clusters and Terraform modules",
+    "Kept CI pipelines green"
+   ],
+   "months": 70,
+   "approximate": false,
+   "ambiguous": false
+  }
+ ]
+}

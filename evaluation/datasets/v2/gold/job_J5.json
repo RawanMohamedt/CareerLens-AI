@@ -1,0 +1,32 @@
+{
+ "job_id": "J5",
+ "job_title": "AI Engineer Intern",
+ "career_field": "",
+ "seniority_level": "",
+ "required_skills": [
+  "Python",
+  "Large language models (LLMs)",
+  "Retrieval augmented generation (RAG)",
+  "REST APIs",
+  "Git",
+  "Interest in AI agents"
+ ],
+ "preferred_skills": [],
+ "responsibilities": [
+  "Build AI agent workflows and applications for business use cases",
+  "Connect language models to tools, APIs and databases",
+  "Build retrieval pipelines with vector databases",
+  "Create evaluation pipelines to measure accuracy and hallucination",
+  "Build APIs and small prototypes"
+ ],
+ "experience_requirements": [
+  "Internship, no professional experience required"
+ ],
+ "education_requirements": [
+  "Currently studying computer science, AI or a related field"
+ ],
+ "required_years": 0,
+ "has_headings": true,
+ "notes": "Carried from dataset v1, unchanged.",
+ "file": "jobs/J5.txt"
+}

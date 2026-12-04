@@ -1,0 +1,51 @@
+{
+ "cv_id": "F05",
+ "title": "Senior Data Scientist",
+ "summary": "",
+ "education": [
+  {
+   "degree_line": "M.Sc. in Statistics, Fictional State University, 2018"
+  }
+ ],
+ "skills": [
+  "Python",
+  "SQL",
+  "scikit-learn",
+  "XGBoost",
+  "Pandas",
+  "Tableau",
+  "Statistics"
+ ],
+ "projects": [],
+ "certifications": [],
+ "soft_skills": [],
+ "layout": "sections",
+ "notes": "Carried from dataset v1, unchanged.",
+ "file": "cvs/F05.txt",
+ "total_months": 99,
+ "experience": [
+  {
+   "title": "Senior Data Scientist",
+   "company": "Sunrise Analytics (fictional)",
+   "dates": "Jan 2020 - Present",
+   "description": [
+    "Built churn models with scikit-learn and XGBoost",
+    "Presented results to management with dashboards"
+   ],
+   "months": 83,
+   "approximate": false,
+   "ambiguous": false
+  },
+  {
+   "title": "Data Analyst",
+   "company": "Sunrise Analytics (fictional)",
+   "dates": "Sep 2018 - Dec 2019",
+   "description": [
+    "Wrote SQL reports and Python notebooks"
+   ],
+   "months": 16,
+   "approximate": false,
+   "ambiguous": false
+  }
+ ]
+}

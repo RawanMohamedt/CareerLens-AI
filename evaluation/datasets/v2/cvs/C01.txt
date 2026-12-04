@@ -1,0 +1,23 @@
+Candidate C01
+Backend Engineer
+Email: candidate.c01@example.com
+
+SUMMARY
+Backend engineer with six years building Python services for logistics and payments.
+
+EDUCATION
+B.Sc. in Computer Science, Fictional Institute of Technology, 2019
+
+EXPERIENCE
+Backend Engineer at Northwind Freight (fictional) from Mar 2020 - Present. Before that, Junior Developer at Bluebird Pay (fictional) from Jul 2019 - Feb 2020. I worked on Python services, FastAPI and Django REST APIs, PostgreSQL, Docker containers on AWS and Linux servers, and split a monolith into event-driven services with RabbitMQ.
+
+SKILLS
+- Python
+- FastAPI
+- Django
+- REST APIs
+- PostgreSQL
+- Docker
+- AWS
+- Linux
+- RabbitMQ

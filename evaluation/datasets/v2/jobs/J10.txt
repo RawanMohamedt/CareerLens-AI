@@ -1,0 +1,8 @@
+Platform Engineer
+
+We are hiring a platform engineer for our fictional cloud team. You will run Kubernetes
+clusters, write Terraform modules, keep CI pipelines green, and support developers on call.
+You should know Linux, Docker, Kubernetes, Terraform, a cloud provider such as AWS, and a
+scripting language such as Python or Bash. Nice to have: Go, Prometheus, and experience with
+cost optimisation. This is a mid-level role and we expect around 3 years of hands-on
+platform work.

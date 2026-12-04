@@ -1,0 +1,270 @@
+cv_id,job_id,requirement,expected,matched_with
+F01,J1,Python,matched,Python
+F01,J1,FastAPI or Django,matched,FastAPI
+F01,J1,REST APIs,matched,REST APIs
+F01,J1,PostgreSQL and relational database design,missing,
+F01,J1,Distributed systems,matched,Distributed systems
+F01,J1,"Docker, AWS, Azure or GCP",missing,
+F01,J1,Linux,matched,Linux
+F02,J1,Python,matched,Python
+F02,J1,FastAPI or Django,matched,Django
+F02,J1,REST APIs,matched,REST APIs
+F02,J1,PostgreSQL and relational database design,missing,
+F02,J1,Distributed systems,missing,
+F02,J1,"Docker, AWS, Azure or GCP",missing,
+F02,J1,Linux,matched,Linux
+F03,J1,Python,matched,Python
+F03,J1,FastAPI or Django,missing,
+F03,J1,REST APIs,missing,
+F03,J1,PostgreSQL and relational database design,missing,
+F03,J1,Distributed systems,missing,
+F03,J1,"Docker, AWS, Azure or GCP",missing,
+F03,J1,Linux,missing,
+F04,J1,Python,missing,
+F04,J1,FastAPI or Django,missing,
+F04,J1,REST APIs,matched,REST APIs
+F04,J1,PostgreSQL and relational database design,missing,
+F04,J1,Distributed systems,matched,Distributed systems
+F04,J1,"Docker, AWS, Azure or GCP",missing,
+F04,J1,Linux,matched,Linux
+F05,J1,Python,matched,Python
+F05,J1,FastAPI or Django,missing,
+F05,J1,REST APIs,missing,
+F05,J1,PostgreSQL and relational database design,missing,
+F05,J1,Distributed systems,missing,
+F05,J1,"Docker, AWS, Azure or GCP",missing,
+F05,J1,Linux,missing,
+F06,J1,Python,missing,
+F06,J1,FastAPI or Django,missing,
+F06,J1,REST APIs,missing,
+F06,J1,PostgreSQL and relational database design,missing,
+F06,J1,Distributed systems,missing,
+F06,J1,"Docker, AWS, Azure or GCP",missing,
+F06,J1,Linux,missing,
+F07,J2,Figma,matched,Figma
+F07,J2,Wireframing and prototyping,missing,
+F07,J2,User research and usability testing,missing,
+F07,J2,Design systems,matched,Design systems
+F07,J2,Accessibility (WCAG),missing,
+F07,J2,Portfolio with end-to-end case studies,missing,
+F07,J2,Good English,missing,
+F08,J2,Figma,matched,Figma
+F08,J2,Wireframing and prototyping,missing,
+F08,J2,User research and usability testing,missing,
+F08,J2,Design systems,missing,
+F08,J2,Accessibility (WCAG),missing,
+F08,J2,Portfolio with end-to-end case studies,missing,
+F08,J2,Good English,missing,
+F09,J2,Figma,missing,
+F09,J2,Wireframing and prototyping,missing,
+F09,J2,User research and usability testing,missing,
+F09,J2,Design systems,missing,
+F09,J2,Accessibility (WCAG),missing,
+F09,J2,Portfolio with end-to-end case studies,missing,
+F09,J2,Good English,missing,
+F10,J2,Figma,missing,
+F10,J2,Wireframing and prototyping,missing,
+F10,J2,User research and usability testing,missing,
+F10,J2,Design systems,missing,
+F10,J2,Accessibility (WCAG),missing,
+F10,J2,Portfolio with end-to-end case studies,missing,
+F10,J2,Good English,missing,
+F11,J2,Figma,missing,
+F11,J2,Wireframing and prototyping,missing,
+F11,J2,User research and usability testing,missing,
+F11,J2,Design systems,missing,
+F11,J2,Accessibility (WCAG),missing,
+F11,J2,Portfolio with end-to-end case studies,missing,
+F11,J2,Good English,missing,
+F12,J3,Design systems,matched,Design systems
+F12,J3,Design tokens and atomic design,missing,
+F12,J3,UI and UX design for B2B enterprise products,missing,
+F12,J3,Prototyping,matched,Prototyping
+F12,J3,Usability testing,matched,Usability testing
+F12,J3,Accessibility,matched,Accessibility
+F13,J3,Design systems,missing,
+F13,J3,Design tokens and atomic design,missing,
+F13,J3,UI and UX design for B2B enterprise products,missing,
+F13,J3,Prototyping,matched,Prototyping
+F13,J3,Usability testing,missing,
+F13,J3,Accessibility,missing,
+F14,J4,Python,matched,Python
+F14,J4,SQL,matched,SQL
+F14,J4,Machine learning,matched,Machine learning
+F14,J4,Data pipelines (Airflow or dbt),matched,dbt
+F14,J4,Data visualisation,matched,Data visualisation
+F14,J4,Communication of findings,missing,
+F15,J4,Python,missing,
+F15,J4,SQL,matched,SQL
+F15,J4,Machine learning,missing,
+F15,J4,Data pipelines (Airflow or dbt),missing,
+F15,J4,Data visualisation,matched,Data visualisation
+F15,J4,Communication of findings,missing,
+F16,J4,Python,matched,Python
+F16,J4,SQL,missing,
+F16,J4,Machine learning,matched,Machine learning
+F16,J4,Data pipelines (Airflow or dbt),missing,
+F16,J4,Data visualisation,missing,
+F16,J4,Communication of findings,missing,
+F17,J4,Python,missing,
+F17,J4,SQL,missing,
+F17,J4,Machine learning,missing,
+F17,J4,Data pipelines (Airflow or dbt),missing,
+F17,J4,Data visualisation,missing,
+F17,J4,Communication of findings,missing,
+F18,J5,Python,matched,Python
+F18,J5,Large language models (LLMs),missing,
+F18,J5,Retrieval augmented generation (RAG),missing,
+F18,J5,REST APIs,matched,REST APIs
+F18,J5,Git,matched,Git
+F18,J5,Interest in AI agents,missing,
+F19,J5,Python,missing,
+F19,J5,Large language models (LLMs),missing,
+F19,J5,Retrieval augmented generation (RAG),missing,
+F19,J5,REST APIs,missing,
+F19,J5,Git,matched,Git
+F19,J5,Interest in AI agents,missing,
+F21,J6,Google Ads,matched,Google Ads
+F21,J6,Meta Ads,matched,Meta Ads
+F21,J6,"SEO tools such as Search Console, Ahrefs or Semrush",matched,Semrush
+F21,J6,Google Analytics 4 and Tag Manager,missing,
+F21,J6,Email marketing platforms,missing,
+F21,J6,Copywriting,matched,Copywriting
+F22,J6,Google Ads,missing,
+F22,J6,Meta Ads,missing,
+F22,J6,"SEO tools such as Search Console, Ahrefs or Semrush",missing,
+F22,J6,Google Analytics 4 and Tag Manager,missing,
+F22,J6,Email marketing platforms,missing,
+F22,J6,Copywriting,matched,Copywriting
+F23,J6,Google Ads,missing,
+F23,J6,Meta Ads,missing,
+F23,J6,"SEO tools such as Search Console, Ahrefs or Semrush",missing,
+F23,J6,Google Analytics 4 and Tag Manager,missing,
+F23,J6,Email marketing platforms,missing,
+F23,J6,Copywriting,missing,
+F28,J7en,Node.js,missing,
+F28,J7en,TypeScript or JavaScript,missing,
+F28,J7en,REST APIs,matched,REST APIs
+F28,J7en,GraphQL,missing,
+F28,J7en,Databases (SQL or MongoDB),missing,
+F28,J7en,Automated testing,missing,
+F28,J7en,Git,matched,Git
+F30,J7en,Node.js,missing,
+F30,J7en,TypeScript or JavaScript,missing,
+F30,J7en,REST APIs,matched,REST APIs
+F30,J7en,GraphQL,missing,
+F30,J7en,Databases (SQL or MongoDB),missing,
+F30,J7en,Automated testing,missing,
+F30,J7en,Git,matched,Git
+C01,J1,Python,matched,Python
+C01,J1,FastAPI or Django,matched,FastAPI
+C01,J1,REST APIs,matched,REST APIs
+C01,J1,PostgreSQL and relational database design,missing,
+C01,J1,Distributed systems,missing,
+C01,J1,"Docker, AWS, Azure or GCP",missing,
+C01,J1,Linux,matched,Linux
+C02,J2,Figma,matched,Figma
+C02,J2,Wireframing and prototyping,missing,
+C02,J2,User research and usability testing,missing,
+C02,J2,Design systems,matched,Design systems
+C02,J2,Accessibility (WCAG),missing,
+C02,J2,Portfolio with end-to-end case studies,missing,
+C02,J2,Good English,missing,
+C03,J1,Python,matched,Python
+C03,J1,FastAPI or Django,matched,Django
+C03,J1,REST APIs,matched,REST APIs
+C03,J1,PostgreSQL and relational database design,missing,
+C03,J1,Distributed systems,missing,
+C03,J1,"Docker, AWS, Azure or GCP",missing,
+C03,J1,Linux,matched,Linux
+C04,J9,SQL,matched,SQL
+C04,J9,Excel,matched,Excel
+C04,J9,Power BI or Tableau,matched,Power BI
+C04,J9,Python for data analysis,missing,
+C05,J1,Python,matched,Python
+C05,J1,FastAPI or Django,matched,FastAPI
+C05,J1,REST APIs,missing,
+C05,J1,PostgreSQL and relational database design,missing,
+C05,J1,Distributed systems,matched,Distributed systems
+C05,J1,"Docker, AWS, Azure or GCP",missing,
+C05,J1,Linux,missing,
+C06,J13,Python,matched,Python
+C06,J13,Django,matched,Django
+C06,J13,PostgreSQL,matched,PostgreSQL
+C06,J13,REST APIs,matched,REST APIs
+C06,J13,Docker,matched,Docker
+C07,J9,SQL,matched,SQL
+C07,J9,Excel,matched,Excel
+C07,J9,Power BI or Tableau,matched,Power BI
+C07,J9,Python for data analysis,missing,
+C08,J5,Python,matched,Python
+C08,J5,Large language models (LLMs),missing,
+C08,J5,Retrieval augmented generation (RAG),missing,
+C08,J5,REST APIs,missing,
+C08,J5,Git,matched,Git
+C08,J5,Interest in AI agents,missing,
+C09,J12,HTML and CSS,missing,
+C09,J12,JavaScript,matched,JavaScript
+C09,J12,React,matched,React
+C09,J12,Git,matched,Git
+C10,J2,Figma,matched,Figma
+C10,J2,Wireframing and prototyping,missing,
+C10,J2,User research and usability testing,missing,
+C10,J2,Design systems,missing,
+C10,J2,Accessibility (WCAG),missing,
+C10,J2,Portfolio with end-to-end case studies,missing,
+C10,J2,Good English,missing,
+C11,J9,SQL,matched,SQL
+C11,J9,Excel,matched,Excel
+C11,J9,Power BI or Tableau,matched,Tableau
+C11,J9,Python for data analysis,missing,
+C12,J10,Linux,missing,
+C12,J10,Docker,missing,
+C12,J10,Kubernetes,matched,k8s
+C12,J10,Terraform,matched,terraform
+C12,J10,AWS,missing,
+C12,J10,Python or Bash,matched,bash
+C13,J13,Python,matched,Python
+C13,J13,Django,matched,Django
+C13,J13,PostgreSQL,matched,PostgreSQL
+C13,J13,REST APIs,matched,REST APIs
+C13,J13,Docker,matched,Docker
+C14,J1,Python,matched,Python
+C14,J1,FastAPI or Django,matched,FastAPI
+C14,J1,REST APIs,matched,REST APIs
+C14,J1,PostgreSQL and relational database design,missing,
+C14,J1,Distributed systems,matched,Distributed systems
+C14,J1,"Docker, AWS, Azure or GCP",missing,
+C14,J1,Linux,matched,Linux
+F07,J11,Google Ads or Meta Ads,missing,
+F07,J11,SEO,missing,
+F07,J11,Email marketing,missing,
+F07,J11,Analytics tools such as GA4,missing,
+F14,J9,SQL,matched,SQL
+F14,J9,Excel,missing,
+F14,J9,Power BI or Tableau,matched,Tableau
+F14,J9,Python for data analysis,missing,
+F21,J11,Google Ads or Meta Ads,matched,Google Ads
+F21,J11,SEO,matched,SEO
+F21,J11,Email marketing,missing,
+F21,J11,Analytics tools such as GA4,missing,
+F22,J11,Google Ads or Meta Ads,missing,
+F22,J11,SEO,missing,
+F22,J11,Email marketing,missing,
+F22,J11,Analytics tools such as GA4,missing,
+F19,J12,HTML and CSS,missing,
+F19,J12,JavaScript,matched,JavaScript
+F19,J12,React,matched,React
+F19,J12,Git,matched,Git
+F15,J9,SQL,matched,SQL
+F15,J9,Excel,matched,Excel
+F15,J9,Power BI or Tableau,matched,Power BI
+F15,J9,Python for data analysis,missing,
+F17,J9,SQL,missing,
+F17,J9,Excel,matched,Excel
+F17,J9,Power BI or Tableau,missing,
+F17,J9,Python for data analysis,missing,
+F23,J11,Google Ads or Meta Ads,missing,
+F23,J11,SEO,missing,
+F23,J11,Email marketing,missing,
+F23,J11,Analytics tools such as GA4,missing,

@@ -1,0 +1,55 @@
+{
+ "cv_id": "C11",
+ "language": "en",
+ "file": "cvs/C11.txt",
+ "skills": [
+  "Excel",
+  "SQL",
+  "Tableau",
+  "Python",
+  "Stakeholder management"
+ ],
+ "soft_skills": [],
+ "education": [
+  {
+   "degree": "B.A. in Business Administration",
+   "institution": "Fictional University",
+   "dates": "2017"
+  }
+ ],
+ "projects": [
+  {
+   "name": "Sales dashboard",
+   "bullets": [
+    "SQL queries and a Tableau dashboard used by the sales team"
+   ]
+  },
+  {
+   "name": "Churn analysis",
+   "bullets": [
+    "Explored churn drivers in Python and pandas"
+   ]
+  }
+ ],
+ "certifications": [
+  {
+   "name": "Google Data Analytics Certificate"
+  }
+ ],
+ "notes": "Career changer: long employment history, short analytics history.",
+ "total_months": 105,
+ "experience": [
+  {
+   "title": "Marketing Manager",
+   "company": "Fictional Foods",
+   "dates": "Mar 2018 - Present",
+   "description": [
+    "Owned the campaign budget and reported on channel performance",
+    "Built the team's first sales dashboard in SQL and Tableau"
+   ],
+   "months": 105,
+   "approximate": false,
+   "ambiguous": false
+  }
+ ]
+}

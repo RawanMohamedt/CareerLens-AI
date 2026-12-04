@@ -1,0 +1,31 @@
+{
+ "job_id": "J6",
+ "job_title": "Digital Marketing Specialist",
+ "career_field": "",
+ "seniority_level": "",
+ "required_skills": [
+  "Google Ads",
+  "Meta Ads",
+  "SEO tools such as Search Console, Ahrefs or Semrush",
+  "Google Analytics 4 and Tag Manager",
+  "Email marketing platforms",
+  "Copywriting"
+ ],
+ "preferred_skills": [],
+ "responsibilities": [
+  "Plan, launch and improve paid campaigns on Google, Meta, LinkedIn and TikTok",
+  "Run SEO: keyword research and on-page work",
+  "Manage social media calendars",
+  "Run email and lifecycle campaigns",
+  "Set up tracking, UTM tags and conversion events",
+  "Run A/B tests and report weekly on cost per acquisition"
+ ],
+ "experience_requirements": [
+  "2-4 years of digital marketing"
+ ],
+ "education_requirements": [],
+ "required_years": 2,
+ "has_headings": true,
+ "notes": "Carried from dataset v1, unchanged.",
+ "file": "jobs/J6.txt"
+}

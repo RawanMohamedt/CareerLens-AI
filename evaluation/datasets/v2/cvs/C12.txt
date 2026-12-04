@@ -1,0 +1,23 @@
+Candidate C12
+Platform Engineer
+Email: candidate.c12@example.com
+
+SUMMARY
+Platform engineer writing tool names the way the tools write them.
+
+EDUCATION
+B.Sc. in Computer Science, Fictional Institute, 2020
+
+EXPERIENCE
+Platform Engineer - Fictional Cloud Co (Feb 2021 - Present)
+- Ran Kubernetes clusters and Terraform modules
+- Kept CI pipelines green
+
+SKILLS
+- NodeJS
+- postgres
+- CI-CD
+- C++
+- bash
+- k8s
+- terraform

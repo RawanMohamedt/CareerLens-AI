@@ -1,0 +1,2751 @@
+{
+ "dataset": "v2",
+ "cases": 46,
+ "cvs": 38,
+ "jobs": 12,
+ "git_commit": "a10d07a",
+ "job_lists": {
+  "jobs": 12,
+  "headings": {
+   "required_skills": {
+    "precision": 0.925,
+    "recall": 1.0,
+    "f1": 0.961,
+    "predicted": 67,
+    "gold": 62,
+    "correct": 62,
+    "items": 11
+   },
+   "preferred_skills": {
+    "precision": 0.7,
+    "recall": 1.0,
+    "f1": 0.824,
+    "predicted": 10,
+    "gold": 7,
+    "correct": 7,
+    "items": 11
+   },
+   "responsibilities": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "predicted": 55,
+    "gold": 55,
+    "correct": 55,
+    "items": 11
+   },
+   "experience_requirements": {
+    "precision": 0.4,
+    "recall": 0.364,
+    "f1": 0.381,
+    "predicted": 10,
+    "gold": 11,
+    "correct": 4,
+    "items": 11
+   },
+   "education_requirements": {
+    "precision": 0.4,
+    "recall": 0.286,
+    "f1": 0.333,
+    "predicted": 5,
+    "gold": 7,
+    "correct": 2,
+    "items": 11
+   }
+  },
+  "headings_label_stripped": {
+   "required_skills": {
+    "precision": 0.925,
+    "recall": 1.0,
+    "f1": 0.961,
+    "predicted": 67,
+    "gold": 62,
+    "correct": 62,
+    "items": 11
+   },
+   "preferred_skills": {
+    "precision": 0.6,
+    "recall": 0.857,
+    "f1": 0.706,
+    "predicted": 10,
+    "gold": 7,
+    "correct": 6,
+    "items": 11
+   },
+   "responsibilities": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "predicted": 55,
+    "gold": 55,
+    "correct": 55,
+    "items": 11
+   },
+   "experience_requirements": {
+    "precision": 1.0,
+    "recall": 0.909,
+    "f1": 0.952,
+    "predicted": 10,
+    "gold": 11,
+    "correct": 10,
+    "items": 11
+   },
+   "education_requirements": {
+    "precision": 1.0,
+    "recall": 0.714,
+    "f1": 0.833,
+    "predicted": 5,
+    "gold": 7,
+    "correct": 5,
+    "items": 11
+   }
+  },
+  "no_headings": {
+   "required_skills": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "predicted": 0,
+    "gold": 6,
+    "correct": 0,
+    "items": 1
+   },
+   "preferred_skills": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "predicted": 0,
+    "gold": 3,
+    "correct": 0,
+    "items": 1
+   },
+   "responsibilities": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "predicted": 0,
+    "gold": 0,
+    "correct": 0,
+    "items": 1
+   },
+   "experience_requirements": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "predicted": 0,
+    "gold": 1,
+    "correct": 0,
+    "items": 1
+   },
+   "education_requirements": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "predicted": 0,
+    "gold": 0,
+    "correct": 0,
+    "items": 1
+   }
+  },
+  "per_job": [
+   {
+    "job_id": "J1",
+    "has_headings": true,
+    "fields": {
+     "required_skills": {
+      "precision": 0.875,
+      "recall": 1.0,
+      "f1": 0.933,
+      "predicted": 8,
+      "gold": 7,
+      "correct": 7,
+      "missed": [],
+      "extra": [
+       "education not specified"
+      ]
+     },
+     "preferred_skills": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "predicted": 0,
+      "gold": 0,
+      "correct": 0,
+      "missed": [],
+      "extra": []
+     },
+     "responsibilities": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "predicted": 5,
+      "gold": 5,
+      "correct": 5,
+      "missed": [],
+      "extra": []
+     },
+     "experience_requirements": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "predicted": 1,
+      "gold": 1,
+      "correct": 0,
+      "missed": [
+       "5+ years of python backend experience"
+      ],
+      "extra": [
+       "experience 5+ years of python backend experience"
+      ]
+     },
+     "education_requirements": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "predicted": 0,
+      "gold": 0,
+      "correct": 0,
+      "missed": [],
+      "extra": []
+     }
+    }
+   },
+   {
+    "job_id": "J10",
+    "has_headings": false,
+    "fields": {
+     "required_skills": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "predicted": 0,
+      "gold": 6,
+      "correct": 0,
+      "missed": [
+       "aws",
+       "docker",
+       "kubernetes",
+       "linux",
+       "python or bash",
+       "terraform"
+      ],
+      "extra": []
+     },
+     "preferred_skills": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "predicted": 0,
+      "gold": 3,
+      "correct": 0,
+      "missed": [
+       "cost optimisation experience",
+       "go",
+       "prometheus"
+      ],
+      "extra": []
+     },
+     "responsibilities": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "predicted": 0,
+      "gold": 0,
+      "correct": 0,
+      "missed": [],
+      "extra": []
+     },
+     "experience_requirements": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "predicted": 0,
+      "gold": 1,
+      "correct": 0,
+      "missed": [
+       "around 3 years of hands on platform work"
+      ],
+      "extra": []
+     },
+     "education_requirements": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "predicted": 0,
+      "gold": 0,
+      "correct": 0,
+      "missed": [],
+      "extra": []
+     }
+    }
+   },
+   {
+    "job_id": "J11",
+    "has_headings": true,
+    "fields": {
+     "required_skills": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "predicted": 4,
+      "gold": 4,
+      "correct": 4,
+      "missed": [],
+      "extra": []
+     },
+     "preferred_skills": {
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.667,
+      "predicted": 4,
+      "gold": 2,
+      "correct": 2,
+      "missed": [],
+      "extra": [
+       "education bachelor s degree preferred",
+       "experience 4+ years"
+      ]
+     },
+     "responsibilities": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "predicted": 4,
+      "gold": 4,
+      "correct": 4,
+      "missed": [],
+      "extra": []
+     },
+     "experience_requirements": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "predicted": 1,
+      "gold": 1,
+      "correct": 1,
+      "missed": [],
+      "extra": []
+     },
+     "education_requirements": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "predicted": 0,
+      "gold": 1,
+      "correct": 0,
+      "missed": [
+       "bachelor s degree preferred"
+      ],
+      "extra": []
+     }
+    }
+   },
+   {
+    "job_id": "J12",
+    "has_headings": true,
+    "fields": {
+     "required_skills": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "predicted": 4,
+      "gold": 4,
+      "correct": 4,
+      "missed": [],
+      "extra": []
+     },
+     "preferred_skills": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "predicted": 0,
+      "gold": 0,
+      "correct": 0,
+      "missed": [],
+      "extra": []
+     },
+     "responsibilities": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "predicted": 4,
+      "gold": 4,
+      "correct": 4,
+      "missed": [],
+      "extra": []
+     },
+     "experience_requirements": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "predicted": 1,
+      "gold": 1,
+      "correct": 1,
+      "missed": [],
+      "extra": []
+     },
+     "education_requirements": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "predicted": 1,
+      "gold": 1,
+      "correct": 1,
+      "missed": [],
+      "extra": []
+     }
+    }
+   },
+   {
+    "job_id": "J13",
+    "has_headings": true,
+    "fields": {
+     "required_skills": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "predicted": 5,
+      "gold": 5,
+      "correct": 5,
+      "missed": [],
+      "extra": []
+     },
+     "preferred_skills": {
+      "precision": 0.667,
+      "recall": 1.0,
+      "f1": 0.8,
+      "predicted": 3,
+      "gold": 2,
+      "correct": 2,
+      "missed": [],
+      "extra": [
+       "education not specified"
+      ]
+     },
+     "responsibilities": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "predicted": 4,
+      "gold": 4,
+      "correct": 4,
+      "missed": [],
+      "extra": []
+     },
+     "experience_requirements": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "predicted": 1,
+      "gold": 1,
+      "correct": 1,
+      "missed": [],
+      "extra": []
+     },
+     "education_requirements": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "predicted": 0,
+      "gold": 0,
+      "correct": 0,
+      "missed": [],
+      "extra": []
+     }
+    }
+   },
+   {
+    "job_id": "J2",
+    "has_headings": true,
+    "fields": {
+     "required_skills": {
+      "precision": 0.875,
+      "recall": 1.0,
+      "f1": 0.933,
+      "predicted": 8,
+      "gold": 7,
+      "correct": 7,
+      "missed": [],
+      "extra": [
+       "education not specified"
+      ]
+     },
+     "preferred_skills": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "predicted": 0,
+      "gold": 0,
+      "correct": 0,
+      "missed": [],
+      "extra": []
+     },
+     "responsibilities": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "predicted": 6,
+      "gold": 6,
+      "correct": 6,
+      "missed": [],
+      "extra": []
+     },
+     "experience_requirements": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "predicted": 1,
+      "gold": 1,
+      "correct": 0,
+      "missed": [
+       "3+ years in ui ux or product design"
+      ],
+      "extra": [
+       "experience 3+ years in ui ux or product design"
+      ]
+     },
+     "education_requirements": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "predicted": 0,
+      "gold": 0,
+      "correct": 0,
+      "missed": [],
+      "extra": []
+     }
+    }
+   },
+   {
+    "job_id": "J3",
+    "has_headings": true,
+    "fields": {
+     "required_skills": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "predicted": 6,
+      "gold": 6,
+      "correct": 6,
+      "missed": [],
+      "extra": []
+     },
+     "preferred_skills": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "predicted": 0,
+      "gold": 0,
+      "correct": 0,
+      "missed": [],
+      "extra": []
+     },
+     "responsibilities": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "predicted": 5,
+      "gold": 5,
+      "correct": 5,
+      "missed": [],
+      "extra": []
+     },
+     "experience_requirements": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "predicted": 1,
+      "gold": 1,
+      "correct": 0,
+      "missed": [
+       "5+ years in ui ux design in a design system role"
+      ],
+      "extra": [
+       "experience 5+ years in ui ux design in a design system role"
+      ]
+     },
+     "education_requirements": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "predicted": 1,
+      "gold": 1,
+      "correct": 0,
+      "missed": [
+       "bachelor s degree in interaction design hci computer science or a related field"
+      ],
+      "extra": [
+       "education bachelor s degree in interaction design hci computer science or a related field"
+      ]
+     }
+    }
+   },
+   {
+    "job_id": "J4",
+    "has_headings": true,
+    "fields": {
+     "required_skills": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "predicted": 6,
+      "gold": 6,
+      "correct": 6,
+      "missed": [],
+      "extra": []
+     },
+     "preferred_skills": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "predicted": 0,
+      "gold": 0,
+      "correct": 0,
+      "missed": [],
+      "extra": []
+     },
+     "responsibilities": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "predicted": 6,
+      "gold": 6,
+      "correct": 6,
+      "missed": [],
+      "extra": []
+     },
+     "experience_requirements": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "predicted": 1,
+      "gold": 1,
+      "correct": 0,
+      "missed": [
+       "0 2 years"
+      ],
+      "extra": [
+       "experience 0 2 years"
+      ]
+     },
+     "education_requirements": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "predicted": 1,
+      "gold": 1,
+      "correct": 0,
+      "missed": [
+       "bachelor s degree in a quantitative field"
+      ],
+      "extra": [
+       "education bachelor s degree in a quantitative field"
+      ]
+     }
+    }
+   },
+   {
+    "job_id": "J5",
+    "has_headings": true,
+    "fields": {
+     "required_skills": {
+      "precision": 0.75,
+      "recall": 1.0,
+      "f1": 0.857,
+      "predicted": 8,
+      "gold": 6,
+      "correct": 6,
+      "missed": [],
+      "extra": [
+       "education currently studying computer science ai or a related field",
+       "experience internship no professional experience required"
+      ]
+     },
+     "preferred_skills": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "predicted": 0,
+      "gold": 0,
+      "correct": 0,
+      "missed": [],
+      "extra": []
+     },
+     "responsibilities": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "predicted": 5,
+      "gold": 5,
+      "correct": 5,
+      "missed": [],
+      "extra": []
+     },
+     "experience_requirements": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "predicted": 0,
+      "gold": 1,
+      "correct": 0,
+      "missed": [
+       "internship no professional experience required"
+      ],
+      "extra": []
+     },
+     "education_requirements": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "predicted": 0,
+      "gold": 1,
+      "correct": 0,
+      "missed": [
+       "currently studying computer science ai or a related field"
+      ],
+      "extra": []
+     }
+    }
+   },
+   {
+    "job_id": "J6",
+    "has_headings": true,
+    "fields": {
+     "required_skills": {
+      "precision": 0.857,
+      "recall": 1.0,
+      "f1": 0.923,
+      "predicted": 7,
+      "gold": 6,
+      "correct": 6,
+      "missed": [],
+      "extra": [
+       "education not specified"
+      ]
+     },
+     "preferred_skills": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "predicted": 0,
+      "gold": 0,
+      "correct": 0,
+      "missed": [],
+      "extra": []
+     },
+     "responsibilities": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "predicted": 6,
+      "gold": 6,
+      "correct": 6,
+      "missed": [],
+      "extra": []
+     },
+     "experience_requirements": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "predicted": 1,
+      "gold": 1,
+      "correct": 0,
+      "missed": [
+       "2 4 years of digital marketing"
+      ],
+      "extra": [
+       "experience 2 4 years of digital marketing"
+      ]
+     },
+     "education_requirements": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "predicted": 0,
+      "gold": 0,
+      "correct": 0,
+      "missed": [],
+      "extra": []
+     }
+    }
+   },
+   {
+    "job_id": "J7en",
+    "has_headings": true,
+    "fields": {
+     "required_skills": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "predicted": 7,
+      "gold": 7,
+      "correct": 7,
+      "missed": [],
+      "extra": []
+     },
+     "preferred_skills": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "predicted": 0,
+      "gold": 0,
+      "correct": 0,
+      "missed": [],
+      "extra": []
+     },
+     "responsibilities": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "predicted": 6,
+      "gold": 6,
+      "correct": 6,
+      "missed": [],
+      "extra": []
+     },
+     "experience_requirements": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "predicted": 1,
+      "gold": 1,
+      "correct": 0,
+      "missed": [
+       "2 4 years of backend development"
+      ],
+      "extra": [
+       "experience 2 4 years of backend development"
+      ]
+     },
+     "education_requirements": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "predicted": 1,
+      "gold": 1,
+      "correct": 0,
+      "missed": [
+       "bachelor s degree in computer science or equivalent"
+      ],
+      "extra": [
+       "education bachelor s degree in computer science or equivalent"
+      ]
+     }
+    }
+   },
+   {
+    "job_id": "J9",
+    "has_headings": true,
+    "fields": {
+     "required_skills": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "predicted": 4,
+      "gold": 4,
+      "correct": 4,
+      "missed": [],
+      "extra": []
+     },
+     "preferred_skills": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "predicted": 3,
+      "gold": 3,
+      "correct": 3,
+      "missed": [],
+      "extra": []
+     },
+     "responsibilities": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "predicted": 4,
+      "gold": 4,
+      "correct": 4,
+      "missed": [],
+      "extra": []
+     },
+     "experience_requirements": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "predicted": 1,
+      "gold": 1,
+      "correct": 1,
+      "missed": [],
+      "extra": []
+     },
+     "education_requirements": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "predicted": 1,
+      "gold": 1,
+      "correct": 1,
+      "missed": [],
+      "extra": []
+     }
+    }
+   }
+  ]
+ },
+ "skill_pairs": {
+  "pairs": 57,
+  "three_way_accuracy": 0.526,
+  "confusion": {
+   "same": {
+    "matched": 16,
+    "review": 5,
+    "missing": 4
+   },
+   "related": {
+    "matched": 0,
+    "review": 2,
+    "missing": 18
+   },
+   "different": {
+    "matched": 0,
+    "review": 0,
+    "missing": 12
+   }
+  },
+  "binary": {
+   "positive": "a pair labelled same is a match",
+   "precision": 1.0,
+   "recall": 0.64,
+   "f1": 0.78,
+   "tp": 16,
+   "fp": 0,
+   "fn": 9,
+   "tn": 32
+  },
+  "wrong_matches": [],
+  "same_called_review": [
+   {
+    "cv_skill": "Amazon Web Services",
+    "requirement": "AWS",
+    "label": "same",
+    "expected": "matched",
+    "got": "review"
+   },
+   {
+    "cv_skill": "Natural Language Processing",
+    "requirement": "NLP",
+    "label": "same",
+    "expected": "matched",
+    "got": "review"
+   },
+   {
+    "cv_skill": "Unit testing",
+    "requirement": "Writing unit tests",
+    "label": "same",
+    "expected": "matched",
+    "got": "review"
+   },
+   {
+    "cv_skill": "Search engine optimization",
+    "requirement": "SEO",
+    "label": "same",
+    "expected": "matched",
+    "got": "review"
+   },
+   {
+    "cv_skill": "Email marketing",
+    "requirement": "Email campaigns",
+    "label": "same",
+    "expected": "matched",
+    "got": "review"
+   }
+  ],
+  "same_missed": [
+   {
+    "cv_skill": "Machine learning",
+    "requirement": "ML",
+    "label": "same",
+    "expected": "matched",
+    "got": "missing"
+   },
+   {
+    "cv_skill": "Large language models",
+    "requirement": "LLMs",
+    "label": "same",
+    "expected": "matched",
+    "got": "missing"
+   },
+   {
+    "cv_skill": "Google Analytics",
+    "requirement": "GA4",
+    "label": "same",
+    "expected": "matched",
+    "got": "missing"
+   },
+   {
+    "cv_skill": "CI/CD",
+    "requirement": "Continuous integration",
+    "label": "same",
+    "expected": "matched",
+    "got": "missing"
+   }
+  ],
+  "related_dropped": [
+   {
+    "cv_skill": "Python",
+    "requirement": "Django",
+    "label": "related",
+    "expected": "review",
+    "got": "missing"
+   },
+   {
+    "cv_skill": "HTML",
+    "requirement": "React",
+    "label": "related",
+    "expected": "review",
+    "got": "missing"
+   },
+   {
+    "cv_skill": "SQL",
+    "requirement": "Database administration",
+    "label": "related",
+    "expected": "review",
+    "got": "missing"
+   },
+   {
+    "cv_skill": "JavaScript",
+    "requirement": "TypeScript",
+    "label": "related",
+    "expected": "review",
+    "got": "missing"
+   },
+   {
+    "cv_skill": "MySQL",
+    "requirement": "PostgreSQL",
+    "label": "related",
+    "expected": "review",
+    "got": "missing"
+   },
+   {
+    "cv_skill": "TensorFlow",
+    "requirement": "PyTorch",
+    "label": "related",
+    "expected": "review",
+    "got": "missing"
+   },
+   {
+    "cv_skill": "Docker",
+    "requirement": "Kubernetes",
+    "label": "related",
+    "expected": "review",
+    "got": "missing"
+   },
+   {
+    "cv_skill": "Flask",
+    "requirement": "FastAPI",
+    "label": "related",
+    "expected": "review",
+    "got": "missing"
+   },
+   {
+    "cv_skill": "Java",
+    "requirement": "Spring Boot",
+    "label": "related",
+    "expected": "review",
+    "got": "missing"
+   },
+   {
+    "cv_skill": "Figma",
+    "requirement": "Adobe XD",
+    "label": "related",
+    "expected": "review",
+    "got": "missing"
+   },
+   {
+    "cv_skill": "Pandas",
+    "requirement": "Machine learning",
+    "label": "related",
+    "expected": "review",
+    "got": "missing"
+   },
+   {
+    "cv_skill": "Node.js",
+    "requirement": "Express",
+    "label": "related",
+    "expected": "review",
+    "got": "missing"
+   },
+   {
+    "cv_skill": "AWS",
+    "requirement": "Azure",
+    "label": "related",
+    "expected": "review",
+    "got": "missing"
+   },
+   {
+    "cv_skill": "Scikit-learn",
+    "requirement": "Deep Learning",
+    "label": "related",
+    "expected": "review",
+    "got": "missing"
+   },
+   {
+    "cv_skill": "PHP",
+    "requirement": "Laravel",
+    "label": "related",
+    "expected": "review",
+    "got": "missing"
+   },
+   {
+    "cv_skill": "SEO",
+    "requirement": "Paid advertising",
+    "label": "related",
+    "expected": "review",
+    "got": "missing"
+   },
+   {
+    "cv_skill": "Prototyping",
+    "requirement": "Usability testing",
+    "label": "related",
+    "expected": "review",
+    "got": "missing"
+   },
+   {
+    "cv_skill": "Excel",
+    "requirement": "Data analysis",
+    "label": "related",
+    "expected": "review",
+    "got": "missing"
+   }
+  ],
+  "all_errors": [
+   {
+    "cv_skill": "Amazon Web Services",
+    "requirement": "AWS",
+    "label": "same",
+    "expected": "matched",
+    "got": "review"
+   },
+   {
+    "cv_skill": "Machine learning",
+    "requirement": "ML",
+    "label": "same",
+    "expected": "matched",
+    "got": "missing"
+   },
+   {
+    "cv_skill": "Natural Language Processing",
+    "requirement": "NLP",
+    "label": "same",
+    "expected": "matched",
+    "got": "review"
+   },
+   {
+    "cv_skill": "Large language models",
+    "requirement": "LLMs",
+    "label": "same",
+    "expected": "matched",
+    "got": "missing"
+   },
+   {
+    "cv_skill": "Google Analytics",
+    "requirement": "GA4",
+    "label": "same",
+    "expected": "matched",
+    "got": "missing"
+   },
+   {
+    "cv_skill": "Unit testing",
+    "requirement": "Writing unit tests",
+    "label": "same",
+    "expected": "matched",
+    "got": "review"
+   },
+   {
+    "cv_skill": "CI/CD",
+    "requirement": "Continuous integration",
+    "label": "same",
+    "expected": "matched",
+    "got": "missing"
+   },
+   {
+    "cv_skill": "Search engine optimization",
+    "requirement": "SEO",
+    "label": "same",
+    "expected": "matched",
+    "got": "review"
+   },
+   {
+    "cv_skill": "Email marketing",
+    "requirement": "Email campaigns",
+    "label": "same",
+    "expected": "matched",
+    "got": "review"
+   },
+   {
+    "cv_skill": "Python",
+    "requirement": "Django",
+    "label": "related",
+    "expected": "review",
+    "got": "missing"
+   },
+   {
+    "cv_skill": "HTML",
+    "requirement": "React",
+    "label": "related",
+    "expected": "review",
+    "got": "missing"
+   },
+   {
+    "cv_skill": "SQL",
+    "requirement": "Database administration",
+    "label": "related",
+    "expected": "review",
+    "got": "missing"
+   },
+   {
+    "cv_skill": "JavaScript",
+    "requirement": "TypeScript",
+    "label": "related",
+    "expected": "review",
+    "got": "missing"
+   },
+   {
+    "cv_skill": "MySQL",
+    "requirement": "PostgreSQL",
+    "label": "related",
+    "expected": "review",
+    "got": "missing"
+   },
+   {
+    "cv_skill": "TensorFlow",
+    "requirement": "PyTorch",
+    "label": "related",
+    "expected": "review",
+    "got": "missing"
+   },
+   {
+    "cv_skill": "Docker",
+    "requirement": "Kubernetes",
+    "label": "related",
+    "expected": "review",
+    "got": "missing"
+   },
+   {
+    "cv_skill": "Flask",
+    "requirement": "FastAPI",
+    "label": "related",
+    "expected": "review",
+    "got": "missing"
+   },
+   {
+    "cv_skill": "Java",
+    "requirement": "Spring Boot",
+    "label": "related",
+    "expected": "review",
+    "got": "missing"
+   },
+   {
+    "cv_skill": "Figma",
+    "requirement": "Adobe XD",
+    "label": "related",
+    "expected": "review",
+    "got": "missing"
+   },
+   {
+    "cv_skill": "Pandas",
+    "requirement": "Machine learning",
+    "label": "related",
+    "expected": "review",
+    "got": "missing"
+   },
+   {
+    "cv_skill": "Node.js",
+    "requirement": "Express",
+    "label": "related",
+    "expected": "review",
+    "got": "missing"
+   },
+   {
+    "cv_skill": "AWS",
+    "requirement": "Azure",
+    "label": "related",
+    "expected": "review",
+    "got": "missing"
+   },
+   {
+    "cv_skill": "Scikit-learn",
+    "requirement": "Deep Learning",
+    "label": "related",
+    "expected": "review",
+    "got": "missing"
+   },
+   {
+    "cv_skill": "PHP",
+    "requirement": "Laravel",
+    "label": "related",
+    "expected": "review",
+    "got": "missing"
+   },
+   {
+    "cv_skill": "SEO",
+    "requirement": "Paid advertising",
+    "label": "related",
+    "expected": "review",
+    "got": "missing"
+   },
+   {
+    "cv_skill": "Prototyping",
+    "requirement": "Usability testing",
+    "label": "related",
+    "expected": "review",
+    "got": "missing"
+   },
+   {
+    "cv_skill": "Excel",
+    "requirement": "Data analysis",
+    "label": "related",
+    "expected": "review",
+    "got": "missing"
+   }
+  ]
+ },
+ "responsibility_pairs": {
+  "pairs": 26,
+  "threshold": 0.48,
+  "precision": 1.0,
+  "recall": 0.615,
+  "f1": 0.762,
+  "tp": 8,
+  "fp": 0,
+  "fn": 5,
+  "tn": 13,
+  "errors": [
+   {
+    "cv_line": "Deployed services on AWS with Docker",
+    "job_responsibility": "Own services from design to production and keep them reliable",
+    "expected": "match",
+    "got": "no match"
+   },
+   {
+    "cv_line": "Built churn models with scikit-learn and XGBoost",
+    "job_responsibility": "Build and evaluate machine learning models",
+    "expected": "match",
+    "got": "no match"
+   },
+   {
+    "cv_line": "Built a RAG chatbot with FAISS and a large language model",
+    "job_responsibility": "Build retrieval pipelines with vector databases",
+    "expected": "match",
+    "got": "no match"
+   },
+   {
+    "cv_line": "Wrote unit tests with pytest",
+    "job_responsibility": "Write automated tests for backend services",
+    "expected": "match",
+    "got": "no match"
+   },
+   {
+    "cv_line": "Presented results to management with dashboards",
+    "job_responsibility": "Present findings to stakeholders",
+    "expected": "match",
+    "got": "no match"
+   }
+  ]
+ },
+ "oracle": {
+  "matching": {
+   "verdict": {
+    "cases": 46,
+    "scored": 46,
+    "failed": [],
+    "accuracy": 0.565,
+    "correct": 26,
+    "macro_f1": 0.56,
+    "within_one_step": 45,
+    "per_class": {
+     "suitable": {
+      "precision": 0.556,
+      "recall": 0.833,
+      "f1": 0.667,
+      "support": 12
+     },
+     "partial": {
+      "precision": 0.833,
+      "recall": 0.217,
+      "f1": 0.345,
+      "support": 23
+     },
+     "not_suitable": {
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.667,
+      "support": 11
+     }
+    },
+    "confusion": {
+     "suitable": {
+      "suitable": 10,
+      "partial": 1,
+      "not_suitable": 1
+     },
+     "partial": {
+      "suitable": 8,
+      "partial": 5,
+      "not_suitable": 10
+     },
+     "not_suitable": {
+      "suitable": 0,
+      "partial": 0,
+      "not_suitable": 11
+     }
+    },
+    "false_accepts": [],
+    "false_rejects": [
+     "C08-J5"
+    ],
+    "wrong": [
+     "F02-J1",
+     "F08-J2",
+     "F09-J2",
+     "F11-J2",
+     "F16-J4",
+     "F18-J5",
+     "F22-J6",
+     "F28-J7en",
+     "F30-J7en",
+     "C03-J1",
+     "C05-J1",
+     "C07-J9",
+     "C08-J5",
+     "C09-J12",
+     "C10-J2",
+     "C11-J9",
+     "C12-J10",
+     "F21-J11",
+     "F22-J11",
+     "F15-J9"
+    ]
+   },
+   "separation": {
+    "mean_score": {
+     "suitable": 70.51,
+     "partial": 49.0,
+     "not_suitable": 12.57
+    },
+    "auc_suitable_vs_rest": 0.877,
+    "auc_suitable_vs_partial": 0.819,
+    "auc_partial_vs_not_suitable": 0.957
+   },
+   "ranking": {
+    "pairwise_agreement": 1.0,
+    "pairs": 68,
+    "per_job": {
+     "J1": 1.0,
+     "J11": 1.0,
+     "J2": 1.0,
+     "J3": 1.0,
+     "J4": 1.0,
+     "J5": 1.0,
+     "J6": 1.0,
+     "J9": 1.0
+    }
+   }
+  },
+  "settled": {
+   "cases": 33,
+   "verdict": {
+    "cases": 33,
+    "scored": 33,
+    "failed": [],
+    "accuracy": 0.606,
+    "correct": 20,
+    "macro_f1": 0.594,
+    "within_one_step": 32,
+    "per_class": {
+     "suitable": {
+      "precision": 0.9,
+      "recall": 0.818,
+      "f1": 0.857,
+      "support": 11
+     },
+     "partial": {
+      "precision": 0.75,
+      "recall": 0.214,
+      "f1": 0.333,
+      "support": 14
+     },
+     "not_suitable": {
+      "precision": 0.421,
+      "recall": 1.0,
+      "f1": 0.593,
+      "support": 8
+     }
+    },
+    "confusion": {
+     "suitable": {
+      "suitable": 9,
+      "partial": 1,
+      "not_suitable": 1
+     },
+     "partial": {
+      "suitable": 1,
+      "partial": 3,
+      "not_suitable": 10
+     },
+     "not_suitable": {
+      "suitable": 0,
+      "partial": 0,
+      "not_suitable": 8
+     }
+    },
+    "false_accepts": [],
+    "false_rejects": [
+     "C08-J5"
+    ],
+    "wrong": [
+     "F08-J2",
+     "F09-J2",
+     "F11-J2",
+     "F16-J4",
+     "F18-J5",
+     "F22-J6",
+     "F28-J7en",
+     "F30-J7en",
+     "C03-J1",
+     "C08-J5",
+     "C10-J2",
+     "C12-J10",
+     "F22-J11"
+    ]
+   }
+  },
+  "by_source": {
+   "v1": {
+    "cases": 24,
+    "verdict": {
+     "cases": 24,
+     "scored": 24,
+     "failed": [],
+     "accuracy": 0.625,
+     "correct": 15,
+     "macro_f1": 0.612,
+     "within_one_step": 24,
+     "per_class": {
+      "suitable": {
+       "precision": 0.833,
+       "recall": 0.833,
+       "f1": 0.833,
+       "support": 6
+      },
+      "partial": {
+       "precision": 0.667,
+       "recall": 0.2,
+       "f1": 0.308,
+       "support": 10
+      },
+      "not_suitable": {
+       "precision": 0.533,
+       "recall": 1.0,
+       "f1": 0.696,
+       "support": 8
+      }
+     },
+     "confusion": {
+      "suitable": {
+       "suitable": 5,
+       "partial": 1,
+       "not_suitable": 0
+      },
+      "partial": {
+       "suitable": 1,
+       "partial": 2,
+       "not_suitable": 7
+      },
+      "not_suitable": {
+       "suitable": 0,
+       "partial": 0,
+       "not_suitable": 8
+      }
+     },
+     "false_accepts": [],
+     "false_rejects": [],
+     "wrong": [
+      "F02-J1",
+      "F08-J2",
+      "F09-J2",
+      "F11-J2",
+      "F16-J4",
+      "F18-J5",
+      "F22-J6",
+      "F28-J7en",
+      "F30-J7en"
+     ]
+    }
+   },
+   "v2": {
+    "cases": 22,
+    "verdict": {
+     "cases": 22,
+     "scored": 22,
+     "failed": [],
+     "accuracy": 0.5,
+     "correct": 11,
+     "macro_f1": 0.51,
+     "within_one_step": 21,
+     "per_class": {
+      "suitable": {
+       "precision": 0.417,
+       "recall": 0.833,
+       "f1": 0.556,
+       "support": 6
+      },
+      "partial": {
+       "precision": 1.0,
+       "recall": 0.231,
+       "f1": 0.375,
+       "support": 13
+      },
+      "not_suitable": {
+       "precision": 0.429,
+       "recall": 1.0,
+       "f1": 0.6,
+       "support": 3
+      }
+     },
+     "confusion": {
+      "suitable": {
+       "suitable": 5,
+       "partial": 0,
+       "not_suitable": 1
+      },
+      "partial": {
+       "suitable": 7,
+       "partial": 3,
+       "not_suitable": 3
+      },
+      "not_suitable": {
+       "suitable": 0,
+       "partial": 0,
+       "not_suitable": 3
+      }
+     },
+     "false_accepts": [],
+     "false_rejects": [
+      "C08-J5"
+     ],
+     "wrong": [
+      "C03-J1",
+      "C05-J1",
+      "C07-J9",
+      "C08-J5",
+      "C09-J12",
+      "C10-J2",
+      "C11-J9",
+      "C12-J10",
+      "F21-J11",
+      "F22-J11",
+      "F15-J9"
+     ]
+    }
+   }
+  },
+  "boundary_cases": {
+   "F02-J1": [
+    "experience within 3 months of the 5-year line"
+   ],
+   "F12-J3": [
+    "education answer is partial"
+   ],
+   "F15-J4": [
+    "education answer is partial"
+   ],
+   "F17-J4": [
+    "education answer is partial"
+   ],
+   "C05-J1": [
+    "experience within 3 months of the 5-year line"
+   ],
+   "C07-J9": [
+    "experience within 3 months of the 3-year line"
+   ],
+   "C09-J12": [
+    "education answer is below"
+   ],
+   "C11-J9": [
+    "education answer is partial"
+   ],
+   "F21-J11": [
+    "experience within 3 months of the 4-year line"
+   ],
+   "F19-J12": [
+    "education answer is partial"
+   ],
+   "F15-J9": [
+    "experience within 3 months of the 3-year line",
+    "education answer is partial"
+   ],
+   "F17-J9": [
+    "education answer is partial"
+   ],
+   "F23-J11": [
+    "experience within 3 months of the 4-year line"
+   ]
+  },
+  "vs_stored_baseline": {
+   "cases": 24,
+   "same_class": 22,
+   "agreement": 0.917,
+   "changed": [
+    "F02-J1",
+    "F11-J2"
+   ]
+  },
+  "cases": 46,
+  "education": {
+   "agreement": 0.848,
+   "errors": [
+    {
+     "case": "F12-J3",
+     "expected": "partial",
+     "got": "meets",
+     "status": "completed",
+     "level": 1
+    },
+    {
+     "case": "F15-J4",
+     "expected": "partial",
+     "got": "meets",
+     "status": "completed",
+     "level": 1
+    },
+    {
+     "case": "F17-J4",
+     "expected": "partial",
+     "got": "meets",
+     "status": "completed",
+     "level": 1
+    },
+    {
+     "case": "C09-J12",
+     "expected": "below",
+     "got": "unknown",
+     "status": "completed",
+     "level": 0
+    },
+    {
+     "case": "C11-J9",
+     "expected": "partial",
+     "got": "meets",
+     "status": "completed",
+     "level": 1
+    },
+    {
+     "case": "F15-J9",
+     "expected": "partial",
+     "got": "meets",
+     "status": "completed",
+     "level": 1
+    },
+    {
+     "case": "F17-J9",
+     "expected": "partial",
+     "got": "meets",
+     "status": "completed",
+     "level": 1
+    }
+   ]
+  },
+  "experience": {
+   "agreement": 0.978,
+   "errors": [
+    {
+     "case": "C03-J1",
+     "expected": "unreadable",
+     "got": "short",
+     "candidate_years": 1.0,
+     "source": "dates"
+    }
+   ]
+  },
+  "skill_matching": {
+   "precision": 0.917,
+   "recall": 0.98,
+   "f1": 0.947,
+   "tp": 99,
+   "fp": 9,
+   "fn": 2,
+   "errors": [
+    {
+     "case": "F03-J1",
+     "kind": "wrong match",
+     "requirement": "REST APIs",
+     "cv_skill": "REST APIs"
+    },
+    {
+     "case": "F07-J2",
+     "kind": "wrong match",
+     "requirement": "Portfolio with end-to-end case studies",
+     "cv_skill": "a portfolio link or label"
+    },
+    {
+     "case": "F07-J2",
+     "kind": "wrong match",
+     "requirement": "Good English",
+     "cv_skill": "Good English"
+    },
+    {
+     "case": "F08-J2",
+     "kind": "wrong match",
+     "requirement": "Portfolio with end-to-end case studies",
+     "cv_skill": "a portfolio link or label"
+    },
+    {
+     "case": "F09-J2",
+     "kind": "wrong match",
+     "requirement": "Figma",
+     "cv_skill": "Basic Figma"
+    },
+    {
+     "case": "F11-J2",
+     "kind": "wrong match",
+     "requirement": "Figma",
+     "cv_skill": "Basic Figma"
+    },
+    {
+     "case": "F12-J3",
+     "kind": "wrong match",
+     "requirement": "UI and UX design for B2B enterprise products",
+     "cv_skill": "B2B enterprise UX"
+    },
+    {
+     "case": "F13-J3",
+     "kind": "wrong match",
+     "requirement": "Usability testing",
+     "cv_skill": "Usability testing"
+    },
+    {
+     "case": "F14-J4",
+     "kind": "missed match",
+     "requirement": "Data pipelines (Airflow or dbt)",
+     "cv_skill": "dbt"
+    },
+    {
+     "case": "F15-J4",
+     "kind": "wrong match",
+     "requirement": "Python",
+     "cv_skill": "Basic Python"
+    },
+    {
+     "case": "F21-J6",
+     "kind": "missed match",
+     "requirement": "SEO tools such as Search Console, Ahrefs or Semrush",
+     "cv_skill": "Semrush"
+    }
+   ]
+  },
+  "per_case": {
+   "F01-J1": {
+    "score": 78.42,
+    "status": "Potentially Suitable",
+    "sub_scores": {
+     "skills": 85.71,
+     "responsibilities": 39.4,
+     "experience": 100.0,
+     "education": 100.0
+    },
+    "review_skills": [
+     "PostgreSQL and relational database design",
+     "Docker, AWS, Azure or GCP"
+    ],
+    "missing_skills": [],
+    "experience_years_source": "dates",
+    "experience_notes": []
+   },
+   "F02-J1": {
+    "score": 60.41,
+    "status": "Potentially Suitable",
+    "sub_scores": {
+     "skills": 64.29,
+     "responsibilities": 17.4,
+     "experience": 100.0,
+     "education": 100.0
+    },
+    "review_skills": [
+     "PostgreSQL and relational database design"
+    ],
+    "missing_skills": [
+     "Distributed systems",
+     "Docker, AWS, Azure or GCP"
+    ],
+    "experience_years_source": "dates",
+    "experience_notes": []
+   },
+   "F03-J1": {
+    "score": 20.63,
+    "status": "Rejected",
+    "sub_scores": {
+     "skills": 28.57,
+     "responsibilities": 18.97,
+     "experience": 10.0,
+     "education": 100.0
+    },
+    "review_skills": [],
+    "missing_skills": [
+     "FastAPI or Django",
+     "PostgreSQL and relational database design",
+     "Distributed systems",
+     "Docker, AWS, Azure or GCP",
+     "Linux"
+    ],
+    "experience_years_source": "dates",
+    "experience_notes": []
+   },
+   "F04-J1": {
+    "score": 55.29,
+    "status": "Needs Review",
+    "sub_scores": {
+     "skills": 57.14,
+     "responsibilities": 22.34,
+     "experience": 100.0,
+     "education": 100.0
+    },
+    "review_skills": [
+     "PostgreSQL and relational database design",
+     "Docker, AWS, Azure or GCP"
+    ],
+    "missing_skills": [
+     "Python",
+     "FastAPI or Django"
+    ],
+    "experience_years_source": "dates",
+    "experience_notes": []
+   },
+   "F05-J1": {
+    "score": 15.8,
+    "status": "Rejected",
+    "sub_scores": {
+     "skills": 14.29,
+     "responsibilities": 22.96,
+     "experience": 100.0,
+     "education": 100.0
+    },
+    "review_skills": [],
+    "missing_skills": [
+     "FastAPI or Django",
+     "REST APIs",
+     "PostgreSQL and relational database design",
+     "Distributed systems",
+     "Docker, AWS, Azure or GCP",
+     "Linux"
+    ],
+    "experience_years_source": "dates",
+    "experience_notes": []
+   },
+   "F06-J1": {
+    "score": 4.87,
+    "status": "Rejected",
+    "sub_scores": {
+     "skills": 0.0,
+     "responsibilities": 17.58,
+     "experience": 100.0,
+     "education": 100.0
+    },
+    "review_skills": [],
+    "missing_skills": [
+     "Python",
+     "FastAPI or Django",
+     "REST APIs",
+     "PostgreSQL and relational database design",
+     "Distributed systems",
+     "Docker, AWS, Azure or GCP",
+     "Linux"
+    ],
+    "experience_years_source": "dates",
+    "experience_notes": []
+   },
+   "F07-J2": {
+    "score": 79.79,
+    "status": "Potentially Suitable",
+    "sub_scores": {
+     "skills": 78.57,
+     "responsibilities": 57.74,
+     "experience": 100.0,
+     "education": 100.0
+    },
+    "review_skills": [
+     "Wireframing and prototyping",
+     "Accessibility (WCAG)",
+     "User research and usability testing"
+    ],
+    "missing_skills": [],
+    "experience_years_source": "dates",
+    "experience_notes": []
+   },
+   "F08-J2": {
+    "score": 33.38,
+    "status": "Rejected",
+    "sub_scores": {
+     "skills": 35.71,
+     "responsibilities": 33.85,
+     "experience": 40.0,
+     "education": 100.0
+    },
+    "review_skills": [
+     "Wireframing and prototyping"
+    ],
+    "missing_skills": [
+     "User research and usability testing",
+     "Design systems",
+     "Accessibility (WCAG)",
+     "Good English"
+    ],
+    "experience_years_source": "dates",
+    "experience_notes": []
+   },
+   "F09-J2": {
+    "score": 17.58,
+    "status": "Rejected",
+    "sub_scores": {
+     "skills": 14.29,
+     "responsibilities": 27.34,
+     "experience": 100.0,
+     "education": 100.0
+    },
+    "review_skills": [],
+    "missing_skills": [
+     "Wireframing and prototyping",
+     "User research and usability testing",
+     "Design systems",
+     "Accessibility (WCAG)",
+     "Portfolio with end-to-end case studies",
+     "Good English"
+    ],
+    "experience_years_source": "dates",
+    "experience_notes": []
+   },
+   "F10-J2": {
+    "score": 2.69,
+    "status": "Rejected",
+    "sub_scores": {
+     "skills": 0.0,
+     "responsibilities": 10.14,
+     "experience": 100.0,
+     "education": 100.0
+    },
+    "review_skills": [],
+    "missing_skills": [
+     "Figma",
+     "Wireframing and prototyping",
+     "User research and usability testing",
+     "Design systems",
+     "Accessibility (WCAG)",
+     "Portfolio with end-to-end case studies",
+     "Good English"
+    ],
+    "experience_years_source": "dates",
+    "experience_notes": []
+   },
+   "F11-J2": {
+    "score": 33.21,
+    "status": "Rejected",
+    "sub_scores": {
+     "skills": 28.57,
+     "responsibilities": 35.33,
+     "experience": 100.0,
+     "education": 100.0
+    },
+    "review_skills": [
+     "Accessibility (WCAG)",
+     "User research and usability testing"
+    ],
+    "missing_skills": [
+     "Wireframing and prototyping",
+     "Design systems",
+     "Portfolio with end-to-end case studies",
+     "Good English"
+    ],
+    "experience_years_source": "dates",
+    "experience_notes": []
+   },
+   "F12-J3": {
+    "score": 81.4,
+    "status": "Potentially Suitable",
+    "sub_scores": {
+     "skills": 91.67,
+     "responsibilities": 50.09,
+     "experience": 100.0,
+     "education": 76.3
+    },
+    "review_skills": [
+     "Design tokens and atomic design"
+    ],
+    "missing_skills": [],
+    "experience_years_source": "dates",
+    "experience_notes": []
+   },
+   "F13-J3": {
+    "score": 26.56,
+    "status": "Rejected",
+    "sub_scores": {
+     "skills": 33.33,
+     "responsibilities": 27.2,
+     "experience": 24.0,
+     "education": 74.7
+    },
+    "review_skills": [],
+    "missing_skills": [
+     "Design systems",
+     "Design tokens and atomic design",
+     "UI and UX design for B2B enterprise products",
+     "Accessibility"
+    ],
+    "experience_years_source": "dates",
+    "experience_notes": []
+   },
+   "F14-J4": {
+    "score": 70.34,
+    "status": "Potentially Suitable",
+    "sub_scores": {
+     "skills": 66.67,
+     "responsibilities": 50.79,
+     "experience": 100.0,
+     "education": 76.37
+    },
+    "review_skills": [],
+    "missing_skills": [
+     "Data pipelines (Airflow or dbt)",
+     "Communication of findings"
+    ],
+    "experience_years_source": "dates",
+    "experience_notes": []
+   },
+   "F15-J4": {
+    "score": 47.08,
+    "status": "Needs Review",
+    "sub_scores": {
+     "skills": 50.0,
+     "responsibilities": 25.04,
+     "experience": 100.0,
+     "education": 71.26
+    },
+    "review_skills": [],
+    "missing_skills": [
+     "Machine learning",
+     "Data pipelines (Airflow or dbt)",
+     "Communication of findings"
+    ],
+    "experience_years_source": "dates",
+    "experience_notes": []
+   },
+   "F16-J4": {
+    "score": 23.26,
+    "status": "Rejected",
+    "sub_scores": {
+     "skills": 33.33,
+     "responsibilities": 7.41,
+     "experience": 100.0,
+     "education": 76.57
+    },
+    "review_skills": [],
+    "missing_skills": [
+     "SQL",
+     "Data pipelines (Airflow or dbt)",
+     "Data visualisation",
+     "Communication of findings"
+    ],
+    "experience_years_source": "none",
+    "experience_notes": []
+   },
+   "F17-J4": {
+    "score": 4.77,
+    "status": "Rejected",
+    "sub_scores": {
+     "skills": 0.0,
+     "responsibilities": 17.39,
+     "experience": 100.0,
+     "education": 71.27
+    },
+    "review_skills": [],
+    "missing_skills": [
+     "Python",
+     "SQL",
+     "Machine learning",
+     "Data pipelines (Airflow or dbt)",
+     "Data visualisation",
+     "Communication of findings"
+    ],
+    "experience_years_source": "dates",
+    "experience_notes": []
+   },
+   "F18-J5": {
+    "score": 41.89,
+    "status": "Needs Review",
+    "sub_scores": {
+     "skills": 50.0,
+     "responsibilities": 15.07,
+     "experience": 100.0,
+     "education": 77.33
+    },
+    "review_skills": [],
+    "missing_skills": [
+     "Large language models (LLMs)",
+     "Retrieval augmented generation (RAG)",
+     "Interest in AI agents"
+    ],
+    "experience_years_source": "none",
+    "experience_notes": []
+   },
+   "F19-J5": {
+    "score": 12.02,
+    "status": "Rejected",
+    "sub_scores": {
+     "skills": 16.67,
+     "responsibilities": 9.32,
+     "experience": 100.0,
+     "education": 77.74
+    },
+    "review_skills": [],
+    "missing_skills": [
+     "Python",
+     "Large language models (LLMs)",
+     "Retrieval augmented generation (RAG)",
+     "REST APIs",
+     "Interest in AI agents"
+    ],
+    "experience_years_source": "none",
+    "experience_notes": []
+   },
+   "F21-J6": {
+    "score": 70.31,
+    "status": "Potentially Suitable",
+    "sub_scores": {
+     "skills": 58.33,
+     "responsibilities": 56.24,
+     "experience": 100.0,
+     "education": 100.0
+    },
+    "review_skills": [
+     "Google Analytics 4 and Tag Manager"
+    ],
+    "missing_skills": [
+     "SEO tools such as Search Console, Ahrefs or Semrush",
+     "Email marketing platforms"
+    ],
+    "experience_years_source": "dates",
+    "experience_notes": []
+   },
+   "F22-J6": {
+    "score": 19.02,
+    "status": "Rejected",
+    "sub_scores": {
+     "skills": 16.67,
+     "responsibilities": 26.51,
+     "experience": 100.0,
+     "education": 100.0
+    },
+    "review_skills": [],
+    "missing_skills": [
+     "Google Ads",
+     "Meta Ads",
+     "SEO tools such as Search Console, Ahrefs or Semrush",
+     "Google Analytics 4 and Tag Manager",
+     "Email marketing platforms"
+    ],
+    "experience_years_source": "dates",
+    "experience_notes": []
+   },
+   "F23-J6": {
+    "score": 7.86,
+    "status": "Rejected",
+    "sub_scores": {
+     "skills": 0.0,
+     "responsibilities": 26.99,
+     "experience": 100.0,
+     "education": 100.0
+    },
+    "review_skills": [],
+    "missing_skills": [
+     "Google Ads",
+     "Meta Ads",
+     "SEO tools such as Search Console, Ahrefs or Semrush",
+     "Google Analytics 4 and Tag Manager",
+     "Email marketing platforms",
+     "Copywriting"
+    ],
+    "experience_years_source": "dates",
+    "experience_notes": []
+   },
+   "F28-J7en": {
+    "score": 31.47,
+    "status": "Rejected",
+    "sub_scores": {
+     "skills": 28.57,
+     "responsibilities": 33.36,
+     "experience": 100.0,
+     "education": 80.14
+    },
+    "review_skills": [],
+    "missing_skills": [
+     "Node.js",
+     "TypeScript or JavaScript",
+     "GraphQL",
+     "Databases (SQL or MongoDB)",
+     "Automated testing"
+    ],
+    "experience_years_source": "dates",
+    "experience_notes": []
+   },
+   "F30-J7en": {
+    "score": 29.77,
+    "status": "Rejected",
+    "sub_scores": {
+     "skills": 28.57,
+     "responsibilities": 29.86,
+     "experience": 100.0,
+     "education": 80.36
+    },
+    "review_skills": [],
+    "missing_skills": [
+     "Node.js",
+     "TypeScript or JavaScript",
+     "GraphQL",
+     "Databases (SQL or MongoDB)",
+     "Automated testing"
+    ],
+    "experience_years_source": "dates",
+    "experience_notes": []
+   },
+   "C01-J1": {
+    "score": 69.98,
+    "status": "Potentially Suitable",
+    "sub_scores": {
+     "skills": 71.43,
+     "responsibilities": 31.35,
+     "experience": 100.0,
+     "education": 100.0
+    },
+    "review_skills": [
+     "PostgreSQL and relational database design",
+     "Docker, AWS, Azure or GCP"
+    ],
+    "missing_skills": [
+     "Distributed systems"
+    ],
+    "experience_years_source": "dates",
+    "experience_notes": []
+   },
+   "C02-J2": {
+    "score": 51.35,
+    "status": "Needs Review",
+    "sub_scores": {
+     "skills": 42.86,
+     "responsibilities": 41.74,
+     "experience": 100.0,
+     "education": 100.0
+    },
+    "review_skills": [
+     "Wireframing and prototyping",
+     "User research and usability testing"
+    ],
+    "missing_skills": [
+     "Accessibility (WCAG)",
+     "Portfolio with end-to-end case studies",
+     "Good English"
+    ],
+    "experience_years_source": "dates",
+    "experience_notes": []
+   },
+   "C03-J1": {
+    "score": 53.91,
+    "status": "Not Accepted (Seniority / Skill Gap)",
+    "sub_scores": {
+     "skills": 71.43,
+     "responsibilities": 31.06,
+     "experience": 20.0,
+     "education": 100.0
+    },
+    "review_skills": [
+     "PostgreSQL and relational database design",
+     "Docker, AWS, Azure or GCP"
+    ],
+    "missing_skills": [
+     "Distributed systems"
+    ],
+    "experience_years_source": "dates",
+    "experience_notes": []
+   },
+   "C04-J9": {
+    "score": 80.23,
+    "status": "Potentially Suitable",
+    "sub_scores": {
+     "skills": 87.5,
+     "responsibilities": 51.28,
+     "experience": 100.0,
+     "education": 80.38
+    },
+    "review_skills": [
+     "Python for data analysis"
+    ],
+    "missing_skills": [],
+    "experience_years_source": "dates",
+    "experience_notes": []
+   },
+   "C05-J1": {
+    "score": 66.64,
+    "status": "Potentially Suitable",
+    "sub_scores": {
+     "skills": 57.14,
+     "responsibilities": 45.31,
+     "experience": 98.0,
+     "education": 100.0
+    },
+    "review_skills": [
+     "PostgreSQL and relational database design",
+     "Docker, AWS, Azure or GCP"
+    ],
+    "missing_skills": [
+     "REST APIs",
+     "Linux"
+    ],
+    "experience_years_source": "dates",
+    "experience_notes": []
+   },
+   "C06-J13": {
+    "score": 83.51,
+    "status": "Potentially Suitable",
+    "sub_scores": {
+     "skills": 100.0,
+     "responsibilities": 34.05,
+     "experience": 100.0,
+     "education": 100.0
+    },
+    "review_skills": [],
+    "missing_skills": [],
+    "experience_years_source": "dates",
+    "experience_notes": []
+   },
+   "C07-J9": {
+    "score": 79.43,
+    "status": "Potentially Suitable",
+    "sub_scores": {
+     "skills": 87.5,
+     "responsibilities": 51.26,
+     "experience": 96.67,
+     "education": 79.08
+    },
+    "review_skills": [
+     "Python for data analysis"
+    ],
+    "missing_skills": [],
+    "experience_years_source": "dates",
+    "experience_notes": []
+   },
+   "C08-J5": {
+    "score": 35.43,
+    "status": "Rejected",
+    "sub_scores": {
+     "skills": 33.33,
+     "responsibilities": 32.4,
+     "experience": 100.0,
+     "education": 83.26
+    },
+    "review_skills": [],
+    "missing_skills": [
+     "Large language models (LLMs)",
+     "Retrieval augmented generation (RAG)",
+     "REST APIs",
+     "Interest in AI agents"
+    ],
+    "experience_years_source": "dates",
+    "experience_notes": []
+   },
+   "C09-J12": {
+    "score": 77.11,
+    "status": "Potentially Suitable",
+    "sub_scores": {
+     "skills": 87.5,
+     "responsibilities": 45.52,
+     "experience": 100.0,
+     "education": 63.52
+    },
+    "review_skills": [
+     "HTML and CSS"
+    ],
+    "missing_skills": [],
+    "experience_years_source": "dates",
+    "experience_notes": []
+   },
+   "C10-J2": {
+    "score": 27.89,
+    "status": "Rejected",
+    "sub_scores": {
+     "skills": 28.57,
+     "responsibilities": 42.23,
+     "experience": 0.0,
+     "education": 100.0
+    },
+    "review_skills": [
+     "Wireframing and prototyping",
+     "User research and usability testing"
+    ],
+    "missing_skills": [
+     "Design systems",
+     "Accessibility (WCAG)",
+     "Portfolio with end-to-end case studies",
+     "Good English"
+    ],
+    "experience_years_source": "none",
+    "experience_notes": [
+     "no usable employment dates could be read"
+    ]
+   },
+   "C11-J9": {
+    "score": 78.77,
+    "status": "Potentially Suitable",
+    "sub_scores": {
+     "skills": 87.5,
+     "responsibilities": 46.58,
+     "experience": 100.0,
+     "education": 77.51
+    },
+    "review_skills": [
+     "Python for data analysis"
+    ],
+    "missing_skills": [],
+    "experience_years_source": "dates",
+    "experience_notes": []
+   },
+   "C12-J10": {
+    "score": 77.5,
+    "status": "Potentially Suitable",
+    "sub_scores": {
+     "skills": 50.0,
+     "responsibilities": 100.0,
+     "experience": 100.0,
+     "education": 100.0
+    },
+    "review_skills": [],
+    "missing_skills": [
+     "Linux",
+     "Docker",
+     "AWS"
+    ],
+    "experience_years_source": "dates",
+    "experience_notes": []
+   },
+   "C13-J13": {
+    "score": 81.55,
+    "status": "Potentially Suitable",
+    "sub_scores": {
+     "skills": 100.0,
+     "responsibilities": 26.18,
+     "experience": 100.0,
+     "education": 100.0
+    },
+    "review_skills": [],
+    "missing_skills": [],
+    "experience_years_source": "dates",
+    "experience_notes": []
+   },
+   "C14-J1": {
+    "score": 73.27,
+    "status": "Potentially Suitable",
+    "sub_scores": {
+     "skills": 85.71,
+     "responsibilities": 18.82,
+     "experience": 100.0,
+     "education": 100.0
+    },
+    "review_skills": [
+     "PostgreSQL and relational database design",
+     "Docker, AWS, Azure or GCP"
+    ],
+    "missing_skills": [],
+    "experience_years_source": "dates",
+    "experience_notes": []
+   },
+   "F07-J11": {
+    "score": 8.42,
+    "status": "Rejected",
+    "sub_scores": {
+     "skills": 0.0,
+     "responsibilities": 29.06,
+     "experience": 100.0,
+     "education": 68.3
+    },
+    "review_skills": [],
+    "missing_skills": [
+     "Google Ads or Meta Ads",
+     "SEO",
+     "Email marketing",
+     "Analytics tools such as GA4"
+    ],
+    "experience_years_source": "dates",
+    "experience_notes": []
+   },
+   "F14-J9": {
+    "score": 58.1,
+    "status": "Needs Review",
+    "sub_scores": {
+     "skills": 65.83,
+     "responsibilities": 43.35,
+     "experience": 50.0,
+     "education": 76.37
+    },
+    "review_skills": [
+     "Python for data analysis"
+    ],
+    "missing_skills": [
+     "Excel"
+    ],
+    "experience_years_source": "dates",
+    "experience_notes": []
+   },
+   "F21-J11": {
+    "score": 64.12,
+    "status": "Potentially Suitable",
+    "sub_scores": {
+     "skills": 62.5,
+     "responsibilities": 37.25,
+     "experience": 97.5,
+     "education": 71.84
+    },
+    "review_skills": [
+     "Analytics tools such as GA4"
+    ],
+    "missing_skills": [
+     "Email marketing"
+    ],
+    "experience_years_source": "dates",
+    "experience_notes": []
+   },
+   "F22-J11": {
+    "score": 15.86,
+    "status": "Rejected",
+    "sub_scores": {
+     "skills": 12.5,
+     "responsibilities": 29.16,
+     "experience": 72.5,
+     "education": 70.94
+    },
+    "review_skills": [
+     "Analytics tools such as GA4"
+    ],
+    "missing_skills": [
+     "Google Ads or Meta Ads",
+     "SEO",
+     "Email marketing"
+    ],
+    "experience_years_source": "dates",
+    "experience_notes": []
+   },
+   "F19-J12": {
+    "score": 47.86,
+    "status": "Needs Review",
+    "sub_scores": {
+     "skills": 87.5,
+     "responsibilities": 7.69,
+     "experience": 0.0,
+     "education": 65.59
+    },
+    "review_skills": [
+     "HTML and CSS"
+    ],
+    "missing_skills": [],
+    "experience_years_source": "none",
+    "experience_notes": []
+   },
+   "F15-J9": {
+    "score": 77.98,
+    "status": "Potentially Suitable",
+    "sub_scores": {
+     "skills": 87.5,
+     "responsibilities": 48.57,
+     "experience": 96.67,
+     "education": 71.26
+    },
+    "review_skills": [
+     "Python for data analysis"
+    ],
+    "missing_skills": [],
+    "experience_years_source": "dates",
+    "experience_notes": []
+   },
+   "F17-J9": {
+    "score": 26.84,
+    "status": "Rejected",
+    "sub_scores": {
+     "skills": 25.0,
+     "responsibilities": 30.67,
+     "experience": 100.0,
+     "education": 71.27
+    },
+    "review_skills": [],
+    "missing_skills": [
+     "SQL",
+     "Power BI or Tableau",
+     "Python for data analysis"
+    ],
+    "experience_years_source": "dates",
+    "experience_notes": []
+   },
+   "F23-J11": {
+    "score": 7.77,
+    "status": "Rejected",
+    "sub_scores": {
+     "skills": 0.0,
+     "responsibilities": 27.06,
+     "experience": 97.5,
+     "education": 73.29
+    },
+    "review_skills": [],
+    "missing_skills": [
+     "Google Ads or Meta Ads",
+     "SEO",
+     "Email marketing",
+     "Analytics tools such as GA4"
+    ],
+    "experience_years_source": "dates",
+    "experience_notes": []
+   }
+  }
+ },
+ "dates": {
+  "entries": 48,
+  "exact": 47,
+  "accuracy": 0.979,
+  "accuracy_unambiguous": 0.978,
+  "unambiguous_entries": 46,
+  "season_entries": [
+   {
+    "cv_id": "C02",
+    "dates": "Summer 2022",
+    "gold_months": 3,
+    "app_months": 3,
+    "approximate": true,
+    "ambiguous": false,
+    "ok": true
+   },
+   {
+    "cv_id": "C02",
+    "dates": "Fall 2021",
+    "gold_months": 3,
+    "app_months": 3,
+    "approximate": true,
+    "ambiguous": false,
+    "ok": true
+   }
+  ],
+  "mismatches": [
+   {
+    "cv_id": "C03",
+    "dates": "2020 - unknown",
+    "gold_months": null,
+    "app_months": 12,
+    "approximate": false,
+    "ambiguous": false,
+    "ok": false
+   }
+  ]
+ }
+}

@@ -1,0 +1,22 @@
+Candidate C10
+UX Designer
+Email: candidate.c10@example.com
+
+SUMMARY
+Designer whose CV lists employers but no dates at all.
+
+EDUCATION
+B.A. in Graphic Design, Fictional College of Arts, 2022
+
+EXPERIENCE
+UX Designer - Fictional Health App
+- Designed flows and prototypes in Figma
+- Ran usability tests
+Junior Designer - Fictional Agency
+- Produced wireframes and visual assets
+
+SKILLS
+- Figma
+- Wireframes
+- Prototyping
+- Usability testing

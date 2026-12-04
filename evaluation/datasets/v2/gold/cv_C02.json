@@ -1,0 +1,61 @@
+{
+ "cv_id": "C02",
+ "language": "en",
+ "file": "cvs/C02.txt",
+ "skills": [
+  "Figma",
+  "Wireframes",
+  "Prototyping",
+  "Usability testing",
+  "Design systems",
+  "User research"
+ ],
+ "soft_skills": [],
+ "education": [
+  {
+   "degree": "B.A. in Interaction Design",
+   "institution": "Fictional College of Arts",
+   "dates": "2021"
+  }
+ ],
+ "projects": [],
+ "certifications": [],
+ "notes": "Two of the three entries use season dates. Season months are an approximation.",
+ "total_months": 45,
+ "experience": [
+  {
+   "title": "UX Designer",
+   "company": "Fictional Retail Co",
+   "dates": "Sep 2023 - Present",
+   "description": [
+    "Ran usability tests and turned findings into wireframes and prototypes",
+    "Built and maintained the component library in Figma"
+   ],
+   "months": 39,
+   "approximate": false,
+   "ambiguous": false
+  },
+  {
+   "title": "UX Intern",
+   "company": "Fictional Bank",
+   "dates": "Summer 2022",
+   "description": [
+    "Supported the design of an onboarding flow"
+   ],
+   "months": 3,
+   "approximate": true,
+   "ambiguous": false
+  },
+  {
+   "title": "UI Design Intern",
+   "company": "Fictional Studio",
+   "dates": "Fall 2021",
+   "description": [
+    "Designed marketing pages in Figma"
+   ],
+   "months": 3,
+   "approximate": true,
+   "ambiguous": false
+  }
+ ]
+}

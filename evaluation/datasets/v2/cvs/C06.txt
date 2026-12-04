@@ -1,0 +1,23 @@
+Candidate C06
+Backend Developer
+Email: candidate.c06@example.com
+
+SUMMARY
+Backend developer with four years of Django work, dates written as years only.
+
+EDUCATION
+B.Sc. in Computer Science, Fictional Institute, 2020
+
+EXPERIENCE
+Backend Developer - Fictional Media (2020 - 2022)
+- Built Django services and PostgreSQL schemas
+Backend Developer - Fictional Shop (2022 - 2024)
+- Maintained REST APIs and Docker images
+
+SKILLS
+- Python
+- Django
+- PostgreSQL
+- REST APIs
+- Docker
+- Linux

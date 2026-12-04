@@ -1,0 +1,38 @@
+{
+ "cv_id": "F10",
+ "title": "Backend Developer",
+ "summary": "",
+ "education": [
+  {
+   "degree_line": "B.Sc. in Computer Science, Fictional State University, 2022"
+  }
+ ],
+ "skills": [
+  "Python",
+  "Go",
+  "REST APIs",
+  "PostgreSQL",
+  "Docker"
+ ],
+ "projects": [],
+ "certifications": [],
+ "soft_skills": [],
+ "layout": "sections",
+ "notes": "Carried from dataset v1, unchanged.",
+ "file": "cvs/F10.txt",
+ "total_months": 59,
+ "experience": [
+  {
+   "title": "Backend Developer",
+   "company": "Granite Cloud (fictional)",
+   "dates": "Jan 2022 - Present",
+   "description": [
+    "Built REST APIs in Go and Python",
+    "Managed PostgreSQL databases"
+   ],
+   "months": 59,
+   "approximate": false,
+   "ambiguous": false
+  }
+ ]
+}

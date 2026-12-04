@@ -1,0 +1,32 @@
+{
+ "cv_id": "F19",
+ "title": "Frontend Student",
+ "summary": "",
+ "education": [
+  {
+   "degree_line": "B.Sc. in Computer Science (in progress, 3rd year), Fictional State University"
+  }
+ ],
+ "skills": [
+  "JavaScript",
+  "React",
+  "HTML",
+  "CSS",
+  "Git"
+ ],
+ "projects": [
+  {
+   "name": "Portfolio site"
+  },
+  {
+   "name": "Weather app"
+  }
+ ],
+ "certifications": [],
+ "soft_skills": [],
+ "layout": "sections",
+ "notes": "Carried from dataset v1, unchanged.",
+ "file": "cvs/F19.txt",
+ "total_months": null,
+ "experience": []
+}

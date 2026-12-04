@@ -1,0 +1,21 @@
+Candidate F10
+Backend Developer
+Email: candidate@example.com
+
+SUMMARY
+Backend developer with 4 years in Python and Go.
+
+EDUCATION
+B.Sc. in Computer Science, Fictional State University, 2022
+
+EXPERIENCE
+Backend Developer - Granite Cloud (fictional) (Jan 2022 - Present)
+- Built REST APIs in Go and Python
+- Managed PostgreSQL databases
+
+SKILLS
+- Python
+- Go
+- REST APIs
+- PostgreSQL
+- Docker

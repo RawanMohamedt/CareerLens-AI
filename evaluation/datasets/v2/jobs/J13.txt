@@ -1,0 +1,21 @@
+Backend Developer
+
+Responsibilities:
+- Build and maintain Django services
+- Design database schemas and write migrations
+- Review code and improve test coverage
+- Work with the frontend team on API contracts
+
+Requirements:
+- Python
+- Django
+- PostgreSQL
+- REST APIs
+- Docker
+- 2+ years of backend experience
+
+Nice to have:
+- Celery
+- Redis
+
+Education: Not specified

@@ -1,0 +1,50 @@
+{
+ "cv_id": "F06",
+ "title": "Marketing Manager",
+ "summary": "",
+ "education": [
+  {
+   "degree_line": "B.A. in Business Administration, Fictional State University, 2017"
+  }
+ ],
+ "skills": [
+  "Google Ads",
+  "Meta Ads",
+  "SEO",
+  "Email marketing",
+  "Copywriting",
+  "Google Analytics"
+ ],
+ "projects": [],
+ "certifications": [],
+ "soft_skills": [],
+ "layout": "sections",
+ "notes": "Carried from dataset v1, unchanged.",
+ "file": "cvs/F06.txt",
+ "total_months": 113,
+ "experience": [
+  {
+   "title": "Marketing Manager",
+   "company": "Pinecrest Foods (fictional)",
+   "dates": "Jan 2021 - Present",
+   "description": [
+    "Managed a 100k monthly ad budget on Google and Meta",
+    "Led a team of 4 marketers"
+   ],
+   "months": 71,
+   "approximate": false,
+   "ambiguous": false
+  },
+  {
+   "title": "Marketing Executive",
+   "company": "Pinecrest Foods (fictional)",
+   "dates": "Jul 2017 - Dec 2020",
+   "description": [
+    "Ran email campaigns and social media"
+   ],
+   "months": 42,
+   "approximate": false,
+   "ambiguous": false
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "cv_id": "C14",
+ "language": "en",
+ "file": "cvs/C14.txt",
+ "skills": [
+  "Python",
+  "FastAPI",
+  "PostgreSQL",
+  "Docker",
+  "AWS",
+  "Linux",
+  "REST APIs",
+  "Distributed systems"
+ ],
+ "soft_skills": [],
+ "education": [],
+ "projects": [],
+ "certifications": [],
+ "notes": "No education section at all.",
+ "total_months": 91,
+ "experience": [
+  {
+   "title": "Backend Developer",
+   "company": "Fictional Travel",
+   "dates": "May 2019 - Present",
+   "description": [
+    "Built FastAPI services on PostgreSQL",
+    "Ran services on Docker and AWS"
+   ],
+   "months": 91,
+   "approximate": false,
+   "ambiguous": false
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+Candidate F04
+Senior Java Backend Engineer
+Email: candidate@example.com
+
+SUMMARY
+Backend engineer with 9 years on Java and Spring services.
+
+EDUCATION
+B.Sc. in Software Engineering, Fictional State University, 2015
+
+EXPERIENCE
+Senior Java Engineer - Harbor Systems (fictional) (Jan 2019 - Present)
+- Led design of event-driven Spring Boot services with Kafka
+- Tuned PostgreSQL schemas and queries
+- Ran services on Kubernetes and AWS
+
+Java Developer - Orbit Soft (fictional) (Aug 2015 - Dec 2018)
+- Built REST APIs with Spring and PostgreSQL
+
+SKILLS
+- Java
+- Spring Boot
+- REST APIs
+- PostgreSQL
+- Kafka
+- Distributed systems
+- Docker
+- Kubernetes
+- AWS
+- Linux

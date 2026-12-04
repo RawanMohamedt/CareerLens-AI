@@ -1,0 +1,51 @@
+{
+ "cv_id": "C03",
+ "language": "en",
+ "file": "cvs/C03.txt",
+ "skills": [
+  "Python",
+  "Django",
+  "PostgreSQL",
+  "REST APIs",
+  "Docker",
+  "Linux",
+  "AWS"
+ ],
+ "soft_skills": [],
+ "education": [
+  {
+   "degree": "B.Sc. in Information Systems",
+   "institution": "Fictional University",
+   "dates": "2020"
+  }
+ ],
+ "projects": [],
+ "certifications": [],
+ "notes": "Date traps: 'unknown' and a description with no dates at all. The CV does not support an experience number.",
+ "total_months": null,
+ "experience": [
+  {
+   "title": "Backend Developer",
+   "company": "Fictional Logistics",
+   "dates": "2020 - unknown",
+   "description": [
+    "Built Django services on PostgreSQL",
+    "Deployed with Docker on Linux servers"
+   ],
+   "months": null,
+   "approximate": false,
+   "ambiguous": false
+  },
+  {
+   "title": "Python Developer",
+   "company": "Fictional Retail",
+   "dates": "knowledge of payments",
+   "description": [
+    "Wrote REST APIs and internal tooling"
+   ],
+   "months": null,
+   "approximate": false,
+   "ambiguous": false
+  }
+ ]
+}

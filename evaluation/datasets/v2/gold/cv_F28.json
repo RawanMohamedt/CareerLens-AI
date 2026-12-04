@@ -1,0 +1,40 @@
+{
+ "cv_id": "F28",
+ "title": "PHP Developer",
+ "summary": "",
+ "education": [
+  {
+   "degree_line": "B.Sc. in Computer Science, Fictional State University, 2023"
+  }
+ ],
+ "skills": [
+  "PHP",
+  "Laravel",
+  "REST APIs",
+  "MySQL",
+  "PHPUnit",
+  "Git"
+ ],
+ "projects": [],
+ "certifications": [],
+ "soft_skills": [],
+ "layout": "sections",
+ "notes": "Carried from dataset v1, unchanged.",
+ "file": "cvs/F28.txt",
+ "total_months": 46,
+ "experience": [
+  {
+   "title": "PHP Developer",
+   "company": "Falcon Web (fictional)",
+   "dates": "Feb 2023 - Present",
+   "description": [
+    "Built REST APIs with Laravel and MySQL",
+    "Wrote PHPUnit tests",
+    "Handled login and roles for client sites"
+   ],
+   "months": 46,
+   "approximate": false,
+   "ambiguous": false
+  }
+ ]
+}

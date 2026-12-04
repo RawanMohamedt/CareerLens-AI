@@ -1,0 +1,33 @@
+{
+ "job_id": "J4",
+ "job_title": "Junior Data Scientist",
+ "career_field": "",
+ "seniority_level": "",
+ "required_skills": [
+  "Python",
+  "SQL",
+  "Machine learning",
+  "Data pipelines (Airflow or dbt)",
+  "Data visualisation",
+  "Communication of findings"
+ ],
+ "preferred_skills": [],
+ "responsibilities": [
+  "Build and maintain data pipelines for campaign and audience analysis",
+  "Develop analytical models for audience profiling and content analysis",
+  "Turn analyses into data products using dbt and Airflow",
+  "Prototype LLM-based workflows using embeddings, classification and clustering",
+  "Design experiments to check that automated insights are accurate",
+  "Present findings with clear charts and recommendations"
+ ],
+ "experience_requirements": [
+  "0-2 years"
+ ],
+ "education_requirements": [
+  "Bachelor's degree in a quantitative field"
+ ],
+ "required_years": 0,
+ "has_headings": true,
+ "notes": "Carried from dataset v1, unchanged.",
+ "file": "jobs/J4.txt"
+}

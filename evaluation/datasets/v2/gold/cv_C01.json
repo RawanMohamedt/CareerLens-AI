@@ -1,0 +1,52 @@
+{
+ "cv_id": "C01",
+ "language": "en",
+ "file": "cvs/C01.txt",
+ "skills": [
+  "Python",
+  "FastAPI",
+  "Django",
+  "REST APIs",
+  "PostgreSQL",
+  "Docker",
+  "AWS",
+  "Linux",
+  "RabbitMQ"
+ ],
+ "soft_skills": [],
+ "education": [
+  {
+   "degree": "B.Sc. in Computer Science",
+   "institution": "Fictional Institute of Technology",
+   "dates": "2019"
+  }
+ ],
+ "projects": [],
+ "certifications": [],
+ "notes": "The whole employment history is one paragraph, no per-job lines. Dates inside the paragraph.",
+ "total_months": 89,
+ "experience": [
+  {
+   "title": "Backend Engineer",
+   "company": "Northwind Freight (fictional)",
+   "dates": "Mar 2020 - Present",
+   "description": [
+    "Backend Engineer at Northwind Freight (fictional) from Mar 2020 - Present. Before that, Junior Developer at Bluebird Pay (fictional) from Jul 2019 - Feb 2020. I worked on Python services, FastAPI and Django REST APIs, PostgreSQL, Docker containers on AWS and Linux servers, and split a monolith into event-driven services with RabbitMQ."
+   ],
+   "months": 81,
+   "approximate": false,
+   "ambiguous": false
+  },
+  {
+   "title": "Junior Developer",
+   "company": "Bluebird Pay (fictional)",
+   "dates": "Jul 2019 - Feb 2020",
+   "description": [
+    "Backend Engineer at Northwind Freight (fictional) from Mar 2020 - Present. Before that, Junior Developer at Bluebird Pay (fictional) from Jul 2019 - Feb 2020. I worked on Python services, FastAPI and Django REST APIs, PostgreSQL, Docker containers on AWS and Linux servers, and split a monolith into event-driven services with RabbitMQ."
+   ],
+   "months": 8,
+   "approximate": false,
+   "ambiguous": false
+  }
+ ]
+}

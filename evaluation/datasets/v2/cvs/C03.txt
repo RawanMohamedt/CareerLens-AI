@@ -1,0 +1,25 @@
+Candidate C03
+Backend Developer
+Email: candidate.c03@example.com
+
+SUMMARY
+Backend developer who wrote the employment dates loosely on the CV.
+
+EDUCATION
+B.Sc. in Information Systems, Fictional University, 2020
+
+EXPERIENCE
+Backend Developer - Fictional Logistics (2020 - unknown)
+- Built Django services on PostgreSQL
+- Deployed with Docker on Linux servers
+Python Developer - Fictional Retail (knowledge of payments)
+- Wrote REST APIs and internal tooling
+
+SKILLS
+- Python
+- Django
+- PostgreSQL
+- REST APIs
+- Docker
+- Linux
+- AWS

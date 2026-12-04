@@ -1,0 +1,48 @@
+{
+ "cv_id": "C10",
+ "language": "en",
+ "file": "cvs/C10.txt",
+ "skills": [
+  "Figma",
+  "Wireframes",
+  "Prototyping",
+  "Usability testing"
+ ],
+ "soft_skills": [],
+ "education": [
+  {
+   "degree": "B.A. in Graphic Design",
+   "institution": "Fictional College of Arts",
+   "dates": "2022"
+  }
+ ],
+ "projects": [],
+ "certifications": [],
+ "notes": "No dates anywhere: the CV does not support an experience number.",
+ "total_months": null,
+ "experience": [
+  {
+   "title": "UX Designer",
+   "company": "Fictional Health App",
+   "dates": "",
+   "description": [
+    "Designed flows and prototypes in Figma",
+    "Ran usability tests"
+   ],
+   "months": null,
+   "approximate": false,
+   "ambiguous": false
+  },
+  {
+   "title": "Junior Designer",
+   "company": "Fictional Agency",
+   "dates": "",
+   "description": [
+    "Produced wireframes and visual assets"
+   ],
+   "months": null,
+   "approximate": false,
+   "ambiguous": false
+  }
+ ]
+}

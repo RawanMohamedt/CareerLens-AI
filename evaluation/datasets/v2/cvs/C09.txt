@@ -1,0 +1,22 @@
+Candidate C09
+Junior Frontend Developer
+Email: candidate.c09@example.com
+
+SUMMARY
+Frontend developer with a diploma and two years of React work.
+
+EDUCATION
+Diploma in Web Development, Fictional College, 2022
+
+EXPERIENCE
+Frontend Developer - Fictional Studio (Mar 2023 - Present)
+- Built responsive interfaces in React
+- Turned Figma designs into components
+
+SKILLS
+- HTML
+- CSS
+- JavaScript
+- React
+- Git
+- Figma

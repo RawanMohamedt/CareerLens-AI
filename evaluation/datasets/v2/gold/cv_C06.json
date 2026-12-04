@@ -1,0 +1,49 @@
+{
+ "cv_id": "C06",
+ "language": "en",
+ "file": "cvs/C06.txt",
+ "skills": [
+  "Python",
+  "Django",
+  "PostgreSQL",
+  "REST APIs",
+  "Docker",
+  "Linux"
+ ],
+ "soft_skills": [],
+ "education": [
+  {
+   "degree": "B.Sc. in Computer Science",
+   "institution": "Fictional Institute",
+   "dates": "2020"
+  }
+ ],
+ "projects": [],
+ "certifications": [],
+ "notes": "Year-only dates on both entries: imprecise, and the gold marks them ambiguous.",
+ "total_months": 48,
+ "experience": [
+  {
+   "title": "Backend Developer",
+   "company": "Fictional Media",
+   "dates": "2020 - 2022",
+   "description": [
+    "Built Django services and PostgreSQL schemas"
+   ],
+   "months": 24,
+   "approximate": false,
+   "ambiguous": true
+  },
+  {
+   "title": "Backend Developer",
+   "company": "Fictional Shop",
+   "dates": "2022 - 2024",
+   "description": [
+    "Maintained REST APIs and Docker images"
+   ],
+   "months": 24,
+   "approximate": false,
+   "ambiguous": true
+  }
+ ]
+}

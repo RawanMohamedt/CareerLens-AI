@@ -1,0 +1,37 @@
+{
+ "cv_id": "F23",
+ "title": "Sales Representative",
+ "summary": "",
+ "education": [
+  {
+   "degree_line": "B.A. in Business, Fictional State University, 2023"
+  }
+ ],
+ "skills": [
+  "Negotiation",
+  "CRM",
+  "Customer service",
+  "Excel"
+ ],
+ "projects": [],
+ "certifications": [],
+ "soft_skills": [],
+ "layout": "sections",
+ "notes": "Carried from dataset v1, unchanged.",
+ "file": "cvs/F23.txt",
+ "total_months": 47,
+ "experience": [
+  {
+   "title": "Sales Representative",
+   "company": "Ironside Tools (fictional)",
+   "dates": "Jan 2023 - Present",
+   "description": [
+    "Visited retail clients and met monthly sales targets",
+    "Managed a customer list in a CRM"
+   ],
+   "months": 47,
+   "approximate": false,
+   "ambiguous": false
+  }
+ ]
+}

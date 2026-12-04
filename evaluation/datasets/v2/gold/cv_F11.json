@@ -1,0 +1,40 @@
+{
+ "cv_id": "F11",
+ "title": "UX Researcher",
+ "summary": "",
+ "education": [
+  {
+   "degree_line": "M.A. in Human-Computer Interaction, Fictional State University, 2021"
+  }
+ ],
+ "skills": [
+  "User research",
+  "Usability testing",
+  "Interviews",
+  "Surveys",
+  "Accessibility",
+  "Basic Figma"
+ ],
+ "projects": [],
+ "certifications": [],
+ "soft_skills": [],
+ "layout": "sections",
+ "notes": "Carried from dataset v1, unchanged.",
+ "file": "cvs/F11.txt",
+ "total_months": 71,
+ "experience": [
+  {
+   "title": "UX Researcher",
+   "company": "Maple Software (fictional)",
+   "dates": "Jan 2021 - Present",
+   "description": [
+    "Ran user interviews, surveys and usability tests",
+    "Synthesised findings into personas and journey maps",
+    "Worked with designers on accessibility reviews"
+   ],
+   "months": 71,
+   "approximate": false,
+   "ambiguous": false
+  }
+ ]
+}

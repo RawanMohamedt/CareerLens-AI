@@ -1,0 +1,19 @@
+Candidate F13
+Junior UX Designer
+Email: candidate@example.com
+
+SUMMARY
+UX designer with 1 year of experience on mobile apps.
+
+EDUCATION
+B.Sc. in Computer Science, Fictional State University, 2025
+
+EXPERIENCE
+UX Designer - Tinyrocket Studio (fictional) (Sep 2025 - Present)
+- Designed mobile app screens in Figma
+- Ran two small usability tests
+
+SKILLS
+- Figma
+- Prototyping
+- User research

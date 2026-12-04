@@ -1,0 +1,25 @@
+Candidate C05
+Senior Backend Engineer
+Email: candidate.c05@example.com
+
+SUMMARY
+Backend engineer running a full-time role and a consultancy at the same time.
+
+EDUCATION
+B.Sc. in Computer Engineering, Fictional Polytechnic, 2019
+
+EXPERIENCE
+Senior Backend Engineer - Fictional Startup (Jan 2022 - Present)
+- Designed event-driven services with FastAPI and PostgreSQL
+- Ran the services on Docker and AWS
+Backend Consultant - Fictional Consultancy (Jan 2022 - Dec 2024)
+- Advised two teams on distributed systems design
+
+SKILLS
+- Python
+- FastAPI
+- PostgreSQL
+- Docker
+- AWS
+- Kubernetes
+- Distributed systems

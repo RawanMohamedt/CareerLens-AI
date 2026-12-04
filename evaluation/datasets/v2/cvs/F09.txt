@@ -1,0 +1,22 @@
+Candidate F09
+Graphic Designer
+Email: candidate@example.com
+
+SUMMARY
+Graphic designer with 4 years in branding and print.
+
+EDUCATION
+B.A. in Graphic Design, Fictional Design College, 2022
+
+EXPERIENCE
+Graphic Designer - Brightline Print (fictional) (Jan 2022 - Present)
+- Designed logos, brochures and packaging
+- Prepared print-ready files
+
+SKILLS
+- Photoshop
+- Illustrator
+- InDesign
+- Branding
+- Typography
+- Basic Figma

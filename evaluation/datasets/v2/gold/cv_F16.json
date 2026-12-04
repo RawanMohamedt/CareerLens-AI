@@ -1,0 +1,32 @@
+{
+ "cv_id": "F16",
+ "title": "Machine Learning Graduate",
+ "summary": "",
+ "education": [
+  {
+   "degree_line": "B.Sc. in Mathematics, Fictional State University, 2026"
+  }
+ ],
+ "skills": [
+  "Python",
+  "scikit-learn",
+  "PyTorch",
+  "Machine learning",
+  "Pandas"
+ ],
+ "projects": [
+  {
+   "name": "Image classifier"
+  },
+  {
+   "name": "House price model"
+  }
+ ],
+ "certifications": [],
+ "soft_skills": [],
+ "layout": "sections",
+ "notes": "Carried from dataset v1, unchanged.",
+ "file": "cvs/F16.txt",
+ "total_months": null,
+ "experience": []
+}

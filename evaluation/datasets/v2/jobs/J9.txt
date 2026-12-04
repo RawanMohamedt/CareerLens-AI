@@ -1,0 +1,24 @@
+Data Analyst
+
+Summary of the posting, paraphrased. A retail company hires a data analyst.
+
+Responsibilities:
+- Build dashboards and reports for the commercial team
+- Write SQL against the warehouse and clean the data
+- Analyse campaign and sales performance and explain the findings
+- Work with marketing and finance on recurring reporting
+
+Requirements:
+- SQL
+- Excel
+- Power BI or Tableau
+- Python for data analysis
+- 3+ years in an analyst role
+
+Nice to have:
+- dbt
+- Experience with A/B testing
+- A statistics or economics background
+
+Education:
+- Bachelor's degree in a quantitative field

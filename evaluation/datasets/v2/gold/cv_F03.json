@@ -1,0 +1,41 @@
+{
+ "cv_id": "F03",
+ "title": "Junior Python Developer",
+ "summary": "",
+ "education": [
+  {
+   "degree_line": "B.Sc. in Computer Science, Fictional State University, 2026"
+  }
+ ],
+ "skills": [
+  "Python",
+  "Flask",
+  "SQL",
+  "Git"
+ ],
+ "projects": [
+  {
+   "name": "Todo API"
+  }
+ ],
+ "certifications": [],
+ "soft_skills": [],
+ "layout": "sections",
+ "notes": "Carried from dataset v1, unchanged.",
+ "file": "cvs/F03.txt",
+ "total_months": 6,
+ "experience": [
+  {
+   "title": "Python Intern",
+   "company": "Lakeside Apps (fictional)",
+   "dates": "Jan 2026 - Jun 2026",
+   "description": [
+    "Fixed bugs in a Flask application",
+    "Wrote small REST endpoints"
+   ],
+   "months": 6,
+   "approximate": false,
+   "ambiguous": false
+  }
+ ]
+}

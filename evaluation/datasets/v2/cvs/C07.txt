@@ -1,0 +1,23 @@
+Candidate C07
+Data Analyst
+Email: candidate.c07@example.com
+
+SUMMARY
+Analyst with one short contract and one longer role.
+
+EDUCATION
+B.Sc. in Economics, Fictional University, 2023
+
+EXPERIENCE
+Data Analyst (contract) - Fictional Agency (Jan 2024 - Jan 2024)
+- Cleaned a campaign dataset and delivered one report
+Data Analyst - Fictional Retail (Feb 2024 - Present)
+- Built dashboards in Power BI
+- Wrote SQL and Python for recurring reporting
+
+SKILLS
+- SQL
+- Python
+- Power BI
+- Excel
+- pandas

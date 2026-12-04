@@ -1,0 +1,51 @@
+{
+ "cv_id": "C05",
+ "language": "en",
+ "file": "cvs/C05.txt",
+ "skills": [
+  "Python",
+  "FastAPI",
+  "PostgreSQL",
+  "Docker",
+  "AWS",
+  "Kubernetes",
+  "Distributed systems"
+ ],
+ "soft_skills": [],
+ "education": [
+  {
+   "degree": "B.Sc. in Computer Engineering",
+   "institution": "Fictional Polytechnic",
+   "dates": "2019"
+  }
+ ],
+ "projects": [],
+ "certifications": [],
+ "notes": "Two jobs overlap completely in their start. The overlap is counted once.",
+ "total_months": 59,
+ "experience": [
+  {
+   "title": "Senior Backend Engineer",
+   "company": "Fictional Startup",
+   "dates": "Jan 2022 - Present",
+   "description": [
+    "Designed event-driven services with FastAPI and PostgreSQL",
+    "Ran the services on Docker and AWS"
+   ],
+   "months": 59,
+   "approximate": false,
+   "ambiguous": false
+  },
+  {
+   "title": "Backend Consultant",
+   "company": "Fictional Consultancy",
+   "dates": "Jan 2022 - Dec 2024",
+   "description": [
+    "Advised two teams on distributed systems design"
+   ],
+   "months": 36,
+   "approximate": false,
+   "ambiguous": false
+  }
+ ]
+}

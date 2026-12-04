@@ -1,0 +1,39 @@
+{
+ "cv_id": "C09",
+ "language": "en",
+ "file": "cvs/C09.txt",
+ "skills": [
+  "HTML",
+  "CSS",
+  "JavaScript",
+  "React",
+  "Git",
+  "Figma"
+ ],
+ "soft_skills": [],
+ "education": [
+  {
+   "degree": "Diploma in Web Development",
+   "institution": "Fictional College",
+   "dates": "2022"
+  }
+ ],
+ "projects": [],
+ "certifications": [],
+ "notes": "Diploma against a role that asks for a bachelor's degree.",
+ "total_months": 45,
+ "experience": [
+  {
+   "title": "Frontend Developer",
+   "company": "Fictional Studio",
+   "dates": "Mar 2023 - Present",
+   "description": [
+    "Built responsive interfaces in React",
+    "Turned Figma designs into components"
+   ],
+   "months": 45,
+   "approximate": false,
+   "ambiguous": false
+  }
+ ]
+}

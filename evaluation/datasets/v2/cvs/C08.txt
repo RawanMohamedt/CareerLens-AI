@@ -1,0 +1,28 @@
+Candidate C08
+Computer Science Student
+Email: candidate.c08@example.com
+
+SUMMARY
+Final-year CS student working on NLP and retrieval projects.
+
+EDUCATION
+B.Sc. in Computer Science, Fictional University, Expected 2027
+
+EXPERIENCE
+Machine Learning Intern - Fictional AI Lab (Jun 2026 - Sep 2026)
+- Fine-tuned a small language model on support tickets
+
+PROJECTS
+RAG assistant for course notes
+- Built retrieval over lecture notes with embeddings
+Arabic sentiment classifier
+- Trained and evaluated a transformer classifier
+
+SKILLS
+- Python
+- PyTorch
+- NLP
+- LLMs
+- RAG
+- Transformers
+- Git

@@ -1,0 +1,42 @@
+{
+ "cv_id": "C13",
+ "language": "en",
+ "file": "cvs/C13.txt",
+ "skills": [
+  "Python",
+  "Django",
+  "PostgreSQL",
+  "Redis",
+  "Docker",
+  "AWS",
+  "Kubernetes",
+  "REST APIs",
+  "Linux"
+ ],
+ "soft_skills": [],
+ "education": [
+  {
+   "degree": "M.Sc. in Software Engineering",
+   "institution": "Fictional University",
+   "dates": "2015"
+  }
+ ],
+ "projects": [],
+ "certifications": [],
+ "notes": "Overqualified for the role: the gold expects a fit with a seniority warning.",
+ "total_months": 119,
+ "experience": [
+  {
+   "title": "Staff Backend Engineer",
+   "company": "Fictional Payments",
+   "dates": "Jan 2017 - Present",
+   "description": [
+    "Led the payments platform team",
+    "Owned Django services on PostgreSQL and Redis"
+   ],
+   "months": 119,
+   "approximate": false,
+   "ambiguous": false
+  }
+ ]
+}
