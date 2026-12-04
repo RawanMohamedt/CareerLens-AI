@@ -1,7 +1,9 @@
 from __future__ import annotations
 
+import hmac
 import html
 import logging
+import os
 import tempfile
 import uuid
 from datetime import datetime
@@ -17,6 +19,8 @@ import ui
 OUTPUT_DIR = Path("outputs")
 LOG_FILE = Path("careerlens.log")
 UPLOAD_TYPES = ["pdf", "docx", "txt"]
+# Longest a single analysis may take before the page shows a retry message.
+ANALYSIS_TIMEOUT_SECONDS = float(os.getenv("ANALYSIS_TIMEOUT_SECONDS", "90"))
 
 SPECIALTIES = [
     "Python Backend Developer",
@@ -101,10 +105,20 @@ def check_password() -> bool:
     if st.session_state.get("authenticated"):
         return True
 
+    try:
+        expected = str(st.secrets["APP_PASSWORD"])
+    except Exception:
+        log.error("APP_PASSWORD is not set in .streamlit/secrets.toml")
+        st.error(
+            "كلمة السر مش متظبطة على السيرفر. اعملي ملف .streamlit/secrets.toml "
+            "وحطي فيه APP_PASSWORD (فيه ملف مثال جنبه)."
+        )
+        return False
+
     password = st.text_input("كلمة السر", type="password")
 
     if password:
-        if password == st.secrets["APP_PASSWORD"]:
+        if hmac.compare_digest(password.encode("utf-8"), expected.encode("utf-8")):
             st.session_state["authenticated"] = True
             log.info("Login success")
             st.rerun()
@@ -132,7 +146,7 @@ with st.spinner("جاري تحميل النظام..."):
 
     from job_description_analyzer import analyze_job_description
     from matching_engine import match_cv_to_job
-    from parallel import run_cv_and_job
+    from parallel import AnalysisTimeout, run_cv_and_job
     from learning_advisor import build_advisor_section
 
 
@@ -209,6 +223,7 @@ def run_pipeline(cv_file, job_file, job_text: str, progress=None) -> dict:
     cv_result, job_data = run_cv_and_job(
         lambda: analyze_cv_upload(cv_file),
         lambda: analyze_job_description(job_source),
+        timeout=ANALYSIS_TIMEOUT_SECONDS,
     )
 
     if not cv_result.get("ai_extracted_info"):
@@ -287,7 +302,12 @@ def handle_submit(cv_file, job_file, job_text: str) -> None:
                 cv_file.name
             )
 
-            st.error(f"تعذّر إجراء التحليل: {error}")
+            if isinstance(error, AnalysisTimeout):
+                st.error("التحليل أخد وقت أطول من المتوقع (غالبًا الخدمة مشغولة). استني دقيقة وجربي تاني.")
+            elif isinstance(error, ValueError):
+                st.error(f"تعذّر إجراء التحليل: {error}")
+            else:
+                st.error("تعذّر إجراء التحليل دلوقتي. جربي تاني بعد شوية، ولو اتكررت راجعي الـ log.")
 
 
 # =====================================================

@@ -724,55 +724,6 @@ def explain_skill_requirement(requirement, candidate_clean, full_cv_text="", con
 # 3. Evaluation Component: Skills
 # ==========================================
 
-def _evaluate_compound_requirement(req_clean: str, candidate_norm_list: list[str], full_cv_text_norm: str) -> str:
-    """
-    Evaluate compound skill requirements like:
-    'Expert in Figma: components, variants, auto layout, variables, and prototyping'
-    Returns 'matched', 'review', or 'missing'.
-    """
-    req_norm = normalize_text(req_clean)
-
-    # Check if requirement has colon or comma-separated sub-skills
-    if ":" in req_clean and "," in req_clean:
-        head, tail = req_clean.split(":", 1)
-        head_norm = normalize_text(head.replace("expert in", "").replace("proficient in", ""))
-        sub_skills = [
-            normalize_text(re.sub(r"^\band\b\s*", "", part.strip()))
-            for part in re.split(r",|\band\b", tail)
-            if normalize_text(part)
-        ]
-        head_matched = any(
-            contains_phrase(cn, head_norm) or contains_phrase(head_norm, cn)
-            for cn in candidate_norm_list
-        ) or contains_phrase(full_cv_text_norm, head_norm)
-
-        if sub_skills:
-            sub_hits = sum(
-                1 for sub in sub_skills
-                if any(contains_phrase(cn, sub) for cn in candidate_norm_list)
-                or contains_phrase(full_cv_text_norm, sub)
-            )
-            ratio = sub_hits / len(sub_skills)
-            if head_matched and ratio >= 0.6:
-                return "matched"
-            if head_matched or ratio >= 0.3:
-                return "review"
-            return "missing"
-
-    # Standard requirement check: candidate skill must cover the requirement
-    for c_norm in candidate_norm_list:
-        if req_norm == c_norm or contains_phrase(c_norm, req_norm):
-            return "matched"
-        # Only allow reverse containment if requirement is short (<= 3 words)
-        if len(req_norm.split()) <= 3 and len(c_norm.split()) >= 1 and contains_phrase(req_norm, c_norm):
-            return "matched"
-
-    if len(req_norm.split()) <= 3 and contains_phrase(full_cv_text_norm, req_norm):
-        return "matched"
-
-    return "missing"
-
-
 def evaluate_skills_match(candidate_skills, job_required_skills, job_optional_skills=None, full_cv_text="", contact_info=None):
     candidate_skills = to_list(candidate_skills)
     job_required_skills = to_list(job_required_skills)
