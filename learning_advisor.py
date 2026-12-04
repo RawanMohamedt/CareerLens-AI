@@ -273,6 +273,8 @@ def build_advisor_section(matching_result_or_missing_skills, target_role="Target
         missing_skills = matching_result_or_missing_skills or []
 
     links = get_learning_links(missing_skills, target_role=target_role)
+    roadmap = _safe_roadmap(matching_result_or_missing_skills, links)
+    _add_priorities(links, roadmap)
 
     if not links:
         return {
@@ -282,10 +284,38 @@ def build_advisor_section(matching_result_or_missing_skills, target_role="Target
                 "ننصحك بمراجعة المشاريع التطبيقية والتحضير للأسئلة التقنية في المقابلة."
             ),
             "links": [],
+            "roadmap": roadmap,
         }
 
     return {
         "type": "recommendations",
         "message": f"تم تحديد {len(links)} مهارات تحتاج إلى تطوير أو توضيح في الـ CV لوظيفة {target_role}:",
         "links": links,
+        "roadmap": roadmap,
     }
+
+
+def _safe_roadmap(source, links):
+    """Roadmap from a full matching result. Never raises: the advisor works without it."""
+    if not isinstance(source, dict):
+        return None
+    try:
+        import skill_roadmap
+
+        by_skill = {l["skill"]: l.get("url") for l in links}
+        return skill_roadmap.build_roadmap(source, links_by_skill=by_skill)
+    except Exception:
+        return None
+
+
+def _add_priorities(links, roadmap):
+    """Copy priority and gap explanation onto each link so existing readers keep working."""
+    if not roadmap:
+        return
+    steps = {s["skill"]: s for s in roadmap["steps"]}
+    for link in links:
+        step = steps.get(link["skill"])
+        if step:
+            link["priority"] = step["priority"]
+            link["gap_explanation"] = step["gap_explanation"]
+            link["resource_level"] = step["resource_level"]
