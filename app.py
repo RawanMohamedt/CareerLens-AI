@@ -371,6 +371,15 @@ def show_cv_details(result: dict) -> None:
         st.markdown("**اللغات**")
         st.write(" • ".join(ai.get("languages", [])) or "—")
 
+        added = ai.get("added_from_text") or {}
+        added_names = (
+            list(added.get("skills", []))
+            + list(added.get("soft_skills", []))
+            + list(added.get("certifications", []))
+        )
+        if added_names:
+            st.caption("أضافها فحص النص ومكانتش في الاستخراج الأول: " + " • ".join(added_names))
+
     with tab_cert:
 
         if not ai.get("certifications"):
