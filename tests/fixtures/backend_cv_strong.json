@@ -1,0 +1,42 @@
+{
+  "cleaned_text": "Backend developer. Python Programming, FastAPI, PostgreSQL, Docker, Git, RESTful APIs.",
+  "ai_extracted_info": {
+    "skills": [
+      "Python Programming",
+      "FastAPI",
+      "PostgreSQL",
+      "Docker",
+      "Git",
+      "RESTful APIs"
+    ],
+    "education": [
+      {
+        "degree": "Bachelor of Computer Science",
+        "institution": "Example University",
+        "dates": "2022 - 2026",
+        "grade": null
+      }
+    ],
+    "experience": [
+      {
+        "title": "Backend Developer Intern",
+        "company": "Nile Soft",
+        "dates": "Jun 2025 - Dec 2025",
+        "description": [
+          "Built and maintained backend REST APIs with FastAPI",
+          "Designed relational database schemas and wrote PostgreSQL queries",
+          "Wrote automated pytest tests for backend code",
+          "Containerised services with Docker"
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "name": "Task Tracker API",
+        "description": [
+          "Built a CRUD backend API with FastAPI and PostgreSQL"
+        ]
+      }
+    ]
+  }
+}
