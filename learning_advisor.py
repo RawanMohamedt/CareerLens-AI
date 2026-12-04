@@ -201,7 +201,7 @@ def extract_skill_names(missing_skills):
         for chunk in protected.split("/"):
             sides = re.split(r"\s+or\s+", chunk, flags=re.IGNORECASE)
             # "Portfolio of web or mobile product work" is one phrase, not two skills.
-            if len(sides) > 1 and any(re.search(r"(?i)\b(of|in|for|with|on|to|using)\b", x) for x in sides[:-1]):
+            if len(sides) > 1 and any(re.search(r"(?i)\b(of|in|for|with|on|to|using)\b", x) or len(x.split()) >= 3 or any(w.lower().endswith("ing") and len(w) > 4 for w in x.split()[1:]) for x in sides[:-1]):
                 sides = [chunk]
             parts.extend(sides)
         for part in parts:
