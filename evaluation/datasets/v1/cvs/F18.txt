@@ -1,0 +1,25 @@
+Candidate F18
+AI Engineering Student
+Email: candidate@example.com
+
+SUMMARY
+Computer science student building language model applications.
+
+EDUCATION
+B.Sc. in Computer Science (in progress, final year), Fictional State University
+
+PROJECTS
+Document question answering bot
+- Built a RAG chatbot with Python, FAISS and a large language model
+- Exposed it through a FastAPI REST API
+Sentiment classifier
+- Trained a text classifier and measured accuracy and errors
+
+SKILLS
+- Python
+- LLMs
+- RAG
+- FAISS
+- FastAPI
+- REST APIs
+- Git

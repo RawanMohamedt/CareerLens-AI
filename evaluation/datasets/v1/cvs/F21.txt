@@ -1,0 +1,27 @@
+Candidate F21
+Digital Marketing Specialist
+Email: candidate@example.com
+
+SUMMARY
+Digital marketer with 3 years running paid and organic campaigns for online shops.
+
+EDUCATION
+B.A. in Marketing, Fictional State University, 2023
+
+EXPERIENCE
+Digital Marketing Specialist - Citrus Commerce (fictional) (Jan 2023 - Present)
+- Managed Google Ads and Meta Ads budgets and cut cost per acquisition by 25 percent
+- Did keyword research with Semrush and Search Console and wrote on-page SEO
+- Set up Google Analytics 4 and Tag Manager conversion tracking
+- Ran email campaigns in Mailchimp and wrote ad copy
+- Reported weekly on cost per acquisition
+
+SKILLS
+- Google Ads
+- Meta Ads
+- SEO
+- Semrush
+- Google Analytics 4
+- Tag Manager
+- Mailchimp
+- Copywriting

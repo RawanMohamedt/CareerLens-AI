@@ -1,0 +1,23 @@
+Candidate F28
+PHP Developer
+Email: candidate@example.com
+
+SUMMARY
+Backend developer with 3 years in PHP and Laravel.
+
+EDUCATION
+B.Sc. in Computer Science, Fictional State University, 2023
+
+EXPERIENCE
+PHP Developer - Falcon Web (fictional) (Feb 2023 - Present)
+- Built REST APIs with Laravel and MySQL
+- Wrote PHPUnit tests
+- Handled login and roles for client sites
+
+SKILLS
+- PHP
+- Laravel
+- REST APIs
+- MySQL
+- PHPUnit
+- Git

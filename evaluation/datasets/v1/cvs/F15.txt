@@ -1,0 +1,22 @@
+Candidate F15
+Data Analyst
+Email: candidate@example.com
+
+SUMMARY
+Data analyst with 2 years of experience in reporting.
+
+EDUCATION
+B.Com. in Business, Fictional State University, 2024
+
+EXPERIENCE
+Data Analyst - Copperfield Retail (fictional) (Jan 2024 - Present)
+- Wrote SQL queries for weekly sales reports
+- Built Power BI dashboards
+- Presented results to managers
+
+SKILLS
+- SQL
+- Power BI
+- Excel
+- Data visualisation
+- Basic Python
