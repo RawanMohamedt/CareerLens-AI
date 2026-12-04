@@ -29,6 +29,35 @@ st.set_page_config(page_title="CareerLens", page_icon="📄", layout="centered")
 
 
 # =====================================================
+# 0a. Warm-up (runs once per server process, in the background)
+# =====================================================
+
+def _warm_up_models() -> None:
+    """Load the heavy modules and models while the visitor is still on the login screen."""
+    try:
+        import main  # noqa: F401  (imports spaCy based skill extraction)
+        import matching_engine
+        from skill_extractor import get_nlp_model
+
+        get_nlp_model()
+        matching_engine.load_model()
+    except Exception:
+        # A failed warm-up only means the models load on first use instead.
+        logging.getLogger("careerlens").warning("Model warm-up failed", exc_info=True)
+
+
+@st.cache_resource(show_spinner=False)
+def start_warm_up() -> bool:
+    import threading
+
+    threading.Thread(target=_warm_up_models, name="warm-up", daemon=True).start()
+    return True
+
+
+start_warm_up()
+
+
+# =====================================================
 # 0. Logging
 # =====================================================
 
@@ -100,6 +129,7 @@ with st.spinner("جاري تحميل النظام..."):
 
     from job_description_analyzer import analyze_job_description
     from matching_engine import match_cv_to_job
+    from parallel import run_cv_and_job
     from learning_advisor import build_advisor_section
 
 
@@ -165,8 +195,18 @@ def run_pipeline(cv_file, job_file, job_text: str, progress=None) -> dict:
         if progress is not None:
             progress(message)
 
-    step("1/4 قراءة السيرة الذاتية واستخراج بياناتها...")
-    cv_result = analyze_cv_upload(cv_file)
+    job_source = (
+        read_upload_text(job_file)
+        if job_file
+        else job_text.strip()
+    )
+
+    # The job description does not depend on the CV, so analyse both at once.
+    step("1/3 قراءة السيرة الذاتية وتحليل الوظيفة...")
+    cv_result, job_data = run_cv_and_job(
+        lambda: analyze_cv_upload(cv_file),
+        lambda: analyze_job_description(job_source),
+    )
 
     if not cv_result.get("ai_extracted_info"):
         raise ValueError(
@@ -182,15 +222,6 @@ def run_pipeline(cv_file, job_file, job_text: str, progress=None) -> dict:
         saved_path.name,
     )
 
-    job_source = (
-        read_upload_text(job_file)
-        if job_file
-        else job_text.strip()
-    )
-
-    step("2/4 تحليل الوظيفة...")
-    job_data = analyze_job_description(job_source)
-
     log.info(
         "Job analyzed | title=%s | career_field=%s | provider=%s",
         job_data.get("job_title"),
@@ -198,7 +229,7 @@ def run_pipeline(cv_file, job_file, job_text: str, progress=None) -> dict:
         job_data.get("provider"),
     )
 
-    step("3/4 مقارنة السيرة بالوظيفة...")
+    step("2/3 مقارنة السيرة بالوظيفة...")
     match = match_cv_to_job(cv_result, job_data)
 
     log.info(
@@ -209,7 +240,7 @@ def run_pipeline(cv_file, job_file, job_text: str, progress=None) -> dict:
         match.get("status"),
     )
 
-    step("4/4 تجهيز التوصيات...")
+    step("3/3 تجهيز التوصيات...")
     advisor = build_advisor_section(match)
 
     return {
