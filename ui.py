@@ -302,6 +302,8 @@ def alert_html(text: str) -> str:
 def _sub_detail(key: str, block: dict) -> str:
     if key == "experience":
         cand, req = block.get("candidate_years"), block.get("required_years")
+        if cand is not None and req is not None and float(req) == 0:
+            return "الوظيفة مش بتشترط حد أدنى من سنوات الخبرة"
         if cand is not None and req is not None:
             return f"عندك {cand:g} سنة من أصل {req:g} مطلوبة"
     return block.get("details") or ""

@@ -1,4 +1,5 @@
 import os
+import re
 import json
 import logging
 
@@ -55,6 +56,9 @@ Important instructions:
 - Use empty strings when information is unavailable.
 - Use empty lists when no information is available.
 - Separate required skills from preferred skills.
+- When the job description offers alternatives ("FastAPI or Django"),
+  keep them together as ONE item written exactly like that. Do not split
+  them into separate skills, because any one of them is enough.
 - Identify the specific career field and job title.
 - Keep the output clear and structured.
 
@@ -78,6 +82,48 @@ def parse_json_response(response_text):
         response_text = response_text.strip()
 
     return json.loads(response_text)
+
+
+# ==========================================
+# 2b. Keep "A or B" skills together
+# ==========================================
+
+def merge_alternative_skills(skills, job_description):
+    """
+    Re-join skills that the model split although the job text offers them as
+    alternatives. If the text says "FastAPI or Django" and the list holds
+    "FastAPI" and "Django" separately, they become one item "FastAPI or Django".
+    Skills that are not written as alternatives in the text are left alone.
+    """
+    if not isinstance(skills, list) or not isinstance(job_description, str):
+        return skills
+
+    text = " ".join(job_description.lower().split())
+    items = [s for s in skills]
+    changed = True
+    while changed:
+        changed = False
+        for i, first in enumerate(items):
+            for j, second in enumerate(items):
+                if i == j or not isinstance(first, str) or not isinstance(second, str):
+                    continue
+                joined = f"{first.strip()} or {second.strip()}"
+                pattern = r"(?<![a-z0-9+#])" + re.escape(joined.lower()) + r"(?![a-z0-9+#])"
+                if re.search(pattern, text):
+                    items[i] = joined
+                    del items[j]
+                    changed = True
+                    break
+            if changed:
+                break
+    return items
+
+
+def _tidy(result, job_description):
+    for key in ("required_skills", "preferred_skills"):
+        if key in result:
+            result[key] = merge_alternative_skills(result[key], job_description)
+    return result
 
 
 # ==========================================
@@ -170,14 +216,14 @@ def analyze_job_description(job_description):
     groq_error = None
 
     try:
-        return analyze_with_groq(prompt)
+        return _tidy(analyze_with_groq(prompt), job_description)
 
     except Exception as error:
         groq_error = error
         logger.warning("Groq analysis failed: %s", error)
 
     try:
-        return analyze_with_gemini(prompt)
+        return _tidy(analyze_with_gemini(prompt), job_description)
 
     except Exception as gemini_error:
         logger.error("Gemini analysis failed: %s", gemini_error)
