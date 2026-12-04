@@ -29,8 +29,11 @@ SAMPLING_SEED = 7
 # 1. Build Job Description Analysis Prompt
 # ==========================================
 
-def build_job_analysis_prompt(job_description):
+# Bump this whenever the prompt below changes, so evaluation reports can name the version.
+PROMPT_VERSION = "job-v1"
 
+
+def build_job_analysis_prompt(job_description):
     return f"""
 You are a professional job description analyzer.
 
@@ -152,7 +155,44 @@ def stable_order(skills, job_description):
     return sorted(unique, key=lambda sk: (first_position(sk), sk.lower()))
 
 
+_TEXT_KEYS = ("job_title", "career_field", "seniority_level", "employment_type", "location", "summary")
+_LIST_KEYS = ("required_skills", "preferred_skills", "responsibilities", "experience_requirements",
+              "education_requirements", "languages", "keywords")
+MAX_ITEM_CHARS = 400
+MAX_LIST_ITEMS = 60
+
+
+def validate_job_output(result):
+    """Keep only the documented fields, with the right types and sane sizes.
+
+    The model output is checked before the rest of the pipeline uses it: scalar
+    fields become short strings, list fields become lists of short strings, and
+    any other key the model added is dropped.
+    """
+    if not isinstance(result, dict):
+        raise ValueError("The job analysis is not a JSON object.")
+    clean = {}
+    for key in _TEXT_KEYS:
+        value = result.get(key, "")
+        clean[key] = " ".join(value.split())[:MAX_ITEM_CHARS] if isinstance(value, str) else ""
+    for key in _LIST_KEYS:
+        value = result.get(key, [])
+        if isinstance(value, str):
+            value = [value]
+        items = []
+        for item in value if isinstance(value, list) else []:
+            if isinstance(item, (str, int, float)) and not isinstance(item, bool):
+                text = " ".join(str(item).split())[:MAX_ITEM_CHARS]
+                if text:
+                    items.append(text)
+        clean[key] = items[:MAX_LIST_ITEMS]
+    if "provider" in result:
+        clean["provider"] = result["provider"]
+    return clean
+
+
 def _tidy(result, job_description):
+    result = validate_job_output(result)
     for key in ("required_skills", "preferred_skills"):
         if key in result:
             merged = merge_alternative_skills(result[key], job_description)

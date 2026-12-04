@@ -9,6 +9,7 @@ from dotenv import load_dotenv
 from google import genai
 from google.genai import types as genai_types
 from groq import Groq
+from security import neutralize_delimiters
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
 
 load_dotenv()
@@ -319,6 +320,9 @@ REQUIRED JSON SHAPE
 }
 """
 
+# Bump this whenever SYSTEM_PROMPT changes, so evaluation reports can name the version.
+PROMPT_VERSION = "resume-v1"
+
 USER_TEMPLATE = "<resume>\n{resume_text}\n</resume>"
 
 
@@ -507,7 +511,8 @@ def _extract_with_repair(
     resume_text: str,
 ) -> ResumeExtraction:
     """Call the provider, validate the output, and ask for a fix if it fails."""
-    base_message = USER_TEMPLATE.format(resume_text=resume_text)
+    # The text cannot close the <resume> block early and escape into the instructions.
+    base_message = USER_TEMPLATE.format(resume_text=neutralize_delimiters(resume_text, "resume"))
     user_message = base_message
     last_error: Optional[Exception] = None
 
@@ -536,7 +541,7 @@ def _extract_with_repair(
             )
             user_message = (
                 f"{base_message}\n\n"
-                f"Your previous answer failed validation with this error:\n{error}\n"
+                f"Your previous answer failed validation with this error:\n{str(error)[:600]}\n"
                 "Return only the corrected JSON object that follows all rules."
             )
 

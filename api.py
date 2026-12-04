@@ -280,6 +280,8 @@ def build_response(raw: dict[str, Any], seconds: float, request_id: str) -> dict
             "certifications": ai.get("certifications") or [],
             "added_from_text": ai.get("added_from_text") or {},
             "ai_extraction_status": cv.get("ai_extraction_status"),
+            # Names of instruction-like patterns found in the CV text (empty list when none).
+            "security_flags": cv.get("security_flags") or [],
         },
         "job": {
             "provider": job.get("provider"),
