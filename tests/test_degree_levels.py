@@ -50,8 +50,11 @@ def test_software_and_diplomas_are_not_degrees(line):
 def test_b_sc_gets_the_same_degree_credit_as_the_written_out_name():
     dotted = evaluate_education_match([{"degree": "B.Sc. in Computer Science"}], [BACHELOR])
     written = evaluate_education_match([{"degree": "Bachelor of Computer Science"}], [BACHELOR])
-    assert dotted["detected_candidate_degree_level"] == 1
-    assert dotted["degree_level_match_score"] == 100.0
+    # No dates on either line, so the status is unknown: the degree is named but
+    # not confirmed, and it earns half of a finished degree (100) over no degree (75).
+    assert dotted["detected_candidate_degree_level"] == 0
+    assert dotted["named_degree_level"] == 1
+    assert dotted["degree_level_match_score"] == 87.5
     # Degree credit is what this test is about. The field-similarity part depends
     # on the embedding model (or the offline fallback), so it is not compared.
     assert dotted["degree_level_match_score"] == written["degree_level_match_score"]

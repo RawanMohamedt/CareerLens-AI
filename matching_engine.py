@@ -1165,11 +1165,47 @@ def education_status(entry, today=None):
 
 
 def earned_degree_level(entry):
-    """Degree level an entry earns: 0 while the degree is in progress or expected."""
-    if education_status(entry) in (EDUCATION_IN_PROGRESS, EDUCATION_EXPECTED):
+    """Degree level an entry confirms: 0 unless the degree is finished.
+
+    Unknown status is not confirmed either: nothing on the line says the degree
+    was awarded, so it earns no level. Its credit is decided by
+    degree_credit_for_entry(), which gives it half of the named degree.
+    """
+    if education_status(entry) != EDUCATION_COMPLETED:
         return 0
     degree, _ = _education_text(entry)
     return get_degree_level(degree)
+
+
+def _degree_level_score(level, required_level):
+    """Degree credit for a confirmed level. The scoring map itself is unchanged."""
+    if required_level == 0 or level >= required_level:
+        return 100.0
+    if level == required_level - 1:
+        return 75.0
+    return 50.0
+
+
+def degree_credit_for_entry(entry, required_level):
+    """
+    Degree credit one education entry earns for a requirement of `required_level`.
+
+    completed     -> the credit of the degree it names
+    in progress   -> the credit of no degree, because nothing was awarded yet
+    expected      -> the credit of no degree, same reason
+    unknown       -> halfway between the degree it names and no degree at all:
+                     not confirmed as finished, not rejected either
+    """
+    named = get_degree_level(_education_text(entry)[0])
+    status = education_status(entry)
+    if status == EDUCATION_COMPLETED:
+        return _degree_level_score(named, required_level)
+    if status in (EDUCATION_IN_PROGRESS, EDUCATION_EXPECTED):
+        return _degree_level_score(0, required_level)
+    return round(
+        (_degree_level_score(named, required_level) + _degree_level_score(0, required_level)) / 2.0,
+        2,
+    )
 
 
 def _education_status_summary(entries):
@@ -1192,13 +1228,17 @@ def evaluate_education_match(candidate_education, job_education_reqs):
     # The dates that say whether a degree is finished are dropped by clean_text,
     # so the level is read from the entry itself.
     c_max_degree = max([earned_degree_level(e) for e in candidate_education] + [0])
+    c_named_degree = max([get_degree_level(_education_text(e)[0]) for e in candidate_education] + [0])
     c_status = _education_status_summary(candidate_education)
+    c_uncertain = any(education_status(e) == EDUCATION_UNKNOWN for e in candidate_education)
 
     if not job_education_reqs:
         return {
             "score": 100.0,
             "detected_candidate_degree_level": c_max_degree,
+            "named_degree_level": c_named_degree,
             "candidate_education_status": c_status,
+            "candidate_education_uncertain": c_uncertain,
             "details": "No explicit education requirements specified in job description."
         }
 
@@ -1206,19 +1246,18 @@ def evaluate_education_match(candidate_education, job_education_reqs):
         return {
             "score": 50.0,
             "detected_candidate_degree_level": 0,
+            "named_degree_level": 0,
             "candidate_education_status": EDUCATION_UNKNOWN,
+            "candidate_education_uncertain": False,
             "details": "No education details found on candidate CV."
         }
 
     j_texts = [clean_text(e) for e in job_education_reqs if clean_text(e)]
     j_max_degree = max([get_degree_level(t) for t in j_texts] + [0])
 
-    if j_max_degree == 0 or c_max_degree >= j_max_degree:
-        degree_score = 100.0
-    elif c_max_degree == j_max_degree - 1:
-        degree_score = 75.0
-    else:
-        degree_score = 50.0
+    degree_score = max(
+        [degree_credit_for_entry(e, j_max_degree) for e in candidate_education] + [0.0]
+    )
 
     sim_score = best_semantic_match(c_texts, j_texts)
     field_score = min(100.0, sim_score * 100.0)
@@ -1227,10 +1266,20 @@ def evaluate_education_match(candidate_education, job_education_reqs):
     return {
         "score": round(final_score, 2),
         "detected_candidate_degree_level": c_max_degree,
+        "named_degree_level": c_named_degree,
         "candidate_education_status": c_status,
+        "candidate_education_uncertain": c_uncertain,
         "degree_level_match_score": degree_score,
         "field_match_score": round(field_score, 2),
-        "details": f"Degree level match: {degree_score}%, Field match: {round(field_score, 2)}%"
+        "details": (
+            f"Degree level match: {degree_score}%, Field match: {round(field_score, 2)}%"
+            + (
+                " Degree status unknown (no dates on the education line): half credit"
+                " between the degree it names and no degree."
+                if c_uncertain
+                else ""
+            )
+        )
     }
 
 

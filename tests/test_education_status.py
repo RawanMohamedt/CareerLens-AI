@@ -15,6 +15,7 @@ from matching_engine import (
     EDUCATION_EXPECTED,
     EDUCATION_IN_PROGRESS,
     EDUCATION_UNKNOWN,
+    degree_credit_for_entry,
     earned_degree_level,
     education_status,
     evaluate_education_match,
@@ -100,9 +101,57 @@ def test_a_degree_without_dates_is_unknown(entry):
     assert education_status(entry) == EDUCATION_UNKNOWN
 
 
-def test_unknown_status_keeps_the_credit_it_always_had():
-    # Nothing on the line says the degree is unfinished, so it is not downgraded.
-    assert earned_degree_level("Bachelor of Computer Science") == 1
+def test_unknown_status_earns_no_confirmed_level():
+    # Nothing on the line says the degree was awarded, so no level is confirmed.
+    assert earned_degree_level("Bachelor of Computer Science") == 0
+
+
+def test_unknown_degree_earns_half_credit_not_full():
+    result = evaluate_education_match([{"degree": "Bachelor of Computer Science"}], [BACHELOR])
+    assert result["candidate_education_status"] == EDUCATION_UNKNOWN
+    assert result["candidate_education_uncertain"] is True
+    assert result["named_degree_level"] == 1
+    assert result["detected_candidate_degree_level"] == 0
+    # Halfway between a finished bachelor's degree (100) and no degree (75).
+    assert result["degree_level_match_score"] == 87.5
+
+
+def test_unknown_credit_sits_between_completed_and_in_progress():
+    completed = evaluate_education_match([{"degree": "BSc Computer Science", "dates": "2018 - 2022"}], [BACHELOR])
+    unknown = evaluate_education_match([{"degree": "BSc Computer Science"}], [BACHELOR])
+    in_progress = evaluate_education_match(
+        [{"degree": "BSc Computer Science", "dates": "2021 - Present"}], [BACHELOR]
+    )
+    assert in_progress["degree_level_match_score"] < unknown["degree_level_match_score"]
+    assert unknown["degree_level_match_score"] < completed["degree_level_match_score"]
+    assert unknown["candidate_education_uncertain"] is True
+    assert completed["candidate_education_uncertain"] is False
+    assert in_progress["candidate_education_uncertain"] is False
+
+
+@pytest.mark.parametrize(
+    "entry, requirement, credit",
+    [
+        # requirement is a bachelor's degree (level 1)
+        ("BSc Computer Science", BACHELOR, 87.5),                 # (100 + 75) / 2
+        ("MSc Data Science", BACHELOR, 87.5),                     # (100 + 75) / 2
+        ("Diploma in Design", BACHELOR, 75.0),                    # (75 + 75) / 2
+        # requirement is a master's degree (level 2)
+        ("MSc Data Science", "Master's degree in Data Science", 75.0),      # (100 + 50) / 2
+        ("BSc Computer Science", "Master's degree in Data Science", 62.5),  # (75 + 50) / 2
+    ],
+)
+def test_unknown_credit_is_halfway_between_named_and_no_degree(entry, requirement, credit):
+    result = evaluate_education_match([{"degree": entry}], [requirement])
+    assert result["candidate_education_status"] == EDUCATION_UNKNOWN
+    assert result["degree_level_match_score"] == credit
+
+
+def test_uncertain_result_says_why():
+    result = evaluate_education_match([{"degree": "BSc Computer Science"}], [BACHELOR])
+    assert "status unknown" in result["details"]
+    completed = evaluate_education_match([{"degree": "BSc Computer Science", "dates": "2018 - 2022"}], [BACHELOR])
+    assert "status unknown" not in completed["details"]
 
 
 # ---- dict entries: the dates live outside clean_text ----------------------
@@ -119,10 +168,11 @@ def test_dict_entry_with_finished_dates_is_earned():
     assert earned_degree_level(entry) == 1
 
 
-def test_dict_entry_without_dates_is_unknown_and_earned():
+def test_dict_entry_without_dates_is_unknown_and_earns_half_credit():
     entry = {"degree": "BSc Computer Science", "institution": "Cairo University"}
     assert education_status(entry) == EDUCATION_UNKNOWN
-    assert earned_degree_level(entry) == 1
+    assert earned_degree_level(entry) == 0
+    assert degree_credit_for_entry(entry, 1) == 87.5
 
 
 def test_explicit_status_key_is_read():
@@ -149,7 +199,7 @@ def test_software_and_diplomas_stay_level_zero(line):
 def test_the_word_knowledge_is_not_read_as_now():
     line = "Bachelor of Computer Science, strong knowledge of Java"
     assert education_status(line) == EDUCATION_UNKNOWN
-    assert earned_degree_level(line) == 1
+    assert degree_credit_for_entry(line, 1) == 87.5
 
 
 # ---- the score path -------------------------------------------------------
@@ -200,7 +250,9 @@ def test_education_result_keys_are_unchanged_and_one_is_added():
     assert set(result) == {
         "score",
         "detected_candidate_degree_level",
+        "named_degree_level",
         "candidate_education_status",
+        "candidate_education_uncertain",
         "degree_level_match_score",
         "field_match_score",
         "details",
