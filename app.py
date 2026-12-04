@@ -689,6 +689,20 @@ def render_match(
             unsafe_allow_html=True,
         )
 
+    roadmap = advisor.get("roadmap") or {}
+    steps = roadmap.get("steps") or []
+    if steps:
+        with st.expander("خطة التعلم المقترحة (تقدير تقريبي)"):
+            for step in steps:
+                pre = ", ".join(step.get("prerequisites") or []) or "-"
+                st.markdown(
+                    f"**{step['order']}. {html.escape(step['skill'])}** "
+                    f"({step['priority']}, {step['resource_level']}, ~{step['estimated_hours']}h)  \n"
+                    f"Project: {html.escape(step['project'])}  \n"
+                    f"Learn first: {html.escape(pre)}"
+                )
+            st.caption(f"~{roadmap['required_hours']}h for the required skills. {roadmap['note']}")
+
 
 # =====================================================
 # 8. Page
