@@ -865,7 +865,11 @@ def evaluate_responsibilities_match(
         return {
             "score": 0.0,
             "matched_responsibilities": [],
-            "missing_responsibilities": [clean_text(r) for r in job_responsibilities if clean_text(r)],
+            "missing_responsibilities": [
+                {"responsibility": clean_text(r), "similarity": None}
+                for r in job_responsibilities
+                if clean_text(r)
+            ],
             "details": "Candidate has no experience or projects text for responsibility matching."
         }
 
@@ -874,7 +878,11 @@ def evaluate_responsibilities_match(
         return {
             "score": 0.0,
             "matched_responsibilities": [],
-            "missing_responsibilities": [clean_text(r) for r in job_responsibilities if clean_text(r)],
+            "missing_responsibilities": [
+                {"responsibility": clean_text(r), "similarity": None}
+                for r in job_responsibilities
+                if clean_text(r)
+            ],
             "details": "Could not compute similarity matrix."
         }
 
@@ -888,7 +896,7 @@ def evaluate_responsibilities_match(
         if max_sim >= RESPONSIBILITY_THRESHOLD:
             matched_resp.append({"responsibility": resp, "similarity": round(max_sim, 2)})
         else:
-            missing_resp.append(resp)
+            missing_resp.append({"responsibility": resp, "similarity": round(max_sim, 2)})
 
     avg_sim = float(np.mean(scores)) if scores else 0.0
     raw_score = min(100.0, avg_sim * 100.0)
