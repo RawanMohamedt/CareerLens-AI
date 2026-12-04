@@ -642,7 +642,10 @@ def render_match(
     st.markdown(ui.subscores_html(match), unsafe_allow_html=True)
 
     st.markdown(
-        ui.section_html("مطابقة المهارات المطلوبة"),
+        ui.section_html(
+            "مطابقة المهارات المطلوبة",
+            "المهارات المطلوبة بالاسم في الوظيفة — محور غير محور المسؤوليات اللي تحت",
+        ),
         unsafe_allow_html=True,
     )
     skill_groups = (
@@ -763,11 +766,6 @@ with col_job:
         )
 
         st.caption("لو رفعتي ملف للوظيفة، هيتاخد بدل النص.")
-
-st.caption(
-    f"الخصوصية: السيرة بتتبعت لخدمة ذكاء اصطناعي خارجية للتحليل، ونتيجة التحليل بتتحفظ على السيرفر "
-    f"وبتتمسح تلقائيًا بعد {OUTPUT_RETENTION_DAYS:g} أيام."
-)
 
 if st.button("حلل وقارن", type="primary", use_container_width=True):
     handle_submit(
