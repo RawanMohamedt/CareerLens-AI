@@ -1,0 +1,7 @@
+# Optional: CPU-only PyTorch build to keep the install small.
+# Install this first, then: pip install -r requirements.txt
+#
+# The index below is used ONLY for torch, so other packages are never
+# resolved from it (avoids dependency-confusion with --extra-index-url).
+--index-url https://download.pytorch.org/whl/cpu
+torch

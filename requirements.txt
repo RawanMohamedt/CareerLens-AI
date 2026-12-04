@@ -1,12 +1,19 @@
---extra-index-url https://download.pytorch.org/whl/cpu
-torch
-sentence-transformers
-pypdf
-python-docx
-spacy
-google-genai
-groq
-python-dotenv
-requests
-gradio
+# Core app
+streamlit>=1.40,<2
+pydantic>=2.7,<3
+numpy>=1.26,<3
+python-dotenv>=1.0,<2
+requests>=2.32,<3
+
+# CV / job parsing
+pypdf>=5.0,<7
+python-docx>=1.1,<2
+spacy>=3.8,<4
 en-core-web-sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
+
+# LLM providers
+google-genai>=1.0,<2
+groq>=0.11,<2
+
+# Semantic matching (installs torch from PyPI; for a smaller CPU-only build see requirements-cpu.txt)
+sentence-transformers>=3.0,<6

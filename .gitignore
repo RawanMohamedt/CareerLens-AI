@@ -10,3 +10,7 @@ cvs/
 datasets/
 outputs/
 cloudflared.exe
+
+# Trained model (large binary)
+notebooks/models/general_career_classifier.joblib
+.pytest_cache/
