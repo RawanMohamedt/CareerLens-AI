@@ -1,0 +1,40 @@
+{
+  "cleaned_text": "Computer science student. Python Programming, Django, PostgreSQL, Git.",
+  "ai_extracted_info": {
+    "skills": [
+      "Python Programming",
+      "Django",
+      "PostgreSQL",
+      "Git",
+      "Teamwork"
+    ],
+    "education": [
+      {
+        "degree": "Bachelor of Computer Science",
+        "institution": "Example University",
+        "dates": "2022 - 2026",
+        "grade": null
+      }
+    ],
+    "experience": [
+      {
+        "title": "Backend Intern",
+        "company": "Nile Soft",
+        "dates": "Jun 2025 - Aug 2025",
+        "description": [
+          "Built REST API endpoints with Django",
+          "Wrote SQL queries against a PostgreSQL database"
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "name": "Task Tracker API",
+        "description": [
+          "Designed relational schema and CRUD API",
+          "Added tests for endpoints"
+        ]
+      }
+    ]
+  }
+}

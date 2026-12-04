@@ -357,6 +357,151 @@ def best_semantic_match(candidate_items, target_items):
     return float(np.mean(best_per_target))
 
 
+# ===================================================
+# 2c. Skill normalization, alternatives and match reasons
+# ===================================================
+
+# Spelling variants mapped to one canonical form, applied to CV skills,
+# required skills and CV text alike. Each pair is (regex on normalized text, replacement).
+SKILL_ALIASES = [
+    (r"\bjs\b", "javascript"),
+    (r"\bts\b", "typescript"),
+    (r"\bpostgres\b", "postgresql"),
+    (r"\bk8s\b", "kubernetes"),
+    (r"\brestful\b", "rest"),
+    (r"\bapis\b", "api"),
+    (r"\b(?:sql|relational) databases?\b", "sql"),
+    (r"\brdbms\b", "sql"),
+]
+
+# Trailing words that only describe the kind of skill ("Python Programming").
+_GENERIC_SKILL_SUFFIX = re.compile(r"\s+(?:programming|framework|language)$")
+
+# A specific tool that satisfies a more general requirement.
+# One direction only: PostgreSQL covers "SQL", but "SQL" never covers "PostgreSQL".
+SKILL_IMPLIES = {
+    "postgresql": ["sql"],
+    "mysql": ["sql"],
+    "mariadb": ["sql"],
+    "sqlite": ["sql"],
+    "sql server": ["sql"],
+    "mssql": ["sql"],
+    "git": ["version control"],
+    "github": ["version control", "git"],
+    "gitlab": ["version control", "git"],
+}
+
+_OR_SPLIT = re.compile(r"\s+or\s+|\s*\|\s*", re.I)
+
+
+def canonical_skill(text):
+    """Normalized skill text with aliases applied and generic suffixes dropped."""
+    norm = normalize_text(text)
+    for pat, repl in SKILL_ALIASES:
+        norm = re.sub(pat, repl, norm)
+    norm = _GENERIC_SKILL_SUFFIX.sub("", norm)
+    return " ".join(norm.split())
+
+
+def split_alternatives(requirement):
+    """
+    'FastAPI OR Django' -> ['FastAPI', 'Django']. Any one alternative is enough.
+    Compound requirements ('Figma: a, b, c') and plain skills are returned whole.
+    """
+    text = clean_text(requirement)
+    if ":" in text:
+        return [text]
+    parts = [p.strip() for p in _OR_SPLIT.split(text) if p.strip()]
+    return parts if len(parts) > 1 else [text]
+
+
+def _expand_candidates(candidate_clean):
+    """(canonical form, original CV skill, implied-from or None) for every CV skill."""
+    expanded = []
+    for original in candidate_clean:
+        canon = canonical_skill(original)
+        if not canon:
+            continue
+        expanded.append((canon, original, None))
+        for implied in SKILL_IMPLIES.get(canon, []):
+            expanded.append((implied, original, canon))
+    return expanded
+
+
+def explain_skill_requirement(requirement, candidate_clean, full_cv_text=""):
+    """
+    Decide one required skill and say why.
+
+    Returns {"requirement", "status" (matched/review/missing), "matched_with",
+    "method", "similarity", "reason"}. Semantic similarity is added later by
+    evaluate_skills_match for the requirements that stay missing here.
+    """
+    req = clean_text(requirement)
+    result = {
+        "requirement": req,
+        "status": "missing",
+        "matched_with": None,
+        "method": None,
+        "similarity": None,
+        "reason": "",
+    }
+    candidates = _expand_candidates(candidate_clean)
+    cand_norms = [normalize_text(c) for c in candidate_clean if normalize_text(c)]
+    full_canon = canonical_skill(full_cv_text or " ".join(candidate_clean))
+    alternatives = split_alternatives(req)
+
+    # Compound requirements keep their existing rule.
+    if len(alternatives) == 1 and ":" in req and "," in req:
+        status = _evaluate_compound_requirement(req, cand_norms, normalize_text(full_cv_text or " ".join(candidate_clean)))
+        result["status"] = status
+        result["method"] = "compound"
+        result["reason"] = {
+            "matched": "Most of the listed sub-skills appear in the CV.",
+            "review": "Only some of the listed sub-skills appear in the CV.",
+            "missing": "None of the listed sub-skills were found in the CV.",
+        }[status]
+        return result
+
+    for alt in alternatives:
+        alt_canon = canonical_skill(alt)
+        if not alt_canon:
+            continue
+        short = len(alt_canon.split()) <= 3
+
+        for canon, original, implied_from in candidates:
+            if alt_canon == canon:
+                if implied_from:
+                    method, why = "implied", f"'{original}' is a specific {alt_canon.upper() if len(alt_canon) <= 4 else alt_canon} tool, so it covers '{alt}'."
+                elif normalize_text(original) == normalize_text(alt):
+                    method, why = "exact", f"CV lists '{original}'."
+                else:
+                    method, why = "alias", f"'{original}' is the same skill as '{alt}'."
+            elif contains_phrase(canon, alt_canon):
+                method, why = "contained", f"CV skill '{original}' includes '{alt}'."
+            elif short and contains_phrase(alt_canon, canon):
+                method, why = "contained", f"Requirement '{alt}' includes CV skill '{original}'."
+            else:
+                continue
+            result.update(status="matched", matched_with=original, method=method)
+            if len(alternatives) > 1:
+                why += f" Alternative '{alt}' of '{req}' is enough."
+                result["method"] = "alternative" if method in ("exact", "contained", "alias") else method
+            result["reason"] = why
+            return result
+
+        if short and contains_phrase(full_canon, alt_canon):
+            result.update(
+                status="matched",
+                matched_with=alt,
+                method="cv_text",
+                reason=f"'{alt}' appears in the CV text but not in the skills list.",
+            )
+            return result
+
+    result["reason"] = "No CV skill matches by name, alias or alternative."
+    return result
+
+
 # ==========================================
 # 3. Evaluation Component: Skills
 # ==========================================
@@ -433,16 +578,18 @@ def evaluate_skills_match(candidate_skills, job_required_skills, job_optional_sk
     matched_req = []
     review_req = []
     missing_req = []
+    explanations = {}
 
     for req_skill in job_required_skills:
         req_clean = clean_text(req_skill)
         if not normalize_text(req_clean):
             continue
 
-        status = _evaluate_compound_requirement(req_clean, candidate_norm, full_cv_norm)
-        if status == "matched":
+        explained = explain_skill_requirement(req_clean, candidate_clean, full_cv_text)
+        explanations[req_clean] = explained
+        if explained["status"] == "matched":
             matched_req.append(req_clean)
-        elif status == "review":
+        elif explained["status"] == "review":
             review_req.append(req_clean)
         else:
             missing_req.append(req_clean)
@@ -453,13 +600,31 @@ def evaluate_skills_match(candidate_skills, job_required_skills, job_optional_sk
         if sim_matrix is not None:
             still_missing = []
             for j, t_skill in enumerate(t_valid):
-                max_sim = float(np.max(sim_matrix[:, j])) if sim_matrix.shape[0] > 0 else 0.0
+                col = sim_matrix[:, j] if sim_matrix.shape[0] > 0 else None
+                max_sim = float(np.max(col)) if col is not None else 0.0
+                best_cv = c_valid[int(np.argmax(col))] if col is not None else None
+                entry = explanations.get(t_skill)
+                if entry is not None:
+                    entry["similarity"] = round(max_sim, 2)
                 if max_sim >= SKILL_MATCH_THRESHOLD:
                     matched_req.append(t_skill)
+                    if entry is not None:
+                        entry.update(status="matched", matched_with=best_cv, method="semantic",
+                                     reason=f"'{best_cv}' is semantically close to '{t_skill}' ({max_sim:.2f}).")
                 elif max_sim >= SKILL_REVIEW_THRESHOLD:
                     review_req.append(t_skill)
+                    if entry is not None:
+                        entry.update(status="review", matched_with=best_cv, method="semantic",
+                                     reason=f"'{best_cv}' is possibly related to '{t_skill}' ({max_sim:.2f}); needs a human check.")
                 else:
                     still_missing.append(t_skill)
+                    if entry is not None:
+                        entry["reason"] = (
+                            f"No CV skill matches; closest is '{best_cv}' ({max_sim:.2f}), "
+                            f"below the {SKILL_REVIEW_THRESHOLD} review threshold."
+                            if max_sim > 0
+                            else "No CV skill matches this requirement."
+                        )
             missing_req = still_missing
 
     matched_opt = []
@@ -498,6 +663,7 @@ def evaluate_skills_match(candidate_skills, job_required_skills, job_optional_sk
         "missing_required_skills": missing_req,
         "matched_optional_skills": matched_opt,
         "missing_optional_skills": missing_opt,
+        "skill_explanations": list(explanations.values()),
         "details": f"Matched {matched_req_count}/{total_req} required skills ({review_req_count} partial/review)."
     }
 
