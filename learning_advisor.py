@@ -14,7 +14,7 @@ except ImportError:
 
 load_dotenv()
 
-GROQ_MODEL = "openai/gpt-oss-20b"
+GROQ_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-20b")
 REQUEST_TIMEOUT = 5
 
 # Multi-specialty official documentation & learning paths (Backend, Frontend, UI/UX, Mobile, Data/AI, DevOps, ERP)
