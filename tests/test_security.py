@@ -110,9 +110,9 @@ def test_rate_limit_zero_means_off():
 # ---- log hygiene and retention --------------------------------------------
 
 def test_redact_removes_contact_details_and_keys():
-    text = "mail jane.doe@example.com phone +20 102 660 8240 key gsk_abcdefghijklmnop1234 password=hunter2"
+    text = "mail jane.doe@example.com phone +20 100 123 4567 key gsk_abcdefghijklmnop1234 password=hunter2"
     out = security.redact(text)
-    for secret in ("jane.doe@example.com", "660 8240", "gsk_abcdefghijklmnop1234", "hunter2"):
+    for secret in ("jane.doe@example.com", "123 4567", "gsk_abcdefghijklmnop1234", "hunter2"):
         assert secret not in out
     assert "score=73.6" in security.redact("score=73.6 seconds=12.5")
 
