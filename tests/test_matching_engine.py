@@ -74,13 +74,14 @@ def test_experience_years_from_dates():
         {"dates": "Jan 2022 - Dec 2023"},
         {"dates": "Mar 2024 - Present"},
     ]
-    # 23 months + 33 months = 56 months
-    assert compute_experience_years(items, today=today) == pytest.approx(4.7, abs=0.05)
+    # 24 months + 33 months = 57 months: the month a job ends now counts.
+    assert compute_experience_years(items, today=today) == pytest.approx(4.8, abs=0.05)
 
 
 def test_overlapping_jobs_not_double_counted():
     items = [{"dates": "Jan 2022 - Jan 2023"}, {"dates": "Jun 2022 - Jan 2023"}]
-    assert compute_experience_years(items, today=date(2026, 1, 1)) == 1.0
+    # One merged span, Jan 2022 through Jan 2023: 13 months.
+    assert compute_experience_years(items, today=date(2026, 1, 1)) == pytest.approx(1.1)
 
 
 def test_experience_years_without_dates_is_zero():

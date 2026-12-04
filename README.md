@@ -150,8 +150,14 @@ with every responsibility, and each responsibility keeps its best match. The axi
 score is the average of those best matches. When the job asks for three years or
 more and the CV has projects but no jobs, the axis is multiplied by 0.65.
 
-**Experience.** `min(candidate years / required years, 1) x 100`. Overlapping jobs
-are merged so parallel work is not counted twice. No minimum in the job means 100.
+**Experience.** `min(candidate years / required years, 1) x 100`. The years come
+from the dates on the CV, in whole months, and the month a job ends counts
+("Jan 2022 - Dec 2023" is 24 months). An open range ("Present", "Current") runs to
+the current month. Overlapping jobs are merged so parallel work is not counted
+twice. When the CV has usable dates they decide the number; the extractor's own
+`total_experience_years` is used only when no usable dates can be read, and the
+result says which source was used and whether it is uncertain. No minimum in the
+job means 100.
 
 **Education.** Degree level is 100 when the CV meets the level the job asks for, 75
 when it is one level below, 50 otherwise. That part is 60% of the axis; the other
@@ -322,6 +328,11 @@ priorities and the roadmap use no LLM.
   and the scores are not comparable with the normal ones.
 - The web app is protected by one shared password and keeps state in the browser
   session. It is built for a demo, not for many users at once.
+- Experience is counted from the dates on the CV, in whole months. A season such as
+  "Summer 2021" is counted as its three calendar months, which is an approximation.
+  Dates written in Arabic, Arabic-Indic digits, and experience requirements written
+  in Arabic are not parsed yet; that is the next planned enhancement, and English
+  CVs and job descriptions are the supported scope for now.
 
 ## بالعربي
 

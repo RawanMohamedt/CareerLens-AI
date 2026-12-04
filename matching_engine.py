@@ -302,6 +302,15 @@ _MONTHS = {
     "jul": 7, "aug": 8, "sep": 9, "oct": 10, "nov": 11, "dec": 12,
 }
 _PRESENT_WORDS = ("present", "current", "now", "ongoing", "to date", "till date")
+# Whole words only: "unknown" and "knowledge" contain "now" but are not an end date.
+_PRESENT_RE = re.compile(
+    r"\b(?:present|current|currently|now|ongoing|to\s*date|till\s*date)\b", re.I
+)
+# A season is an approximate period, counted as its three calendar months
+# (northern hemisphere: spring = Mar-May, summer = Jun-Aug, autumn = Sep-Nov,
+# winter = Dec-Feb). "Summer 2021" therefore counts as 3 months, not a full year.
+_SEASON_START_MONTH = {"spring": 3, "summer": 6, "autumn": 9, "fall": 9, "winter": 12}
+_YEAR_ONLY_RE = re.compile(r"(?:19|20)\d{2}")
 _DATE_TOKEN = re.compile(
     r"(?:(?P<mon>jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s*,?\s*)?(?P<y1>(?:19|20)\d{2})"
     r"|(?P<m2>\d{1,2})\s*[/.\-]\s*(?P<y2>(?:19|20)\d{2})",
@@ -313,52 +322,100 @@ def _month_index(year, month):
     return year * 12 + (month - 1)
 
 
+def _season_start_month(text):
+    """First month of a season named in the text, or None."""
+    low = str(text).lower()
+    for word, month in _SEASON_START_MONTH.items():
+        if re.search(rf"\b{word}\b", low):
+            return month
+    return None
+
+
 def parse_date_range(text, today=None):
-    """Return (start, end) as month indexes from a range like 'Jan 2022 - Present', or None."""
+    """
+    Return (start, end) as month indexes from a range like 'Jan 2022 - Present', or None.
+
+    The end is exclusive and every month that was worked is counted:
+    "Jan 2022 - Dec 2023" is 24 months, and a one-month job is 1 month. A year on
+    its own ("2020 - 2022") is read as the start of that year, so it stays 24
+    months. An open range ends at the current month, so the current part-month is
+    not counted. A season plus a year ("Summer 2021") is counted as three months.
+    """
     if not text:
         return None
     today = today or date.today()
     raw = str(text)
-    low = raw.lower()
 
-    points = []
+    points = []  # (month index, whether the point names a month)
     for m in _DATE_TOKEN.finditer(raw):
         if m.group("y1"):
             month = _MONTHS.get((m.group("mon") or "jan").lower()[:3], 1)
-            points.append(_month_index(int(m.group("y1")), month))
+            points.append((_month_index(int(m.group("y1")), month), bool(m.group("mon"))))
         else:
             month = int(m.group("m2"))
             if 1 <= month <= 12:
-                points.append(_month_index(int(m.group("y2")), month))
+                points.append((_month_index(int(m.group("y2")), month), True))
 
-    is_open = any(word in low for word in _PRESENT_WORDS)
+    is_open = bool(_PRESENT_RE.search(raw))
     now_idx = _month_index(today.year, today.month)
 
     if is_open and points:
-        return points[0], now_idx
+        return points[0][0], now_idx
     if len(points) >= 2:
-        start, end = points[0], points[1]
-        return (start, end) if end >= start else None
+        start = points[0][0]
+        # A month at the end of the range was worked, so it counts.
+        end = points[1][0] + (1 if points[1][1] else 0)
+        if end > start:
+            return start, end
+        if points[0][0] == points[1][0] and not points[0][1] and not points[1][1]:
+            # "2020 - 2020": the same year twice, read as that year.
+            return start, start + 12
+        return None
     if len(points) == 1:
+        season = _season_start_month(raw)
+        if season:
+            start = _month_index(points[0][0] // 12, season)
+            return start, start + 3
         # A single year such as "2023" counts as that year only.
-        return points[0], points[0] + 12
+        return points[0][0], points[0][0] + 12
     return None
 
 
-def compute_experience_years(experience_items, today=None):
+def _experience_date_text(item):
+    """Text to read dates from: the dates field of an entry, or the entry itself."""
+    if isinstance(item, dict):
+        return item.get("dates")
+    return clean_text(item)
+
+
+def compute_experience_years_details(experience_items, today=None):
     """
-    Total years of work experience from experience[].dates.
-    Overlapping periods are merged so parallel jobs are not double counted.
+    Years of work experience from the dates, plus what could not be read.
+
+    Overlapping periods are merged so parallel jobs are not double counted. An
+    entry that is text rather than a dict is read from the line itself, so a CV
+    whose experience arrives as one block of text still counts. Returns
+    {"years", "dated_entries", "unreadable_dates", "entries"}; a date that names a
+    year but cannot be read is listed in unreadable_dates instead of being guessed.
     """
+    items = to_list(experience_items)
     ranges = []
-    for item in to_list(experience_items):
-        dates = item.get("dates") if isinstance(item, dict) else None
-        parsed = parse_date_range(dates, today=today)
+    unreadable = []
+    for item in items:
+        text = _experience_date_text(item)
+        parsed = parse_date_range(text, today=today)
         if parsed:
             ranges.append(parsed)
+        elif text and _YEAR_ONLY_RE.search(str(text)):
+            unreadable.append(clean_text(text))
 
     if not ranges:
-        return 0.0
+        return {
+            "years": 0.0,
+            "dated_entries": 0,
+            "unreadable_dates": unreadable,
+            "entries": len(items),
+        }
 
     ranges.sort()
     merged = [list(ranges[0])]
@@ -369,7 +426,22 @@ def compute_experience_years(experience_items, today=None):
             merged.append([start, end])
 
     months = sum(end - start for start, end in merged)
-    return round(months / 12.0, 1)
+    return {
+        "years": round(months / 12.0, 1),
+        "dated_entries": len(ranges),
+        "unreadable_dates": unreadable,
+        "entries": len(items),
+    }
+
+
+def compute_experience_years(experience_items, today=None):
+    """
+    Total years of work experience from experience[].dates.
+
+    Overlapping periods are merged so parallel jobs are not double counted. See
+    compute_experience_years_details() for what could not be read.
+    """
+    return compute_experience_years_details(experience_items, today=today)["years"]
 
 
 def expand_entry_texts(items):
@@ -1376,13 +1448,36 @@ def match_cv_to_job(cv_data, job_requirements):
     cand_edu = ai_info.get("education") or sections.get("education", [])
     full_cv_text = cv_data.get("cleaned_text") or cv_data.get("full_text") or clean_text(sections)
 
-    cand_years = 0.0
+    # Dates first: they are evidence on the CV. The extractor's own figure is used
+    # only when no usable employment dates could be read.
+    exp_details = compute_experience_years_details(cand_exp_items)
+    extractor_years = None
     if ai_info.get("total_experience_years") is not None:
-        cand_years = _to_float(ai_info["total_experience_years"])
+        extractor_years = _to_float(ai_info["total_experience_years"])
     elif cv_data.get("experience_years") is not None:
-        cand_years = _to_float(cv_data["experience_years"])
-    if cand_years <= 0:
-        cand_years = compute_experience_years(cand_exp_items)
+        extractor_years = _to_float(cv_data["experience_years"])
+
+    exp_notes = []
+    if exp_details["years"] > 0:
+        cand_years = exp_details["years"]
+        exp_source = "dates"
+        if exp_details["unreadable_dates"]:
+            count = len(exp_details["unreadable_dates"])
+            exp_notes.append(
+                f"{count} experience entr{'y' if count == 1 else 'ies'} had a date that could not be read"
+            )
+        if extractor_years is not None and abs(extractor_years - cand_years) >= 1.0:
+            exp_notes.append(
+                f"the extractor reported {extractor_years:g} years while the dates give "
+                f"{cand_years:g}; the dates were used"
+            )
+    else:
+        cand_years = extractor_years if extractor_years and extractor_years > 0 else 0.0
+        exp_source = "extractor" if cand_years > 0 else "none"
+        if cand_years > 0:
+            exp_notes.append("no usable employment dates; the extractor figure was used")
+        elif exp_details["entries"]:
+            exp_notes.append("no usable employment dates could be read")
 
     job_req_skills = job_requirements.get("required_skills", [])
     job_opt_skills = job_requirements.get("optional_skills", [])
@@ -1394,6 +1489,14 @@ def match_cv_to_job(cv_data, job_requirements):
     skills_res = evaluate_skills_match(cand_skills, job_req_skills, job_opt_skills, full_cv_text=full_cv_text, contact_info=cv_data.get("contact_info"))
     resp_res = evaluate_responsibilities_match(cand_exp_items, cand_projects, job_resp, job_required_exp_years=job_exp_years)
     exp_res = evaluate_experience_years_match(cand_years, job_exp_years, job_seniority)
+    exp_res.update(
+        experience_years_source=exp_source,
+        extractor_years=extractor_years,
+        experience_uncertain=bool(exp_notes),
+        experience_notes=exp_notes,
+    )
+    if exp_notes:
+        exp_res["details"] = exp_res["details"] + " " + "; ".join(exp_notes) + "."
     edu_res = evaluate_education_match(cand_edu, job_edu)
 
     sub_scores = {

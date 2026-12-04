@@ -84,13 +84,13 @@ def test_overlapping_jobs_are_counted_once():
 
 def test_gap_between_jobs_is_not_counted():
     items = [{"dates": "Jan 2018 - Dec 2018"}, {"dates": "Jan 2021 - Dec 2021"}]
-    # The end month is not counted: "Jan 2018 - Dec 2018" is 11 months (known, about a month per job).
-    assert me.compute_experience_years(items, today=TODAY) == pytest.approx(1.8, abs=0.1)
+    # 12 months + 12 months: the month a job ends counts, and the gap adds nothing.
+    assert me.compute_experience_years(items, today=TODAY) == pytest.approx(2.0, abs=0.05)
 
 
 @pytest.mark.parametrize("text,years", [
-    ("Jan 2022 - Jun 2023", 1.4),
-    ("03/2021 - 06/2022", 1.2),
+    ("Jan 2022 - Jun 2023", 1.5),
+    ("03/2021 - 06/2022", 1.3),
     ("2020 - 2022", 2.0),
 ])
 def test_date_formats(text, years):
