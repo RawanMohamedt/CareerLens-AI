@@ -29,6 +29,13 @@ WEIGHTS = {
     "education": 10,
 }
 
+# Experience and education only count in proportion to how relevant the CV is.
+# Relevance is the weighted average of the skills and responsibilities scores.
+# At or above RELEVANCE_FULL_CREDIT both count fully; below it they are scaled
+# down by (relevance / RELEVANCE_FULL_CREDIT) squared. The weights above and
+# the status thresholds are not affected.
+RELEVANCE_FULL_CREDIT = 50.0
+
 SKILL_MATCH_THRESHOLD = 0.72
 SKILL_REVIEW_THRESHOLD = 0.55
 RESPONSIBILITY_THRESHOLD = 0.48
@@ -985,6 +992,24 @@ def _to_float(value):
         return 0.0
 
 
+def relevance_gate(skills_score, responsibilities_score, has_skills=True, has_responsibilities=True):
+    """Return (relevance, gate) for the experience and education parts.
+
+    Relevance is the weighted average of the axes that have requirements.
+    With neither axis to check there is nothing to judge, so the gate is open.
+    """
+    parts = []
+    if has_skills:
+        parts.append((float(skills_score), WEIGHTS["skills"]))
+    if has_responsibilities:
+        parts.append((float(responsibilities_score), WEIGHTS["responsibilities"]))
+    if not parts:
+        return 100.0, 1.0
+    relevance = sum(v * w for v, w in parts) / sum(w for _, w in parts)
+    gate = min(1.0, max(0.0, relevance / RELEVANCE_FULL_CREDIT)) ** 2
+    return round(relevance, 2), round(gate, 4)
+
+
 def match_cv_to_job(cv_data, job_requirements):
     job_requirements = normalize_job_requirements(job_requirements)
     ai_info = cv_data.get("ai_extracted_info") or {}
@@ -1027,8 +1052,16 @@ def match_cv_to_job(cv_data, job_requirements):
         "education": edu_res["score"],
     }
 
+    relevance, gate = relevance_gate(
+        sub_scores["skills"],
+        sub_scores["responsibilities"],
+        has_skills=bool(to_list(job_req_skills)),
+        has_responsibilities=bool(to_list(job_resp)),
+    )
+    gated = {"experience", "education"}
     overall_score = sum(
-        sub_scores[axis] * WEIGHTS[axis] for axis in WEIGHTS
+        sub_scores[axis] * WEIGHTS[axis] * (gate if axis in gated else 1.0)
+        for axis in WEIGHTS
     ) / sum(WEIGHTS.values())
     overall_score = round(overall_score, 2)
 
@@ -1074,6 +1107,7 @@ def match_cv_to_job(cv_data, job_requirements):
         "status": status,
         "seniority_warning": seniority_warning,
         "sub_scores": sub_scores,
+        "relevance": {"score": relevance, "gate": gate},
         "breakdown": {
             "skills": skills_res,
             "responsibilities": resp_res,
