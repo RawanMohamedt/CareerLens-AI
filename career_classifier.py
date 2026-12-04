@@ -161,7 +161,13 @@ def classify_with_gemini(prompt):
     if not api_key:
         raise ValueError("GEMINI_API_KEY is missing.")
 
-    client = genai.Client(api_key=api_key)
+    client = genai.Client(
+        api_key=api_key,
+        http_options=types.HttpOptions(
+            timeout=30000,  # milliseconds
+            retry_options=types.HttpRetryOptions(attempts=1),
+        ),
+    )
 
     model = os.getenv(
         "GEMINI_MODEL",
@@ -191,7 +197,7 @@ def classify_with_groq(prompt):
     if not api_key:
         raise ValueError("GROQ_API_KEY is missing.")
 
-    client = Groq(api_key=api_key)
+    client = Groq(api_key=api_key, timeout=30.0, max_retries=0)
 
     model = os.getenv(
         "GROQ_MODEL",
