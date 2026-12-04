@@ -205,6 +205,9 @@ def build_response(raw: dict[str, Any], seconds: float, request_id: str) -> dict
                 "score": relevance.get("score"),
                 "gate": relevance.get("gate"),
             },
+            # How the overall score is built: points per axis, the gate, and
+            # the plain reasons the score is not higher.
+            "explanation": match.get("score_explanation"),
         },
         "sub_scores": {
             axis: {
