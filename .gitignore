@@ -18,3 +18,7 @@ cloudflared.exe
 !evaluation/datasets/**
 !evaluation/datasets/v1/cvs/
 evaluation/extractions/
+
+mlruns/
+metrics.jsonl
+mlflow.db
