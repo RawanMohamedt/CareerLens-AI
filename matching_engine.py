@@ -430,9 +430,15 @@ def split_alternatives(requirement):
         return [text]
     # "Portfolio of web or mobile product work": the left side is an unfinished
     # phrase ("... of web"), so the "or" joins two modifiers, not two skills.
-    if any(_PREPOSITION.search(p) for p in parts[:-1]):
+    if any(_PREPOSITION.search(p) or _is_unfinished_phrase(p) for p in parts[:-1]):
         return [text]
     return parts
+
+
+def _is_unfinished_phrase(part):
+    """'Portfolio showing web' (an -ing word, or three or more words) is not a skill name."""
+    words = part.split()
+    return len(words) >= 3 or any(w.lower().endswith("ing") and len(w) > 4 for w in words[1:])
 
 
 _PREPOSITION = re.compile(r"\b(?:of|in|for|with|on|to|using|across|between)\b", re.I)
