@@ -12,6 +12,7 @@ from google import genai
 from groq import Groq
 from google.genai import types
 
+import monitoring
 from jd_structure import parse_job_structure
 
 load_dotenv()
@@ -204,6 +205,7 @@ def _tidy(result, job_description):
 # 3. Analyze with Groq
 # ==========================================
 
+@monitoring.track_call("job_analysis", "Groq", GROQ_MODEL)
 def analyze_with_groq(prompt):
 
     api_key = os.getenv("GROQ_API_KEY")
@@ -235,6 +237,7 @@ def analyze_with_groq(prompt):
         seed=SAMPLING_SEED,
     )
 
+    monitoring.record_tokens("Groq", response)
     result = parse_json_response(
         response.choices[0].message.content
     )
@@ -248,6 +251,7 @@ def analyze_with_groq(prompt):
 # 4. Analyze with Gemini
 # ==========================================
 
+@monitoring.track_call("job_analysis", "Gemini", GEMINI_MODEL)
 def analyze_with_gemini(prompt):
 
     api_key = os.getenv("GEMINI_API_KEY")
@@ -274,6 +278,7 @@ def analyze_with_gemini(prompt):
         }
     )
 
+    monitoring.record_tokens("Gemini", response)
     result = parse_json_response(response.text)
     result["provider"] = "Gemini"
 

@@ -28,6 +28,7 @@ from typing import Any, Optional
 from fastapi import Depends, FastAPI, File, Form, Header, HTTPException, Request, UploadFile
 from fastapi.responses import JSONResponse
 
+import monitoring
 import security
 
 logger = logging.getLogger("careerlens.api")
@@ -190,6 +191,7 @@ def run_pipeline(cv_bytes: bytes, cv_name: str, job_text: str) -> dict[str, Any]
         cv_path.unlink(missing_ok=True)
 
     if not cv_result.get("ai_extracted_info"):
+        monitoring.record("analysis", ok=False, seconds=0, error="cv_extraction_failed", extraction_failed=True)
         raise ApiError(502, "cv_extraction_failed", "The CV could not be read by the extraction model. Try again.")
 
     match = match_cv_to_job(cv_result, job_data)
@@ -299,6 +301,12 @@ def build_response(raw: dict[str, Any], seconds: float, request_id: str) -> dict
 # Endpoints
 # =====================================================
 
+@app.get("/v1/metrics", dependencies=[Depends(require_api_key)])
+def metrics() -> dict[str, Any]:
+    """Counts since the last restart: response time, provider failures, fallback use, tokens."""
+    return monitoring.summary()
+
+
 @app.get("/health")
 def health() -> dict[str, Any]:
     return {
@@ -348,12 +356,15 @@ async def analyze(
     except ApiError:
         raise
     except FutureTimeout:
+        monitoring.record("analysis", ok=False, seconds=round(time.monotonic() - started, 2), error="timeout")
         raise ApiError(504, "timeout", f"The analysis took longer than {_timeout_seconds():.0f} seconds.")
     except ValueError as error:
         raise ApiError(400, "unreadable_file", str(error))
     except RuntimeError as error:
         # The provider's own message can carry account details, so it stays in the log.
         logger.exception("provider failure | request=%s", request_id)
+        monitoring.record("analysis", ok=False, seconds=round(time.monotonic() - started, 2),
+                          error="provider_failed", extraction_failed=True)
         raise ApiError(502, "provider_failed", "The analysis providers could not finish the request. Try again later.")
     except Exception:
         logger.exception("analysis failed | request=%s", request_id)
@@ -361,6 +372,9 @@ async def analyze(
 
     seconds = time.monotonic() - started
     logger.info("analyzed | request=%s | seconds=%.1f", request_id, seconds)
+    monitoring.record("analysis", ok=True, seconds=round(seconds, 2),
+                      fallback_used=(raw["job"].get("provider") != "Groq"),
+                      extraction_failed=False)
     return build_response(raw, seconds, request_id)
 
 

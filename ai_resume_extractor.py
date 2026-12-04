@@ -9,6 +9,7 @@ from dotenv import load_dotenv
 from google import genai
 from google.genai import types as genai_types
 from groq import Groq
+import monitoring
 from security import neutralize_delimiters
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
 
@@ -330,6 +331,7 @@ USER_TEMPLATE = "<resume>\n{resume_text}\n</resume>"
 # 5. Providers
 # =====================================================
 
+@monitoring.track_call("cv_extraction", "Gemini", GEMINI_MODEL)
 def _call_gemini(system_prompt: str, user_message: str) -> str:
     response = gemini_client.models.generate_content(
         model=GEMINI_MODEL,
@@ -345,6 +347,7 @@ def _call_gemini(system_prompt: str, user_message: str) -> str:
         },
     )
 
+    monitoring.record_tokens("Gemini", response)
     candidate = response.candidates[0] if response.candidates else None
     finish_reason = str(getattr(candidate, "finish_reason", ""))
     if "MAX_TOKENS" in finish_reason:
@@ -357,6 +360,7 @@ def _call_gemini(system_prompt: str, user_message: str) -> str:
     return response.text
 
 
+@monitoring.track_call("cv_extraction", "Groq", GROQ_MODEL)
 def _call_groq(system_prompt: str, user_message: str) -> str:
     response = groq_client.chat.completions.create(
         model=GROQ_MODEL,
@@ -371,6 +375,7 @@ def _call_groq(system_prompt: str, user_message: str) -> str:
         reasoning_effort="low",
     )
 
+    monitoring.record_tokens("Groq", response)
     choice = response.choices[0]
     if choice.finish_reason == "length":
         raise TruncatedOutputError("Groq output hit the token limit.")
