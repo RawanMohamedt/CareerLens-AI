@@ -14,6 +14,7 @@ from skill_extractor import extract_skills_and_entities
 from cv_section_parser import parse_cv_sections
 from ai_resume_extractor import extract_resume_with_ai
 from extraction_backfill import backfill_from_text
+from security import limit_text, short_ref
 
 logger = logging.getLogger(__name__)
 
@@ -33,7 +34,7 @@ def analyze_cv(file_path: str | Path) -> dict[str, Any]:
     if not path.is_file():
         raise FileNotFoundError(f"CV file not found: {path}")
 
-    raw_text = extract_text(str(path))
+    raw_text = limit_text(extract_text(str(path)), int(os.getenv("API_MAX_TEXT_CHARS", "60000")))
     if not raw_text or not raw_text.strip():
         raise ValueError("No text could be extracted from the CV.")
 
@@ -60,7 +61,7 @@ def analyze_cv(file_path: str | Path) -> dict[str, Any]:
         ai_info = backfill_from_text(ai_info, nlp_info["skills"], cleaned_text, sections)
     except Exception as error:
         ai_error = str(error) or type(error).__name__
-        logger.warning("AI extraction failed for %s: %s", path.name, ai_error)
+        logger.warning("AI extraction failed for file %s: %s", short_ref(path.name), ai_error)
 
     return {
         "file_name": path.name,
