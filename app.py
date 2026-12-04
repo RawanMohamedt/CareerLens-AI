@@ -11,6 +11,9 @@ import streamlit as st
 
 import ui
 
+# Every analysis is kept here as JSON: the CV text, the contact details and the
+# result. The folder is git-ignored and nothing deletes old files, so clear it
+# when the data is no longer needed (see the README).
 OUTPUT_DIR = Path("outputs")
 LOG_FILE = Path("careerlens.log")
 UPLOAD_TYPES = ["pdf", "docx", "txt"]
@@ -173,7 +176,7 @@ def save_submission(result: dict, original_name: str) -> Path:
 
     result["submission_id"] = submission_id
     result["original_file_name"] = original_name
-    result["file_name"] = f"{submission_id}.pdf"
+    result["file_name"] = f"{submission_id}{Path(original_name).suffix.lower() or '.pdf'}"
     result["uploaded_at"] = datetime.now().isoformat(
         timespec="seconds"
     )

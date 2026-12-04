@@ -130,3 +130,33 @@ def test_score_explains_the_relevance_gate(client):
         + (sub["experience"]["score"] * 20 + sub["education"]["score"] * 10) * relevance["gate"]
     ) / 100
     assert body["score"]["overall"] == pytest.approx(expected, abs=0.05)
+
+
+def test_job_experience_years_are_reported(client, monkeypatch):
+    """The analyzer returns experience_requirements; the response must report years."""
+    import job_description_analyzer
+
+    jd = dict(JD)
+    jd.pop("required_experience_years", None)
+    jd["experience_requirements"] = ["5+ years of UI/UX design experience"]
+    monkeypatch.setattr(
+        job_description_analyzer, "analyze_job_description", lambda text: dict(jd, provider="Test")
+    )
+    body = post(client, job_text="x").json()
+    assert body["job"]["required_experience_years"] == 5
+
+
+def test_upload_reading_stops_at_the_limit():
+    import asyncio
+    import io
+
+    from starlette.datastructures import UploadFile
+
+    def read(size):
+        upload = UploadFile(file=io.BytesIO(b"a" * size), filename="cv.pdf")
+        return asyncio.run(api._read_upload(upload, 1000, "cv_file"))
+
+    assert read(400) == b"a" * 400
+    with pytest.raises(api.ApiError) as excinfo:
+        read(5000)
+    assert excinfo.value.status_code == 413 and excinfo.value.code == "file_too_large"
