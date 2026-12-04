@@ -8,11 +8,10 @@ import numpy as np
 os.environ.setdefault("HF_HUB_DOWNLOAD_TIMEOUT", "30")
 os.environ.setdefault("HF_HUB_ETAG_TIMEOUT", "10")
 
-try:
-    from sentence_transformers import SentenceTransformer, util
-except ImportError:
-    SentenceTransformer = None
-    util = None
+# sentence_transformers pulls in torch (several seconds), so it is imported
+# the first time the model is needed instead of when this module is imported.
+SentenceTransformer = None
+util = None
 
 # ===================================================
 # 1. Configuration
@@ -60,8 +59,12 @@ _model_failed = False
 def load_model():
     global _model
     global _model_failed
-    if _model is None and SentenceTransformer is not None and not _model_failed:
+    global SentenceTransformer, util
+    if _model is None and not _model_failed:
         try:
+            if SentenceTransformer is None:
+                from sentence_transformers import SentenceTransformer as _ST, util as _util
+                SentenceTransformer, util = _ST, _util
             _model = SentenceTransformer(MODEL_NAME)
         except Exception:
             # Offline or download failed: use the token-overlap fallback
