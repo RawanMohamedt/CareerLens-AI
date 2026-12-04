@@ -41,23 +41,95 @@ SKILL_REVIEW_THRESHOLD = 0.55
 RESPONSIBILITY_THRESHOLD = 0.48
 EDUCATION_FIELD_THRESHOLD = 0.40
 
+# Words that name a degree level. Two-letter codes (bs, ms, ma, ba) are handled
+# separately below, because "MS Office" in an education line must never count as
+# a master's degree.
 DEGREE_LEVELS = {
     "bachelor": 1,
-    "bs": 1,
+    "bachelors": 1,
     "bsc": 1,
-    "ba": 1,
+    "bcom": 1,
+    "beng": 1,
     "licentiate": 1,
     "faculty of": 1,
     "undergraduate": 1,
     "major": 1,
     "master": 2,
-    "ms": 2,
+    "masters": 2,
     "msc": 2,
-    "ma": 2,
+    "mba": 2,
+    "meng": 2,
+    "mphil": 2,
     "phd": 3,
     "doctor": 3,
     "doctorate": 3,
 }
+
+# Degrees written with dots ("B.Sc.", "M.S.", "Ph.D.") only match once the dots
+# are gone, so they are read from a dotted-free copy of the text.
+SHORT_DEGREE_CODES = {
+    "bs": 1,
+    "bsc": 1,
+    "ba": 1,
+    "bcom": 1,
+    "beng": 1,
+    "ms": 2,
+    "msc": 2,
+    "ma": 2,
+    "mba": 2,
+    "meng": 2,
+    "mphil": 2,
+    "phd": 3,
+}
+
+# Words that turn a two-letter code into a software name rather than a degree.
+_NOT_A_DEGREE_AFTER = frozenset({
+    "office", "excel", "word", "powerpoint", "project", "sql", "access", "teams",
+    "windows", "dos", "visual", "azure", "visio", "outlook", "sharepoint",
+    "dynamics", "crm", "project",
+})
+
+# Words that link a code to the degree it names ("MS in Computer Science").
+_DEGREE_LINK_WORDS = frozenset({"in", "of", "degree", "thesis", "program", "programme"})
+
+
+# Arabic degree names, because the text normaliser keeps only Latin characters.
+# CVs here often write the degree in Arabic ("بكالوريوس هندسة الحاسبات").
+ARABIC_DEGREE_LEVELS = (
+    ("بكالوريوس", 1),
+    ("بكالريوس", 1),
+    ("ليسانس", 1),
+    ("ماجستير", 2),
+    ("دكتوراه", 3),
+    ("دكتوراة", 3),
+)
+
+
+def _arabic_degree_level(degree_text):
+    raw = str(degree_text or "")
+    best = 0
+    for word, level in ARABIC_DEGREE_LEVELS:
+        if word in raw:
+            best = max(best, level)
+    return best
+
+
+def _compact_degree_level(degree_text):
+    """Level of a degree written with dots or as a two-letter code, or 0."""
+    tokens = re.sub(r"\.", "", normalize_text(degree_text)).split()
+    best = 0
+    for position, token in enumerate(tokens):
+        level = SHORT_DEGREE_CODES.get(token)
+        if not level:
+            continue
+        following = tokens[position + 1] if position + 1 < len(tokens) else ""
+        if following in _NOT_A_DEGREE_AFTER:
+            continue
+        # A short code counts when it opens the text ("BS Computer Science") or is
+        # linked to the degree ("MS in ..."). Anywhere else it is a tool name.
+        if position == 0 or following in _DEGREE_LINK_WORDS:
+            best = max(best, level)
+    return best
 
 _model = None
 _model_failed = False
@@ -929,12 +1001,13 @@ def evaluate_experience_years_match(candidate_exp_years, job_required_exp_years,
 # ==========================================
 
 def get_degree_level(degree_text):
+    """Degree level of one education line: 1 bachelor, 2 master, 3 doctorate, 0 unknown."""
     norm = normalize_text(degree_text)
     best_lvl = 0
     for deg, lvl in DEGREE_LEVELS.items():
         if contains_phrase(norm, deg):
             best_lvl = max(best_lvl, lvl)
-    return best_lvl
+    return max(best_lvl, _compact_degree_level(degree_text), _arabic_degree_level(degree_text))
 
 
 def evaluate_education_match(candidate_education, job_education_reqs):
