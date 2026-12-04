@@ -1,0 +1,25 @@
+Junior UI/UX Designer
+
+About the role
+We are hiring a Junior UI/UX Designer to join our product team and help design web and mobile experiences for our customers. You will work closely with product managers and developers, from research and wireframes to polished, ready-to-build screens.
+
+Responsibilities
+- Create user flows, wireframes and high-fidelity UI designs in Figma
+- Turn product requirements into clear, usable interfaces
+- Contribute to and maintain our design system and component library
+- Conduct usability tests and turn findings into design improvements
+- Design responsive layouts for web and mobile
+- Work with developers to make sure designs are implemented correctly
+- Support Arabic and English (RTL and LTR) versions of the product
+
+Requirements
+- 0-2 years of experience in UI/UX design
+- Strong portfolio showing web or mobile product work
+- Solid Figma skills: auto layout, components, variants
+- Understanding of design principles: typography, color, spacing, accessibility
+- Basic knowledge of user research and usability testing
+- Good communication skills and attention to detail
+- Bonus: Arabic RTL design, prototyping in Figma, or basic HTML and CSS
+
+Education
+Bachelor's degree in Design, Computer Science, or a related field, or equivalent practical experience.
