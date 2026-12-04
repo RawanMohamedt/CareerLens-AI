@@ -426,7 +426,39 @@ def split_alternatives(requirement):
     if ":" in text or "(" in text:
         return [text]
     parts = [p.strip() for p in _OR_SPLIT.split(text) if p.strip()]
-    return parts if len(parts) > 1 else [text]
+    if len(parts) < 2:
+        return [text]
+    # "Portfolio of web or mobile product work": the left side is an unfinished
+    # phrase ("... of web"), so the "or" joins two modifiers, not two skills.
+    if any(_PREPOSITION.search(p) for p in parts[:-1]):
+        return [text]
+    return parts
+
+
+_PREPOSITION = re.compile(r"\b(?:of|in|for|with|on|to|using|across|between)\b", re.I)
+
+_PORTFOLIO_REQ = re.compile(
+    r"^(?:(?:a|an|your|strong|solid|public|online|personal|professional|design|product)\s+)*"
+    r"(?:portfolio|work samples?|case studies)\b",
+    re.I,
+)
+_PORTFOLIO_EVIDENCE = [
+    (re.compile(r"\bportfolio\b|behance\.net|dribbble\.com", re.I), "a portfolio link or label"),
+    (re.compile(r"\bcase stud(?:y|ies)\b", re.I), "case studies"),
+    (re.compile(r"\bview project\b|\blive demo\b|\bdemo link\b|github\.com/\S+/\S+", re.I), "project links"),
+]
+
+
+def portfolio_evidence(cv_text, contact_info=None):
+    """What in the CV shows a portfolio: a portfolio link or label, case studies, project links."""
+    contact_info = contact_info or {}
+    if contact_info.get("portfolio"):
+        return "a portfolio link"
+    text = cv_text or ""
+    for pattern, label in _PORTFOLIO_EVIDENCE:
+        if pattern.search(text):
+            return label
+    return None
 
 
 def _expand_candidates(candidate_clean):
@@ -490,7 +522,7 @@ def _part_found(part, candidate_canons, full_canon):
     return False
 
 
-def explain_skill_requirement(requirement, candidate_clean, full_cv_text=""):
+def explain_skill_requirement(requirement, candidate_clean, full_cv_text="", contact_info=None):
     """
     Decide one required skill and say why.
 
@@ -512,12 +544,24 @@ def explain_skill_requirement(requirement, candidate_clean, full_cv_text=""):
     full_canon = canonical_skill(full_cv_text or " ".join(candidate_clean))
     alternatives = split_alternatives(req)
 
+    # A portfolio requirement is met by a portfolio link or project links, not by a skill name.
+    if _PORTFOLIO_REQ.match(req):
+        evidence = portfolio_evidence(full_cv_text, contact_info)
+        if evidence:
+            result.update(
+                status="matched",
+                matched_with=evidence,
+                method="portfolio",
+                reason=f"The CV shows {evidence}, which covers '{req}'.",
+            )
+            return result
+
     # A head skill with qualifiers: the head decides if the skill is known,
     # the qualifiers say how much of the requirement is covered.
     compound = parse_compound_requirement(req)
     if compound:
         head, parts = compound
-        head_result = explain_skill_requirement(head, candidate_clean, full_cv_text)
+        head_result = explain_skill_requirement(head, candidate_clean, full_cv_text, contact_info)
         head_ok = head_result["status"] == "matched"
         cand_canons = [c for c, _, _ in candidates]
         found = [p for p in parts if _part_found(p, cand_canons, full_canon)]
@@ -644,7 +688,7 @@ def _evaluate_compound_requirement(req_clean: str, candidate_norm_list: list[str
     return "missing"
 
 
-def evaluate_skills_match(candidate_skills, job_required_skills, job_optional_skills=None, full_cv_text=""):
+def evaluate_skills_match(candidate_skills, job_required_skills, job_optional_skills=None, full_cv_text="", contact_info=None):
     candidate_skills = to_list(candidate_skills)
     job_required_skills = to_list(job_required_skills)
     job_optional_skills = to_list(job_optional_skills)
@@ -674,7 +718,7 @@ def evaluate_skills_match(candidate_skills, job_required_skills, job_optional_sk
         if not normalize_text(req_clean):
             continue
 
-        explained = explain_skill_requirement(req_clean, candidate_clean, full_cv_text)
+        explained = explain_skill_requirement(req_clean, candidate_clean, full_cv_text, contact_info)
         explanations[req_clean] = explained
         if explained["status"] == "matched":
             matched_req.append(req_clean)
@@ -965,7 +1009,7 @@ def match_cv_to_job(cv_data, job_requirements):
     job_seniority = job_requirements.get("seniority_level", "Not Specified")
     job_edu = job_requirements.get("education_requirements", [])
 
-    skills_res = evaluate_skills_match(cand_skills, job_req_skills, job_opt_skills, full_cv_text=full_cv_text)
+    skills_res = evaluate_skills_match(cand_skills, job_req_skills, job_opt_skills, full_cv_text=full_cv_text, contact_info=cv_data.get("contact_info"))
     resp_res = evaluate_responsibilities_match(cand_exp_items, cand_projects, job_resp, job_required_exp_years=job_exp_years)
     exp_res = evaluate_experience_years_match(cand_years, job_exp_years, job_seniority)
     edu_res = evaluate_education_match(cand_edu, job_edu)

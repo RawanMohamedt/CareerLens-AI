@@ -197,7 +197,13 @@ def extract_skill_names(missing_skills):
         raw = item.get("requirement", "") if isinstance(item, dict) else str(item)
         # Do not split common compound terms like UI/UX or HTML/CSS
         protected = re.sub(r"(?i)\b(ui/ux|ux/ui|html/css|ci/cd)\b", lambda m: m.group(0).replace("/", "__SLASH__"), raw)
-        parts = re.split(r"\s+or\s+|/", protected, flags=re.IGNORECASE)
+        parts = []
+        for chunk in protected.split("/"):
+            sides = re.split(r"\s+or\s+", chunk, flags=re.IGNORECASE)
+            # "Portfolio of web or mobile product work" is one phrase, not two skills.
+            if len(sides) > 1 and any(re.search(r"(?i)\b(of|in|for|with|on|to|using)\b", x) for x in sides[:-1]):
+                sides = [chunk]
+            parts.extend(sides)
         for part in parts:
             name = part.replace("__SLASH__", "/").strip()
             if name and name.lower() not in {n.lower() for n in names}:
