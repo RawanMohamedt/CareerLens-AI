@@ -69,7 +69,7 @@ def main() -> None:
 
     gold = cv_gold("C03")
     body = ["Text of the experience section:", "", "```",
-            "\n".join(cv_text("C03").split("EXPERIENCE")[1].split("SKILLS")[0]).strip(), "```", "",
+            cv_text("C03").split("EXPERIENCE")[1].split("SKILLS")[0].strip(), "```", "",
             "Expected experience entries:", ""]
     for entry in gold["experience"]:
         body.append(f"- {entry['title']} at {entry['company']}, \"{entry['dates']}\", {months(entry['months'])}")
@@ -87,7 +87,7 @@ def main() -> None:
 
     case = cases["C09-J12"]
     body = ["Expected education entry:", "", "```",
-            "\n".join(cv_text("C09").split("EDUCATION")[1].split("EXPERIENCE")[0]).strip(), "```", "",
+            cv_text("C09").split("EDUCATION")[1].split("EXPERIENCE")[0].strip(), "```", "",
             "The job (J12) asks for:", "", "> Bachelor's degree in computer science or a related field", "",
             f"Expected answer for this case: **{case['expected_education_answer']}** ({case['note']})", "",
             "Why: a diploma is one level below a bachelor's degree, so the requirement is not met, even though the person has the frontend skills."]
