@@ -330,9 +330,10 @@ priorities and the roadmap use no LLM.
   session. It is built for a demo, not for many users at once.
 - Experience is counted from the dates on the CV, in whole months. A season such as
   "Summer 2021" is counted as its three calendar months, which is an approximation.
-  Dates written in Arabic, Arabic-Indic digits, and experience requirements written
-  in Arabic are not parsed yet; that is the next planned enhancement, and English
-  CVs and job descriptions are the supported scope for now.
+  A part-time job counts the same as a full-time one, because the dates carry no
+  hours. Dates written in Arabic, Arabic-Indic digits, and experience requirements
+  written in Arabic are not parsed yet; that is the next planned enhancement, and
+  English CVs and job descriptions are the supported scope for now.
 
 ## بالعربي
 
