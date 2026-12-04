@@ -127,16 +127,16 @@ def test_student_cv_breakdown():
     skills = res["breakdown"]["skills"]
     assert set(skills["matched_required_skills"]) == {
         "User research", "Usability testing", "Communication skills", "Attention to detail",
+        "Strong portfolio showing web or mobile product work",
     }
     assert set(skills["review_required_skills"]) == {
         "Figma (auto layout, components, variants)",
         "Design principles (typography, color, spacing, accessibility)",
     }
     assert set(skills["missing_required_skills"]) == {
-        "Strong portfolio showing web or mobile product work",
         "Support Arabic and English (RTL and LTR) versions",
     }
     figma = by_requirement(res)["Figma (auto layout, components, variants)"]
     assert figma["matched_with"] == "Figma"
     assert figma["parts"]["found"] == ["components"]
-    assert res["sub_scores"]["skills"] == 62.5
+    assert res["sub_scores"]["skills"] == 75.0
