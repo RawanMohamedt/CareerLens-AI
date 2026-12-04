@@ -60,6 +60,7 @@ curl -X POST http://localhost:8000/v1/analyze \
 | `score.status` | Stable machine value: `Accepted for Interview`, `Potentially Suitable`, `Needs Review`, `Rejected`, `Not Accepted (Seniority / Skill Gap)`. Use this for logic. |
 | `score.meaning.ar` / `.en` | Text to show the user for that status. |
 | `score.fit_level`, `score.summary`, `score.evaluation_coverage`, `score.seniority_warning` | Extra context. Coverage is the share of the weights backed by requirements the job actually gave. |
+| `score.relevance.score` / `score.relevance.gate` | How close the CV is to the job (the weighted average of the skills and responsibilities scores) and the multiplier it puts on experience and education. `gate` is `1` at relevance 50 or above; below that it is `(relevance / 50)²`. When `gate` is below 1 the overall score is **lower** than the four sub-scores added with their weights, by design. |
 | `sub_scores.{skills,responsibilities,experience,education}` | `score` (0 to 100), `weight_percent` (45, 25, 20, 10) and a one-line `details`. |
 | `skills.matched / review / missing` | One item per required skill: `requirement`, `matched_with`, `method`, `reason`, and for compound requirements `parts.found` / `parts.missing`. `review` means partly found, needs a human look. |
 | `skills.optional_matched / optional_missing` | Nice-to-have skills. |
@@ -84,6 +85,10 @@ Real example (a test CV and job description, produced by a real HTTP request to 
     },
     "evaluation_coverage": "80%",
     "seniority_warning": null,
+    "relevance": {
+      "score": 64.73,
+      "gate": 1.0
+    },
     "summary": "Candidate achieved an overall match score of 74.01% (Good Match). Skills: 75.0%, Responsibilities: 46.23%, Experience: 100.0%, Education: 87.04%."
   },
   "sub_scores": {
@@ -296,6 +301,12 @@ Real example (a test CV and job description, produced by a real HTTP request to 
 ```
 
 الرد JSON فيه: الدرجة النهائية ومعناها بالعربي والإنجليزي، الدرجات الأربع بأوزانها، المهارات (متطابقة / تحتاج مراجعة / ناقصة) مع سبب كل واحدة، مصادر التعلم، وبيانات المرشحة المستخرجة. للمنطق في البرنامج استخدموا `score.status`، ولعرض النص للمستخدم استخدموا `score.meaning`.
+
+### Why the total can be lower than the sub-scores / ليه النسبة أقل من مجموع الدرجات
+
+Experience (20) and education (10) only count in proportion to relevance, which is the weighted average of the skills (45) and responsibilities (25) scores, using only the axes the job actually gave requirements for. At relevance 50 or above they count fully (`gate` = 1). Below 50 they are multiplied by `(relevance / 50)²`, so a CV from another field cannot collect 30 points from experience and education it never earned. Weights (45/25/20/10), thresholds and statuses are unchanged.
+
+درجة الخبرة والتعليم بتتحسب بنسبة من وزنها حسب ملاءمة السيرة للوظيفة. لو الملاءمة 50% أو أكتر بيتحسبوا كامل، ولو أقل بيتضربوا في (الملاءمة ÷ 50)². عشان كده النسبة النهائية ممكن تكون أقل من مجموع الدرجات الأربع بأوزانها، والرد بيوضح المعامل في `score.relevance.gate`.
 
 ## 4. Errors / الأخطاء
 

@@ -155,6 +155,7 @@ def build_response(raw: dict[str, Any], seconds: float, request_id: str) -> dict
     status = match.get("status", "")
     meaning = STATUS_MEANING.get(status, {"ar": status or "غير محدد", "en": status or "Unknown"})
     sub_scores = match.get("sub_scores") or {}
+    relevance = match.get("relevance") or {}
 
     return {
         "request_id": request_id,
@@ -168,6 +169,13 @@ def build_response(raw: dict[str, Any], seconds: float, request_id: str) -> dict
             "evaluation_coverage": match.get("evaluation_coverage"),
             "seniority_warning": match.get("seniority_warning"),
             "summary": match.get("summary"),
+            # Experience and education count in proportion to this. When the gate
+            # is below 1 the overall score is lower than the weighted sub-scores,
+            # so a client that adds the four sub-scores up needs these numbers.
+            "relevance": {
+                "score": relevance.get("score"),
+                "gate": relevance.get("gate"),
+            },
         },
         "sub_scores": {
             axis: {

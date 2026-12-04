@@ -20,3 +20,25 @@ def test_responsibilities_summary_and_wording():
 def test_skill_columns_say_skills():
     html = ui.skills_html(["a"], [], [])
     assert "مهارات ناقصة" in html and "مهارات متطابقة" in html
+
+
+def test_gate_note_is_silent_when_the_gate_is_open():
+    assert ui.gate_note_html({"relevance": {"score": 61.9, "gate": 1.0}}) == ""
+    assert ui.gate_note_html({}) == ""
+
+
+def test_gate_note_explains_the_multiplier_with_numbers():
+    html = ui.gate_note_html({"relevance": {"score": 24.85, "gate": 0.2471}})
+    assert "24.9" in html and "0.247" in html and "24.7" in html
+    assert "50" in html
+
+
+def test_subscores_html_carries_the_gate_note():
+    match = {
+        "sub_scores": {"skills": 25.0, "responsibilities": 24.59, "experience": 100.0, "education": 65.21},
+        "breakdown": {},
+        "relevance": {"score": 24.85, "gate": 0.2471},
+    }
+    assert "cl-gate" in ui.subscores_html(match)
+    open_gate = dict(match, relevance={"score": 61.89, "gate": 1.0})
+    assert "cl-gate" not in ui.subscores_html(open_gate)

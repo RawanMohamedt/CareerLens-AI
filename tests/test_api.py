@@ -114,3 +114,19 @@ def test_cv_extraction_failure_is_502(client, monkeypatch):
     monkeypatch.setattr(main, "analyze_cv", lambda path: dict(CV, ai_extracted_info=None))
     r = post(client, job_text="x")
     assert r.status_code == 502 and r.json()["error"]["code"] == "cv_extraction_failed"
+
+
+def test_score_explains_the_relevance_gate(client):
+    """The four sub-scores and the gate must explain the overall score exactly."""
+    body = post(client, job_text="Junior UI/UX Designer needed").json()
+    relevance = body["score"]["relevance"]
+    assert set(relevance) == {"score", "gate"}
+    assert 0 <= relevance["gate"] <= 1
+    assert 0 <= relevance["score"] <= 100
+    sub = body["sub_scores"]
+    expected = (
+        sub["skills"]["score"] * 45
+        + sub["responsibilities"]["score"] * 25
+        + (sub["experience"]["score"] * 20 + sub["education"]["score"] * 10) * relevance["gate"]
+    ) / 100
+    assert body["score"]["overall"] == pytest.approx(expected, abs=0.05)
