@@ -404,6 +404,38 @@ def _status_code(error: Exception) -> Optional[int]:
     return None
 
 
+MAX_RATE_LIMIT_WAIT_SECONDS = 45.0
+_DURATION_PART_RE = re.compile(r"(\d+(?:\.\d+)?)\s*(ms|h|m|s)")
+_UNIT_SECONDS = {"ms": 0.001, "s": 1.0, "m": 60.0, "h": 3600.0}
+
+
+def _parse_duration(text: str) -> Optional[float]:
+    """Read '38.7s', '1m2.5s' or '21h44m40s' as seconds."""
+    parts = _DURATION_PART_RE.findall(str(text).strip().lower())
+    if not parts:
+        return None
+    return sum(float(value) * _UNIT_SECONDS[unit] for value, unit in parts)
+
+
+def _rate_limit_wait(error: Exception) -> Optional[float]:
+    """Seconds the provider says to wait after a 429, or None when it does not say."""
+    headers = getattr(getattr(error, "response", None), "headers", None)
+    if headers is not None:
+        try:
+            retry_after = headers.get("retry-after")
+            if retry_after is not None:
+                return float(retry_after)
+            reset = headers.get("x-ratelimit-reset-tokens")
+            if reset:
+                return _parse_duration(reset)
+        except (TypeError, ValueError, AttributeError):
+            pass
+    match = re.search(r"retry in ([0-9hms.]+)", str(error), re.IGNORECASE)
+    if match:
+        return _parse_duration(match.group(1).rstrip("."))
+    return None
+
+
 def _call_with_transient_retry(
     name: str,
     fn: Callable[[str, str], str],
@@ -419,8 +451,19 @@ def _call_with_transient_retry(
             status = _status_code(error)
             if attempt == MAX_PROVIDER_ATTEMPTS or status not in RETRYABLE_STATUS_CODES:
                 raise
-            logger.warning("%s transient error (status=%s), retrying.", name, status)
-            time.sleep(RETRY_DELAY_SECONDS * attempt)
+            delay = RETRY_DELAY_SECONDS * attempt
+            if status == 429:
+                wait = _rate_limit_wait(error)
+                if wait is not None:
+                    if wait > MAX_RATE_LIMIT_WAIT_SECONDS:
+                        # A daily quota or a long reset: waiting here would only stall.
+                        logger.warning("%s rate limited for %.0fs, not waiting.", name, wait)
+                        raise
+                    delay = max(delay, wait + 1.0)
+            logger.warning(
+                "%s transient error (status=%s), retrying in %.1fs.", name, status, delay
+            )
+            time.sleep(delay)
     raise RuntimeError("unreachable")
 
 
