@@ -213,7 +213,7 @@ Embedding models (`evaluation/reports/embedding_comparison.md`): no tested model
 | `learning_advisor.py` | Learning resources, restricted to a list of official domains |
 | `parallel.py` | Runs the CV and the job analysis at the same time |
 | `api.py` | FastAPI service |
-| `career_classifier.py` | Optional specialty classifier, used by `scripts/check_career_classifier.py` |
+| `career_classifier.py` | Optional LLM specialty classifier, not used by the app and not evaluated (see `docs/career-classifier-review.md`) |
 | `tests/` | pytest suite and fixtures |
 | `scripts/` | Manual checks that call a real provider |
 
