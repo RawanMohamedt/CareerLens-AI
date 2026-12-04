@@ -1,0 +1,39 @@
+{
+ "cv_id": "F15",
+ "title": "Data Analyst",
+ "summary": "",
+ "education": [
+  {
+   "degree_line": "B.Com. in Business, Fictional State University, 2024"
+  }
+ ],
+ "skills": [
+  "SQL",
+  "Power BI",
+  "Excel",
+  "Data visualisation",
+  "Basic Python"
+ ],
+ "projects": [],
+ "certifications": [],
+ "soft_skills": [],
+ "layout": "sections",
+ "notes": "Carried from dataset v1, unchanged.",
+ "file": "cvs/F15.txt",
+ "total_months": 35,
+ "experience": [
+  {
+   "title": "Data Analyst",
+   "company": "Copperfield Retail (fictional)",
+   "dates": "Jan 2024 - Present",
+   "description": [
+    "Wrote SQL queries for weekly sales reports",
+    "Built Power BI dashboards",
+    "Presented results to managers"
+   ],
+   "months": 35,
+   "approximate": false,
+   "ambiguous": false
+  }
+ ]
+}

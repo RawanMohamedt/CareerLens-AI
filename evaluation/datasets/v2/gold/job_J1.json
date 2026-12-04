@@ -1,0 +1,31 @@
+{
+ "job_id": "J1",
+ "job_title": "Senior Backend Engineer (Python)",
+ "career_field": "",
+ "seniority_level": "",
+ "required_skills": [
+  "Python",
+  "FastAPI or Django",
+  "REST APIs",
+  "PostgreSQL and relational database design",
+  "Distributed systems",
+  "Docker, AWS, Azure or GCP",
+  "Linux"
+ ],
+ "preferred_skills": [],
+ "responsibilities": [
+  "Lead large multi-engineer backend projects and shape the technical direction",
+  "Design and build distributed, event-driven systems with service-to-service APIs",
+  "Own services from design to production and keep them reliable",
+  "Mentor other engineers and raise code quality",
+  "Work with product, design and DevOps teams"
+ ],
+ "experience_requirements": [
+  "5+ years of Python backend experience"
+ ],
+ "education_requirements": [],
+ "required_years": 5,
+ "has_headings": true,
+ "notes": "Carried from dataset v1, unchanged.",
+ "file": "jobs/J1.txt"
+}

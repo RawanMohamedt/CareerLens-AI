@@ -1,0 +1,29 @@
+{
+ "job_id": "J12",
+ "job_title": "Junior Frontend Developer",
+ "career_field": "Software Engineering",
+ "seniority_level": "Junior",
+ "required_skills": [
+  "HTML and CSS",
+  "JavaScript",
+  "React",
+  "Git"
+ ],
+ "preferred_skills": [],
+ "responsibilities": [
+  "Build accessible interfaces in React",
+  "Turn Figma designs into responsive components",
+  "Fix bugs reported by the support team",
+  "Write tests for the components you build"
+ ],
+ "experience_requirements": [
+  "1+ years of frontend work"
+ ],
+ "education_requirements": [
+  "Bachelor's degree in computer science or a related field"
+ ],
+ "required_years": 1,
+ "has_headings": true,
+ "notes": "Asks for a degree, so a diploma CV is below the requirement.",
+ "file": "jobs/J12.txt"
+}

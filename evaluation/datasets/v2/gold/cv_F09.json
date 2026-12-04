@@ -1,0 +1,39 @@
+{
+ "cv_id": "F09",
+ "title": "Graphic Designer",
+ "summary": "",
+ "education": [
+  {
+   "degree_line": "B.A. in Graphic Design, Fictional Design College, 2022"
+  }
+ ],
+ "skills": [
+  "Photoshop",
+  "Illustrator",
+  "InDesign",
+  "Branding",
+  "Typography",
+  "Basic Figma"
+ ],
+ "projects": [],
+ "certifications": [],
+ "soft_skills": [],
+ "layout": "sections",
+ "notes": "Carried from dataset v1, unchanged.",
+ "file": "cvs/F09.txt",
+ "total_months": 59,
+ "experience": [
+  {
+   "title": "Graphic Designer",
+   "company": "Brightline Print (fictional)",
+   "dates": "Jan 2022 - Present",
+   "description": [
+    "Designed logos, brochures and packaging",
+    "Prepared print-ready files"
+   ],
+   "months": 59,
+   "approximate": false,
+   "ambiguous": false
+  }
+ ]
+}

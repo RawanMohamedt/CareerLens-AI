@@ -1,0 +1,44 @@
+{
+ "cv_id": "F21",
+ "title": "Digital Marketing Specialist",
+ "summary": "",
+ "education": [
+  {
+   "degree_line": "B.A. in Marketing, Fictional State University, 2023"
+  }
+ ],
+ "skills": [
+  "Google Ads",
+  "Meta Ads",
+  "SEO",
+  "Semrush",
+  "Google Analytics 4",
+  "Tag Manager",
+  "Mailchimp",
+  "Copywriting"
+ ],
+ "projects": [],
+ "certifications": [],
+ "soft_skills": [],
+ "layout": "sections",
+ "notes": "Carried from dataset v1, unchanged.",
+ "file": "cvs/F21.txt",
+ "total_months": 47,
+ "experience": [
+  {
+   "title": "Digital Marketing Specialist",
+   "company": "Citrus Commerce (fictional)",
+   "dates": "Jan 2023 - Present",
+   "description": [
+    "Managed Google Ads and Meta Ads budgets and cut cost per acquisition by 25 percent",
+    "Did keyword research with Semrush and Search Console and wrote on-page SEO",
+    "Set up Google Analytics 4 and Tag Manager conversion tracking",
+    "Ran email campaigns in Mailchimp and wrote ad copy",
+    "Reported weekly on cost per acquisition"
+   ],
+   "months": 47,
+   "approximate": false,
+   "ambiguous": false
+  }
+ ]
+}

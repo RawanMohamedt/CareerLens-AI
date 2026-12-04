@@ -1,0 +1,31 @@
+{
+ "job_id": "J13",
+ "job_title": "Backend Developer",
+ "career_field": "Software Engineering",
+ "seniority_level": "Mid level",
+ "required_skills": [
+  "Python",
+  "Django",
+  "PostgreSQL",
+  "REST APIs",
+  "Docker"
+ ],
+ "preferred_skills": [
+  "Celery",
+  "Redis"
+ ],
+ "responsibilities": [
+  "Build and maintain Django services",
+  "Design database schemas and write migrations",
+  "Review code and improve test coverage",
+  "Work with the frontend team on API contracts"
+ ],
+ "experience_requirements": [
+  "2+ years of backend experience"
+ ],
+ "education_requirements": [],
+ "required_years": 2,
+ "has_headings": true,
+ "notes": "Mid-level role used for the overqualified-senior case and the year-only dates case.",
+ "file": "jobs/J13.txt"
+}

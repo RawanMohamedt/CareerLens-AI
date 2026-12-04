@@ -1,0 +1,46 @@
+{
+ "cv_id": "F07",
+ "title": "Product Designer",
+ "summary": "",
+ "education": [
+  {
+   "degree_line": "B.A. in Interaction Design, Fictional Design College, 2022"
+  }
+ ],
+ "skills": [
+  "Figma",
+  "Wireframing",
+  "Prototyping",
+  "User research",
+  "Usability testing",
+  "Design systems",
+  "Accessibility"
+ ],
+ "projects": [
+  {
+   "name": "Budget app redesign"
+  }
+ ],
+ "certifications": [],
+ "soft_skills": [],
+ "layout": "sections",
+ "notes": "Carried from dataset v1, unchanged.",
+ "file": "cvs/F07.txt",
+ "total_months": 58,
+ "experience": [
+  {
+   "title": "Product Designer",
+   "company": "Clearpath Apps (fictional)",
+   "dates": "Feb 2022 - Present",
+   "description": [
+    "Designed wireframes, prototypes and high-fidelity screens in Figma",
+    "Ran user interviews and usability tests and wrote up findings",
+    "Built and maintained a design system with components and guidelines",
+    "Checked designs against WCAG accessibility guidance and handed specs to developers"
+   ],
+   "months": 58,
+   "approximate": false,
+   "ambiguous": false
+  }
+ ]
+}

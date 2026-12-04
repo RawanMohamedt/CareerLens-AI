@@ -1,0 +1,24 @@
+Candidate C04
+Data Analyst
+Email: candidate.c04@example.com
+
+SUMMARY
+Analyst with five years across retail and banking, including a part-time role.
+
+EDUCATION
+B.Sc. in Statistics, Fictional State University, 2019
+
+EXPERIENCE
+Data Analyst - Fictional Grocer (Jan 2022 - Present (part-time))
+- Built weekly sales dashboards in Power BI
+- Wrote SQL against the warehouse
+Junior Analyst - Fictional Bank (Jun 2019 - Dec 2021)
+- Prepared Excel reports and cleaned data in Python
+
+SKILLS
+- SQL
+- Excel
+- Power BI
+- Python
+- pandas
+- Dashboards

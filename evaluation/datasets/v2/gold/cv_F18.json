@@ -1,0 +1,34 @@
+{
+ "cv_id": "F18",
+ "title": "AI Engineering Student",
+ "summary": "",
+ "education": [
+  {
+   "degree_line": "B.Sc. in Computer Science (in progress, final year), Fictional State University"
+  }
+ ],
+ "skills": [
+  "Python",
+  "LLMs",
+  "RAG",
+  "FAISS",
+  "FastAPI",
+  "REST APIs",
+  "Git"
+ ],
+ "projects": [
+  {
+   "name": "Document question answering bot"
+  },
+  {
+   "name": "Sentiment classifier"
+  }
+ ],
+ "certifications": [],
+ "soft_skills": [],
+ "layout": "sections",
+ "notes": "Carried from dataset v1, unchanged.",
+ "file": "cvs/F18.txt",
+ "total_months": null,
+ "experience": []
+}

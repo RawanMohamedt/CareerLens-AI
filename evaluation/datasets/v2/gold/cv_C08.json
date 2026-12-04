@@ -1,0 +1,52 @@
+{
+ "cv_id": "C08",
+ "language": "en",
+ "file": "cvs/C08.txt",
+ "skills": [
+  "Python",
+  "PyTorch",
+  "NLP",
+  "LLMs",
+  "RAG",
+  "Transformers",
+  "Git"
+ ],
+ "soft_skills": [],
+ "education": [
+  {
+   "degree": "B.Sc. in Computer Science",
+   "institution": "Fictional University",
+   "dates": "Expected 2027"
+  }
+ ],
+ "projects": [
+  {
+   "name": "RAG assistant for course notes",
+   "bullets": [
+    "Built retrieval over lecture notes with embeddings"
+   ]
+  },
+  {
+   "name": "Arabic sentiment classifier",
+   "bullets": [
+    "Trained and evaluated a transformer classifier"
+   ]
+  }
+ ],
+ "certifications": [],
+ "notes": "Degree still in progress: the gold marks education as partial for a role that asks for a degree.",
+ "total_months": 4,
+ "experience": [
+  {
+   "title": "Machine Learning Intern",
+   "company": "Fictional AI Lab",
+   "dates": "Jun 2026 - Sep 2026",
+   "description": [
+    "Fine-tuned a small language model on support tickets"
+   ],
+   "months": 4,
+   "approximate": false,
+   "ambiguous": false
+  }
+ ]
+}

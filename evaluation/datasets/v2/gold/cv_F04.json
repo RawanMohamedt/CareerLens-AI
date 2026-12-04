@@ -1,0 +1,55 @@
+{
+ "cv_id": "F04",
+ "title": "Senior Java Backend Engineer",
+ "summary": "",
+ "education": [
+  {
+   "degree_line": "B.Sc. in Software Engineering, Fictional State University, 2015"
+  }
+ ],
+ "skills": [
+  "Java",
+  "Spring Boot",
+  "REST APIs",
+  "PostgreSQL",
+  "Kafka",
+  "Distributed systems",
+  "Docker",
+  "Kubernetes",
+  "AWS",
+  "Linux"
+ ],
+ "projects": [],
+ "certifications": [],
+ "soft_skills": [],
+ "layout": "sections",
+ "notes": "Carried from dataset v1, unchanged.",
+ "file": "cvs/F04.txt",
+ "total_months": 136,
+ "experience": [
+  {
+   "title": "Senior Java Engineer",
+   "company": "Harbor Systems (fictional)",
+   "dates": "Jan 2019 - Present",
+   "description": [
+    "Led design of event-driven Spring Boot services with Kafka",
+    "Tuned PostgreSQL schemas and queries",
+    "Ran services on Kubernetes and AWS"
+   ],
+   "months": 95,
+   "approximate": false,
+   "ambiguous": false
+  },
+  {
+   "title": "Java Developer",
+   "company": "Orbit Soft (fictional)",
+   "dates": "Aug 2015 - Dec 2018",
+   "description": [
+    "Built REST APIs with Spring and PostgreSQL"
+   ],
+   "months": 41,
+   "approximate": false,
+   "ambiguous": false
+  }
+ ]
+}

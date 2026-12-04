@@ -1,0 +1,24 @@
+Candidate F03
+Junior Python Developer
+Email: candidate@example.com
+
+SUMMARY
+Recent graduate with a short internship in Python web development.
+
+EDUCATION
+B.Sc. in Computer Science, Fictional State University, 2026
+
+EXPERIENCE
+Python Intern - Lakeside Apps (fictional) (Jan 2026 - Jun 2026)
+- Fixed bugs in a Flask application
+- Wrote small REST endpoints
+
+PROJECTS
+Todo API
+- Built a REST API with Flask and SQLite
+
+SKILLS
+- Python
+- Flask
+- SQL
+- Git

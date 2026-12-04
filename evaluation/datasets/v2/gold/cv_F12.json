@@ -1,0 +1,54 @@
+{
+ "cv_id": "F12",
+ "title": "Senior Product Designer",
+ "summary": "",
+ "education": [
+  {
+   "degree_line": "B.Sc. in Human-Computer Interaction, Fictional State University, 2018"
+  }
+ ],
+ "skills": [
+  "Design systems",
+  "Design tokens",
+  "Atomic design",
+  "Figma",
+  "Prototyping",
+  "Usability testing",
+  "Accessibility",
+  "B2B enterprise UX"
+ ],
+ "projects": [],
+ "certifications": [],
+ "soft_skills": [],
+ "layout": "sections",
+ "notes": "Carried from dataset v1, unchanged.",
+ "file": "cvs/F12.txt",
+ "total_months": 101,
+ "experience": [
+  {
+   "title": "Senior Product Designer",
+   "company": "Stackline Software (fictional)",
+   "dates": "Jan 2021 - Present",
+   "description": [
+    "Owned the design system: components, tokens and atomic design guidelines",
+    "Designed and prototyped complex enterprise dashboards",
+    "Ran usability tests and iterated with product and engineering",
+    "Led accessibility improvements across the product"
+   ],
+   "months": 71,
+   "approximate": false,
+   "ambiguous": false
+  },
+  {
+   "title": "UX Designer",
+   "company": "Stackline Software (fictional)",
+   "dates": "Jul 2018 - Dec 2020",
+   "description": [
+    "Designed B2B admin tools and workflows"
+   ],
+   "months": 30,
+   "approximate": false,
+   "ambiguous": false
+  }
+ ]
+}

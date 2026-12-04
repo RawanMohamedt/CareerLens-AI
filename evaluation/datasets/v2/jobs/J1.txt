@@ -1,0 +1,20 @@
+Senior Backend Engineer (Python)
+
+Responsibilities:
+- Lead large multi-engineer backend projects and shape the technical direction
+- Design and build distributed, event-driven systems with service-to-service APIs
+- Own services from design to production and keep them reliable
+- Mentor other engineers and raise code quality
+- Work with product, design and DevOps teams
+
+Requirements:
+- Python
+- FastAPI or Django
+- REST APIs
+- PostgreSQL and relational database design
+- Distributed systems
+- Docker, AWS, Azure or GCP
+- Linux
+
+Experience: 5+ years of Python backend experience
+Education: Not specified

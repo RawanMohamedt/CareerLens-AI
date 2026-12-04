@@ -1,0 +1,23 @@
+Candidate F08
+Junior UI Designer
+Email: candidate@example.com
+
+SUMMARY
+Designer with 1 year of experience creating app screens.
+
+EDUCATION
+B.A. in Graphic Design, Fictional Design College, 2025
+
+EXPERIENCE
+UI Designer - Tinyrocket Studio (fictional) (Oct 2025 - Present)
+- Designed mobile screens in Figma
+- Made clickable prototypes
+
+PROJECTS
+Portfolio app concept
+- Three screens designed and prototyped in Figma
+
+SKILLS
+- Figma
+- Prototyping
+- Wireframing

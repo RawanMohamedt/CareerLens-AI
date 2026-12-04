@@ -1,0 +1,39 @@
+{
+ "cv_id": "F22",
+ "title": "Social Media Specialist",
+ "summary": "",
+ "education": [
+  {
+   "degree_line": "B.A. in Communication, Fictional State University, 2024"
+  }
+ ],
+ "skills": [
+  "Social media",
+  "Content writing",
+  "Canva",
+  "Copywriting",
+  "Basic analytics"
+ ],
+ "projects": [],
+ "certifications": [],
+ "soft_skills": [],
+ "layout": "sections",
+ "notes": "Carried from dataset v1, unchanged.",
+ "file": "cvs/F22.txt",
+ "total_months": 35,
+ "experience": [
+  {
+   "title": "Social Media Specialist",
+   "company": "Daisy Cafe Group (fictional)",
+   "dates": "Jan 2024 - Present",
+   "description": [
+    "Planned the content calendar for three channels",
+    "Wrote posts and replied to the community",
+    "Reported monthly reach and engagement"
+   ],
+   "months": 35,
+   "approximate": false,
+   "ambiguous": false
+  }
+ ]
+}

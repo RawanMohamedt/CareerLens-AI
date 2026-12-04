@@ -1,0 +1,22 @@
+Candidate F16
+Machine Learning Graduate
+Email: candidate@example.com
+
+SUMMARY
+Recent graduate focused on machine learning projects.
+
+EDUCATION
+B.Sc. in Mathematics, Fictional State University, 2026
+
+PROJECTS
+Image classifier
+- Trained a CNN with Python and PyTorch on a public dataset
+House price model
+- Built regression models with scikit-learn and compared them
+
+SKILLS
+- Python
+- scikit-learn
+- PyTorch
+- Machine learning
+- Pandas

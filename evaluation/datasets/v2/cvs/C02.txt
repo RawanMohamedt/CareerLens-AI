@@ -1,0 +1,26 @@
+Candidate C02
+UX Designer
+Email: candidate.c02@example.com
+
+SUMMARY
+Designer with three years of product design work and two short internships.
+
+EDUCATION
+B.A. in Interaction Design, Fictional College of Arts, 2021
+
+EXPERIENCE
+UX Designer - Fictional Retail Co (Sep 2023 - Present)
+- Ran usability tests and turned findings into wireframes and prototypes
+- Built and maintained the component library in Figma
+UX Intern - Fictional Bank (Summer 2022)
+- Supported the design of an onboarding flow
+UI Design Intern - Fictional Studio (Fall 2021)
+- Designed marketing pages in Figma
+
+SKILLS
+- Figma
+- Wireframes
+- Prototyping
+- Usability testing
+- Design systems
+- User research

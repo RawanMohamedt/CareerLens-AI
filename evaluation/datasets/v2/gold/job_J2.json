@@ -1,0 +1,32 @@
+{
+ "job_id": "J2",
+ "job_title": "UI/UX Designer",
+ "career_field": "",
+ "seniority_level": "",
+ "required_skills": [
+  "Figma",
+  "Wireframing and prototyping",
+  "User research and usability testing",
+  "Design systems",
+  "Accessibility (WCAG)",
+  "Portfolio with end-to-end case studies",
+  "Good English"
+ ],
+ "preferred_skills": [],
+ "responsibilities": [
+  "Turn business goals into user flows, information architecture and interaction models",
+  "Create wireframes, prototypes and high-fidelity screens for web and mobile",
+  "Plan and run UX research such as interviews and usability tests",
+  "Build and maintain design systems",
+  "Prepare handoffs for developers",
+  "Present design decisions to clients"
+ ],
+ "experience_requirements": [
+  "3+ years in UI/UX or product design"
+ ],
+ "education_requirements": [],
+ "required_years": 3,
+ "has_headings": true,
+ "notes": "Carried from dataset v1, unchanged.",
+ "file": "jobs/J2.txt"
+}

@@ -1,0 +1,25 @@
+Candidate C13
+Staff Backend Engineer
+Email: candidate.c13@example.com
+
+SUMMARY
+Senior engineer with ten years of backend work applying to a mid-level role.
+
+EDUCATION
+M.Sc. in Software Engineering, Fictional University, 2015
+
+EXPERIENCE
+Staff Backend Engineer - Fictional Payments (Jan 2017 - Present)
+- Led the payments platform team
+- Owned Django services on PostgreSQL and Redis
+
+SKILLS
+- Python
+- Django
+- PostgreSQL
+- Redis
+- Docker
+- AWS
+- Kubernetes
+- REST APIs
+- Linux

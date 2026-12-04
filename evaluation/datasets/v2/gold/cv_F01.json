@@ -1,0 +1,56 @@
+{
+ "cv_id": "F01",
+ "title": "Senior Backend Engineer",
+ "summary": "",
+ "education": [
+  {
+   "degree_line": "B.Sc. in Computer Science, Fictional State University, 2016"
+  }
+ ],
+ "skills": [
+  "Python",
+  "FastAPI",
+  "Django",
+  "REST APIs",
+  "PostgreSQL",
+  "Distributed systems",
+  "Docker",
+  "AWS",
+  "Linux",
+  "Redis"
+ ],
+ "projects": [],
+ "certifications": [],
+ "soft_skills": [],
+ "layout": "sections",
+ "notes": "Carried from dataset v1, unchanged.",
+ "file": "cvs/F01.txt",
+ "total_months": 125,
+ "experience": [
+  {
+   "title": "Senior Backend Engineer",
+   "company": "Northwind Freight (fictional)",
+   "dates": "Mar 2020 - Present",
+   "description": [
+    "Led a team of 5 engineers building FastAPI services handling 2M requests a day",
+    "Designed event-driven services with RabbitMQ and PostgreSQL",
+    "Deployed on AWS with Docker and mentored junior engineers"
+   ],
+   "months": 81,
+   "approximate": false,
+   "ambiguous": false
+  },
+  {
+   "title": "Backend Developer",
+   "company": "Bluebird Pay (fictional)",
+   "dates": "Jul 2016 - Feb 2020",
+   "description": [
+    "Built Django REST APIs and tuned PostgreSQL queries and indexes",
+    "Moved the monolith to services on Docker"
+   ],
+   "months": 44,
+   "approximate": false,
+   "ambiguous": false
+  }
+ ]
+}

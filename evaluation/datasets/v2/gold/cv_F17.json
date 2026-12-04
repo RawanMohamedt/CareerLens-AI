@@ -1,0 +1,37 @@
+{
+ "cv_id": "F17",
+ "title": "Senior Accountant",
+ "summary": "",
+ "education": [
+  {
+   "degree_line": "B.Com. in Accounting, Fictional State University, 2018"
+  }
+ ],
+ "skills": [
+  "Excel",
+  "Accounting software",
+  "Audit",
+  "Tax"
+ ],
+ "projects": [],
+ "certifications": [],
+ "soft_skills": [],
+ "layout": "sections",
+ "notes": "Carried from dataset v1, unchanged.",
+ "file": "cvs/F17.txt",
+ "total_months": 83,
+ "experience": [
+  {
+   "title": "Senior Accountant",
+   "company": "Oakwood Trading (fictional)",
+   "dates": "Jan 2020 - Present",
+   "description": [
+    "Prepared monthly financial statements",
+    "Led year-end audits"
+   ],
+   "months": 83,
+   "approximate": false,
+   "ambiguous": false
+  }
+ ]
+}

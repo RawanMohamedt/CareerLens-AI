@@ -1,0 +1,17 @@
+Junior Frontend Developer
+
+Responsibilities:
+- Build accessible interfaces in React
+- Turn Figma designs into responsive components
+- Fix bugs reported by the support team
+- Write tests for the components you build
+
+Requirements:
+- HTML and CSS
+- JavaScript
+- React
+- Git
+- 1+ years of frontend work
+
+Education:
+- Bachelor's degree in computer science or a related field

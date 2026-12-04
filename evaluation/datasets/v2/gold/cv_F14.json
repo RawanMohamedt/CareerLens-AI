@@ -1,0 +1,43 @@
+{
+ "cv_id": "F14",
+ "title": "Junior Data Scientist",
+ "summary": "",
+ "education": [
+  {
+   "degree_line": "B.Sc. in Statistics, Fictional State University, 2025"
+  }
+ ],
+ "skills": [
+  "Python",
+  "SQL",
+  "scikit-learn",
+  "Machine learning",
+  "Airflow",
+  "dbt",
+  "Tableau",
+  "Data visualisation"
+ ],
+ "projects": [],
+ "certifications": [],
+ "soft_skills": [],
+ "layout": "sections",
+ "notes": "Carried from dataset v1, unchanged.",
+ "file": "cvs/F14.txt",
+ "total_months": 18,
+ "experience": [
+  {
+   "title": "Data Scientist",
+   "company": "Riverbend Media (fictional)",
+   "dates": "Jun 2025 - Present",
+   "description": [
+    "Built Airflow pipelines that load campaign data into SQL tables",
+    "Trained scikit-learn classification and clustering models for audience groups",
+    "Built dashboards in Tableau and presented findings to the sales team",
+    "Prototyped a text classification workflow with embeddings"
+   ],
+   "months": 18,
+   "approximate": false,
+   "ambiguous": false
+  }
+ ]
+}

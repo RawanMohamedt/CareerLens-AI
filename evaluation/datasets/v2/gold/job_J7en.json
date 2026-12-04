@@ -1,0 +1,34 @@
+{
+ "job_id": "J7en",
+ "job_title": "Node.js Backend Engineer",
+ "career_field": "",
+ "seniority_level": "",
+ "required_skills": [
+  "Node.js",
+  "TypeScript or JavaScript",
+  "REST APIs",
+  "GraphQL",
+  "Databases (SQL or MongoDB)",
+  "Automated testing",
+  "Git"
+ ],
+ "preferred_skills": [],
+ "responsibilities": [
+  "Design and build backend services and REST and GraphQL APIs",
+  "Work with relational or document databases",
+  "Connect the system to third-party services",
+  "Write maintainable, testable TypeScript or JavaScript code",
+  "Take part in code reviews with the team",
+  "Handle authentication and permissions"
+ ],
+ "experience_requirements": [
+  "2-4 years of backend development"
+ ],
+ "education_requirements": [
+  "Bachelor's degree in computer science or equivalent"
+ ],
+ "required_years": 2,
+ "has_headings": true,
+ "notes": "Carried from dataset v1, unchanged.",
+ "file": "jobs/J7en.txt"
+}

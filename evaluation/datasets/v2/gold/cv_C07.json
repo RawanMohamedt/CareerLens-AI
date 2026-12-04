@@ -1,0 +1,49 @@
+{
+ "cv_id": "C07",
+ "language": "en",
+ "file": "cvs/C07.txt",
+ "skills": [
+  "SQL",
+  "Python",
+  "Power BI",
+  "Excel",
+  "pandas"
+ ],
+ "soft_skills": [],
+ "education": [
+  {
+   "degree": "B.Sc. in Economics",
+   "institution": "Fictional University",
+   "dates": "2023"
+  }
+ ],
+ "projects": [],
+ "certifications": [],
+ "notes": "A one-month job must not count as zero months.",
+ "total_months": 35,
+ "experience": [
+  {
+   "title": "Data Analyst (contract)",
+   "company": "Fictional Agency",
+   "dates": "Jan 2024 - Jan 2024",
+   "description": [
+    "Cleaned a campaign dataset and delivered one report"
+   ],
+   "months": 1,
+   "approximate": false,
+   "ambiguous": false
+  },
+  {
+   "title": "Data Analyst",
+   "company": "Fictional Retail",
+   "dates": "Feb 2024 - Present",
+   "description": [
+    "Built dashboards in Power BI",
+    "Wrote SQL and Python for recurring reporting"
+   ],
+   "months": 34,
+   "approximate": false,
+   "ambiguous": false
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "cv_id": "F30",
+ "title": "Senior Python Engineer",
+ "summary": "",
+ "education": [
+  {
+   "degree_line": "B.Sc. in Computer Science, Fictional State University, 2019"
+  }
+ ],
+ "skills": [
+  "Python",
+  "FastAPI",
+  "Django",
+  "REST APIs",
+  "PostgreSQL",
+  "pytest",
+  "Docker",
+  "Git"
+ ],
+ "projects": [],
+ "certifications": [],
+ "soft_skills": [],
+ "layout": "sections",
+ "notes": "Carried from dataset v1, unchanged.",
+ "file": "cvs/F30.txt",
+ "total_months": 89,
+ "experience": [
+  {
+   "title": "Senior Python Engineer",
+   "company": "Northwind Freight (fictional)",
+   "dates": "Jan 2021 - Present",
+   "description": [
+    "Built FastAPI services and REST APIs",
+    "Designed PostgreSQL schemas",
+    "Wrote automated tests with pytest"
+   ],
+   "months": 71,
+   "approximate": false,
+   "ambiguous": false
+  },
+  {
+   "title": "Python Developer",
+   "company": "Bluebird Pay (fictional)",
+   "dates": "Jul 2019 - Dec 2020",
+   "description": [
+    "Built Django REST APIs"
+   ],
+   "months": 18,
+   "approximate": false,
+   "ambiguous": false
+  }
+ ]
+}

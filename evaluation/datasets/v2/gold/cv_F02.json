@@ -1,0 +1,40 @@
+{
+ "cv_id": "F02",
+ "title": "Backend Developer",
+ "summary": "",
+ "education": [
+  {
+   "degree_line": "B.Sc. in Computer Engineering, Fictional State University, 2021"
+  }
+ ],
+ "skills": [
+  "Python",
+  "Django",
+  "REST APIs",
+  "PostgreSQL",
+  "Git",
+  "Linux"
+ ],
+ "projects": [],
+ "certifications": [],
+ "soft_skills": [],
+ "layout": "sections",
+ "notes": "Carried from dataset v1, unchanged.",
+ "file": "cvs/F02.txt",
+ "total_months": 63,
+ "experience": [
+  {
+   "title": "Backend Developer",
+   "company": "Greenfield Retail (fictional)",
+   "dates": "Sep 2021 - Present",
+   "description": [
+    "Built Django REST APIs for an online store",
+    "Wrote PostgreSQL queries and migrations",
+    "Wrote unit tests with pytest"
+   ],
+   "months": 63,
+   "approximate": false,
+   "ambiguous": false
+  }
+ ]
+}

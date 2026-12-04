@@ -1,0 +1,40 @@
+{
+ "cv_id": "F08",
+ "title": "Junior UI Designer",
+ "summary": "",
+ "education": [
+  {
+   "degree_line": "B.A. in Graphic Design, Fictional Design College, 2025"
+  }
+ ],
+ "skills": [
+  "Figma",
+  "Prototyping",
+  "Wireframing"
+ ],
+ "projects": [
+  {
+   "name": "Portfolio app concept"
+  }
+ ],
+ "certifications": [],
+ "soft_skills": [],
+ "layout": "sections",
+ "notes": "Carried from dataset v1, unchanged.",
+ "file": "cvs/F08.txt",
+ "total_months": 14,
+ "experience": [
+  {
+   "title": "UI Designer",
+   "company": "Tinyrocket Studio (fictional)",
+   "dates": "Oct 2025 - Present",
+   "description": [
+    "Designed mobile screens in Figma",
+    "Made clickable prototypes"
+   ],
+   "months": 14,
+   "approximate": false,
+   "ambiguous": false
+  }
+ ]
+}

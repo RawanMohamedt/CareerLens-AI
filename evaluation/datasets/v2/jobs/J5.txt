@@ -1,0 +1,19 @@
+AI Engineer Intern
+
+Responsibilities:
+- Build AI agent workflows and applications for business use cases
+- Connect language models to tools, APIs and databases
+- Build retrieval pipelines with vector databases
+- Create evaluation pipelines to measure accuracy and hallucination
+- Build APIs and small prototypes
+
+Requirements:
+- Python
+- Large language models (LLMs)
+- Retrieval augmented generation (RAG)
+- REST APIs
+- Git
+- Interest in AI agents
+
+Experience: Internship, no professional experience required
+Education: Currently studying computer science, AI or a related field

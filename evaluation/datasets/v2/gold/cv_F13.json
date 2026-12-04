@@ -1,0 +1,36 @@
+{
+ "cv_id": "F13",
+ "title": "Junior UX Designer",
+ "summary": "",
+ "education": [
+  {
+   "degree_line": "B.Sc. in Computer Science, Fictional State University, 2025"
+  }
+ ],
+ "skills": [
+  "Figma",
+  "Prototyping",
+  "User research"
+ ],
+ "projects": [],
+ "certifications": [],
+ "soft_skills": [],
+ "layout": "sections",
+ "notes": "Carried from dataset v1, unchanged.",
+ "file": "cvs/F13.txt",
+ "total_months": 15,
+ "experience": [
+  {
+   "title": "UX Designer",
+   "company": "Tinyrocket Studio (fictional)",
+   "dates": "Sep 2025 - Present",
+   "description": [
+    "Designed mobile app screens in Figma",
+    "Ran two small usability tests"
+   ],
+   "months": 15,
+   "approximate": false,
+   "ambiguous": false
+  }
+ ]
+}

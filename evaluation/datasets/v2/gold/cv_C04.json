@@ -1,0 +1,50 @@
+{
+ "cv_id": "C04",
+ "language": "en",
+ "file": "cvs/C04.txt",
+ "skills": [
+  "SQL",
+  "Excel",
+  "Power BI",
+  "Python",
+  "pandas",
+  "Dashboards"
+ ],
+ "soft_skills": [],
+ "education": [
+  {
+   "degree": "B.Sc. in Statistics",
+   "institution": "Fictional State University",
+   "dates": "2019"
+  }
+ ],
+ "projects": [],
+ "certifications": [],
+ "notes": "Part-time role: the dates carry no hours, so it counts like a full-time one.",
+ "total_months": 90,
+ "experience": [
+  {
+   "title": "Data Analyst",
+   "company": "Fictional Grocer",
+   "dates": "Jan 2022 - Present (part-time)",
+   "description": [
+    "Built weekly sales dashboards in Power BI",
+    "Wrote SQL against the warehouse"
+   ],
+   "months": 59,
+   "approximate": false,
+   "ambiguous": false
+  },
+  {
+   "title": "Junior Analyst",
+   "company": "Fictional Bank",
+   "dates": "Jun 2019 - Dec 2021",
+   "description": [
+    "Prepared Excel reports and cleaned data in Python"
+   ],
+   "months": 31,
+   "approximate": false,
+   "ambiguous": false
+  }
+ ]
+}

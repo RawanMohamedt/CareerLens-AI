@@ -1,0 +1,30 @@
+Candidate C11
+Marketing Manager moving into analytics
+Email: candidate.c11@example.com
+
+SUMMARY
+Marketing manager with eight years in campaigns, now working in SQL and Tableau.
+
+EDUCATION
+B.A. in Business Administration, Fictional University, 2017
+
+EXPERIENCE
+Marketing Manager - Fictional Foods (Mar 2018 - Present)
+- Owned the campaign budget and reported on channel performance
+- Built the team's first sales dashboard in SQL and Tableau
+
+PROJECTS
+Sales dashboard
+- SQL queries and a Tableau dashboard used by the sales team
+Churn analysis
+- Explored churn drivers in Python and pandas
+
+SKILLS
+- Excel
+- SQL
+- Tableau
+- Python
+- Stakeholder management
+
+CERTIFICATIONS
+- Google Data Analytics Certificate

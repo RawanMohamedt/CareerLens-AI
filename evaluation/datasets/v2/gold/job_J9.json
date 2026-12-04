@@ -1,0 +1,33 @@
+{
+ "job_id": "J9",
+ "job_title": "Data Analyst",
+ "career_field": "Data and Analytics",
+ "seniority_level": "Mid level",
+ "required_skills": [
+  "SQL",
+  "Excel",
+  "Power BI or Tableau",
+  "Python for data analysis"
+ ],
+ "preferred_skills": [
+  "dbt",
+  "Experience with A/B testing",
+  "A statistics or economics background"
+ ],
+ "responsibilities": [
+  "Build dashboards and reports for the commercial team",
+  "Write SQL against the warehouse and clean the data",
+  "Analyse campaign and sales performance and explain the findings",
+  "Work with marketing and finance on recurring reporting"
+ ],
+ "experience_requirements": [
+  "3+ years in an analyst role"
+ ],
+ "education_requirements": [
+  "Bachelor's degree in a quantitative field"
+ ],
+ "required_years": 3,
+ "has_headings": true,
+ "notes": "'Power BI or Tableau' is one requirement written as an alternative, and must stay one item.",
+ "file": "jobs/J9.txt"
+}

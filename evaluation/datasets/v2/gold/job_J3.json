@@ -1,0 +1,32 @@
+{
+ "job_id": "J3",
+ "job_title": "Senior UX Designer (Design System team)",
+ "career_field": "",
+ "seniority_level": "",
+ "required_skills": [
+  "Design systems",
+  "Design tokens and atomic design",
+  "UI and UX design for B2B enterprise products",
+  "Prototyping",
+  "Usability testing",
+  "Accessibility"
+ ],
+ "preferred_skills": [],
+ "responsibilities": [
+  "Design repeatable patterns and components used by designers and engineers",
+  "Design and prototype interfaces for enterprise software",
+  "Run user research and usability testing and iterate on designs",
+  "Work with product managers and engineers",
+  "Document design decisions"
+ ],
+ "experience_requirements": [
+  "5+ years in UI/UX design, in a design system role"
+ ],
+ "education_requirements": [
+  "Bachelor's degree in interaction design, HCI, computer science or a related field"
+ ],
+ "required_years": 5,
+ "has_headings": true,
+ "notes": "Carried from dataset v1, unchanged.",
+ "file": "jobs/J3.txt"
+}

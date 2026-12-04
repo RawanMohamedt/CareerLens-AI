@@ -1,0 +1,25 @@
+Candidate F06
+Marketing Manager
+Email: candidate@example.com
+
+SUMMARY
+Marketing manager with 7 years running brand and paid campaigns.
+
+EDUCATION
+B.A. in Business Administration, Fictional State University, 2017
+
+EXPERIENCE
+Marketing Manager - Pinecrest Foods (fictional) (Jan 2021 - Present)
+- Managed a 100k monthly ad budget on Google and Meta
+- Led a team of 4 marketers
+
+Marketing Executive - Pinecrest Foods (fictional) (Jul 2017 - Dec 2020)
+- Ran email campaigns and social media
+
+SKILLS
+- Google Ads
+- Meta Ads
+- SEO
+- Email marketing
+- Copywriting
+- Google Analytics

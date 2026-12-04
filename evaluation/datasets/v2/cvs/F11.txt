@@ -1,0 +1,23 @@
+Candidate F11
+UX Researcher
+Email: candidate@example.com
+
+SUMMARY
+UX researcher with 5 years running studies for software products.
+
+EDUCATION
+M.A. in Human-Computer Interaction, Fictional State University, 2021
+
+EXPERIENCE
+UX Researcher - Maple Software (fictional) (Jan 2021 - Present)
+- Ran user interviews, surveys and usability tests
+- Synthesised findings into personas and journey maps
+- Worked with designers on accessibility reviews
+
+SKILLS
+- User research
+- Usability testing
+- Interviews
+- Surveys
+- Accessibility
+- Basic Figma

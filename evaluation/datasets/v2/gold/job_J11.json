@@ -1,0 +1,32 @@
+{
+ "job_id": "J11",
+ "job_title": "Marketing Manager",
+ "career_field": "Marketing",
+ "seniority_level": "Mid level",
+ "required_skills": [
+  "Google Ads or Meta Ads",
+  "SEO",
+  "Email marketing",
+  "Analytics tools such as GA4"
+ ],
+ "preferred_skills": [
+  "Marketing automation",
+  "Budget ownership above 100k"
+ ],
+ "responsibilities": [
+  "Own the paid acquisition budget and report on return per channel",
+  "Plan campaigns with the content and design teams",
+  "Manage two marketing specialists and their priorities",
+  "Review funnel data and propose experiments"
+ ],
+ "experience_requirements": [
+  "4+ years in digital marketing"
+ ],
+ "education_requirements": [
+  "Bachelor's degree preferred"
+ ],
+ "required_years": 4,
+ "has_headings": true,
+ "notes": "Preferred skills sit under 'Nice to have', and education is a preference not a requirement.",
+ "file": "jobs/J11.txt"
+}
