@@ -64,6 +64,10 @@ def analyze_cv(file_path: str | Path) -> dict[str, Any]:
 
     return {
         "file_name": path.name,
+        # The matcher reads the CV text from this key. Without it, matching falls
+        # back to re-serialising the parsed sections, which drops company names,
+        # institutions and dates from what the CV-text rules can see.
+        "cleaned_text": cleaned_text,
         "contact_info": contact_info,
         "skills": nlp_info["skills"],
         "entities": nlp_info["entities"],
