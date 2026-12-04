@@ -87,3 +87,29 @@ def test_no_real_looking_personal_data_in_fixtures():
         text = p.read_text(encoding="utf-8")
         for email in re.findall(r"[\w.+-]+@[\w-]+\.[\w.]+", text):
             assert email.endswith(("example.com", "example.org", "example.test")), (p.name, email)
+
+
+def test_mlflow_flatten_and_split():
+    from evaluation import mlflow_tracking as mt
+
+    run = {"meta": {"label": "x", "weights": {"skills": 45}, "cases_total": 2},
+           "metrics": {"verdict": {"accuracy": 0.5, "ok": True, "name": "a"}}}
+    params, metrics = mt.split_run(run)
+    assert params["weights.skills"] == "45" and params["label"] == "x"
+    assert metrics["verdict.accuracy"] == 0.5 and "verdict.ok" not in metrics
+    assert metrics["run.cases_total"] == 2.0
+
+
+def test_mlflow_missing_is_not_an_error(monkeypatch):
+    import builtins
+    from evaluation import mlflow_tracking as mt
+
+    real = builtins.__import__
+
+    def fake(name, *a, **k):
+        if name == "mlflow":
+            raise ImportError
+        return real(name, *a, **k)
+
+    monkeypatch.setattr(builtins, "__import__", fake)
+    assert mt.log_run({"meta": {}, "metrics": {}}) is None

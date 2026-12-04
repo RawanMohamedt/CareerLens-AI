@@ -239,6 +239,21 @@ Embedding models (`evaluation/reports/embedding_comparison.md`): no tested model
 - The HTTP API keeps nothing on disk. Uploaded files are deleted after the request.
 - No CV, and no example taken from a real person, is in this repository.
 
+## Experiment tracking and monitoring (optional, free)
+
+- **MLflow** (offline experiments): `python evaluation/run_evaluation.py --mlflow ...`
+  logs provider models, prompt versions, weights, thresholds, git commit and all
+  metrics to a local `mlflow.db`. View with
+  `mlflow ui --backend-store-uri sqlite:///mlflow.db`. MLflow is not in
+  `requirements.txt`; the live app never imports it. Install it with
+  `pip install mlflow` only where you want the table.
+- **Monitoring** (live app): `monitoring.py` counts provider calls, failures,
+  fallback use, tokens, response time and extraction failures in memory. The API
+  shows them at `GET /v1/metrics` (same `X-API-Key` as `/v1/analyze`). Set
+  `MONITORING_FILE=metrics.jsonl` to keep a history. No CV or job text, names
+  or file names are stored. `fallback_used` means the job analysis was not
+  answered by the first provider (Groq).
+
 ## Architecture
 
 The full diagram, the model table and the deployment review are in

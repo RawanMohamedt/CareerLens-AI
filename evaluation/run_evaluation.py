@@ -224,6 +224,7 @@ def main() -> None:
     ap.add_argument("--before", default="", help="a run file to compare with")
     ap.add_argument("--run", default="", help="metrics mode: a run file or the old results json")
     ap.add_argument("--out-dir", default=str(REPORTS))
+    ap.add_argument("--mlflow", action="store_true", help="also log this run to MLflow (optional, local files)")
     a = ap.parse_args()
 
     cases = load_cases(a.language, a.only)
@@ -272,6 +273,10 @@ def main() -> None:
     (out / f"{a.label}.json").write_text(json.dumps(run, ensure_ascii=False, indent=1), encoding="utf-8")
     (out / f"{a.label}.md").write_text(report.to_markdown(run, before), encoding="utf-8")
     print(report.to_markdown(run, before))
+    if a.mlflow:
+        from evaluation import mlflow_tracking
+        rid = mlflow_tracking.log_run(run)
+        print(f"MLflow run: {rid}")
     print(f"Saved {out / (a.label + '.json')} and {out / (a.label + '.md')}")
 
 
