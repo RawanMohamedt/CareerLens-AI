@@ -1,0 +1,23 @@
+Node.js Backend Engineer
+Source: https://www.erthdev.com/ar/careers/nodejs-backend-engineer
+Summary of the posting, paraphrased. A software company in Egypt hires a backend engineer who works with Node.js.
+
+Responsibilities:
+- Design and build backend services and REST and GraphQL APIs
+- Work with relational or document databases
+- Connect the system to third-party services
+- Write maintainable, testable TypeScript or JavaScript code
+- Take part in code reviews with the team
+- Handle authentication and permissions
+
+Requirements:
+- Node.js
+- TypeScript or JavaScript
+- REST APIs
+- GraphQL
+- Databases (SQL or MongoDB)
+- Automated testing
+- Git
+
+Experience: 2-4 years of backend development
+Education: Bachelor's degree in computer science or equivalent

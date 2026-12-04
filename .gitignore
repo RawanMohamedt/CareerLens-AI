@@ -12,3 +12,9 @@ outputs/
 cloudflared.exe
 
 .pytest_cache/
+
+# The evaluation folder holds a small fictional dataset that must be committed.
+!evaluation/datasets/
+!evaluation/datasets/**
+!evaluation/datasets/v1/cvs/
+evaluation/extractions/

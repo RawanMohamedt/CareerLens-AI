@@ -1,0 +1,31 @@
+Candidate F01
+Senior Backend Engineer
+Email: candidate@example.com
+
+SUMMARY
+Backend engineer with 8 years building Python services for logistics and payments.
+
+EDUCATION
+B.Sc. in Computer Science, Fictional State University, 2016
+
+EXPERIENCE
+Senior Backend Engineer - Northwind Freight (fictional) (Mar 2020 - Present)
+- Led a team of 5 engineers building FastAPI services handling 2M requests a day
+- Designed event-driven services with RabbitMQ and PostgreSQL
+- Deployed on AWS with Docker and mentored junior engineers
+
+Backend Developer - Bluebird Pay (fictional) (Jul 2016 - Feb 2020)
+- Built Django REST APIs and tuned PostgreSQL queries and indexes
+- Moved the monolith to services on Docker
+
+SKILLS
+- Python
+- FastAPI
+- Django
+- REST APIs
+- PostgreSQL
+- Distributed systems
+- Docker
+- AWS
+- Linux
+- Redis
