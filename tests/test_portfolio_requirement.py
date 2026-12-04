@@ -48,3 +48,43 @@ def test_no_evidence_stays_missing():
 def test_skill_that_only_mentions_portfolio_in_text_is_not_a_portfolio_requirement():
     out = evaluate_skills_match(SKILLS, ["Kubernetes"], full_cv_text="Portfolio link")
     assert out["missing_required_skills"] == ["Kubernetes"]
+
+
+def test_or_after_a_verb_phrase_is_not_split():
+    req = "Portfolio showing web or mobile product work"
+    assert split_alternatives(req) == [req]
+    assert extract_skill_names([req]) == [req]
+    assert status("Portfolio | LinkedIn", req=req) == "matched"
+
+
+def test_short_alternatives_with_two_words_still_split():
+    assert split_alternatives("React Native or Flutter") == ["React Native", "Flutter"]
+    assert extract_skill_names(["Adobe XD or Sketch"]) == ["Adobe XD", "Sketch"]
+
+
+def test_jd_skill_order_is_stable_and_deduplicated():
+    from job_description_analyzer import stable_order
+    jd = "You will use Figma daily. Strong communication skills. Basic HTML."
+    a = stable_order(["Basic HTML", "communication skills", "Figma", "figma"], jd)
+    b = stable_order(["Figma", "Basic HTML", "figma", "communication skills"], jd)
+    assert a == b == ["Figma", "communication skills", "Basic HTML"]
+
+
+def test_analyzers_use_no_sampling(monkeypatch):
+    import job_description_analyzer as jda
+    seen = {}
+
+    class FakeCompletions:
+        def create(self, **kwargs):
+            seen.update(kwargs)
+            msg = type("M", (), {"content": '{"required_skills": ["Figma"]}'})
+            return type("R", (), {"choices": [type("C", (), {"message": msg})]})
+
+    class FakeGroq:
+        def __init__(self, **kw):
+            self.chat = type("Chat", (), {"completions": FakeCompletions()})
+
+    monkeypatch.setenv("GROQ_API_KEY", "x")
+    monkeypatch.setattr(jda, "Groq", FakeGroq)
+    jda.analyze_with_groq("p")
+    assert seen["temperature"] == 0 and seen["top_p"] == 1 and seen["seed"] == jda.SAMPLING_SEED

@@ -15,6 +15,9 @@ logger = logging.getLogger(__name__)
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-flash-latest")
 GROQ_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-20b")
 
+# Same job text should give the same requirements: no sampling, fixed seed.
+SAMPLING_SEED = 7
+
 
 # ==========================================
 # 1. Build Job Description Analysis Prompt
@@ -119,10 +122,33 @@ def merge_alternative_skills(skills, job_description):
     return items
 
 
+def stable_order(skills, job_description):
+    """
+    Remove repeats and sort skills by where the job text first mentions them
+    (alphabetical when a skill is not found), so the list does not reshuffle
+    between runs of the same job text.
+    """
+    text = (job_description or "").lower()
+
+    def first_position(skill):
+        words = [w for w in re.findall(r"[a-z0-9+#.]+", skill.lower()) if len(w) > 2]
+        positions = [text.find(w) for w in words[:2] if text.find(w) >= 0]
+        return min(positions) if positions else len(text) + 1
+
+    seen, unique = set(), []
+    for skill in skills:
+        key = re.sub(r"\s+", " ", str(skill)).strip().lower()
+        if key and key not in seen:
+            seen.add(key)
+            unique.append(str(skill).strip())
+    return sorted(unique, key=lambda sk: (first_position(sk), sk.lower()))
+
+
 def _tidy(result, job_description):
     for key in ("required_skills", "preferred_skills"):
         if key in result:
-            result[key] = merge_alternative_skills(result[key], job_description)
+            merged = merge_alternative_skills(result[key], job_description)
+            result[key] = stable_order(merged, job_description)
     return result
 
 
@@ -156,7 +182,9 @@ def analyze_with_groq(prompt):
             }
         ],
         response_format={"type": "json_object"},
-        temperature=0.1
+        temperature=0,
+        top_p=1,
+        seed=SAMPLING_SEED,
     )
 
     result = parse_json_response(
@@ -191,7 +219,10 @@ def analyze_with_gemini(prompt):
         model=GEMINI_MODEL,
         contents=prompt,
         config={
-            "response_mime_type": "application/json"
+            "response_mime_type": "application/json",
+            "temperature": 0,
+            "top_p": 1,
+            "seed": SAMPLING_SEED,
         }
     )
 
