@@ -1,0 +1,13 @@
+{
+  "job_title": "Junior Python Backend Developer",
+  "seniority_level": "Junior",
+  "required_skills": ["Python", "FastAPI OR Django", "SQL databases", "Docker"],
+  "preferred_skills": ["Git", "REST APIs"],
+  "responsibilities": [
+    "Build and maintain backend APIs",
+    "Design and query relational database schemas",
+    "Write automated tests for backend code"
+  ],
+  "experience_requirements": ["0-2 years of backend experience"],
+  "education_requirements": ["Bachelor degree in Computer Science or a related field"]
+}
