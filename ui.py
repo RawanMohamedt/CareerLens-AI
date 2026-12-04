@@ -207,6 +207,10 @@ html, body { color-scheme: light dark; }
 .cl-bar > i { display: block; height: 100%; border-radius: 999px; background: var(--c, var(--cl-ok)); }
 .cl-sub-detail { margin-top: 10px; font-size: .8rem; color: var(--cl-muted); line-height: 1.6; }
 .cl-sub-na { font-size: .75rem; color: var(--cl-muted); }
+.cl-gate { margin-top: 14px; background: var(--cl-soft); border: 1px solid var(--cl-line); border-radius: 16px;
+  padding: 14px 18px; font-size: .86rem; line-height: 1.9; color: var(--cl-muted); }
+.cl-gate b { color: var(--cl-ink); display: block; margin-bottom: 4px; }
+.cl-gate code { direction: ltr; unicode-bidi: isolate; font-size: .82rem; }
 
 /* skills */
 .cl-skillgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
@@ -406,7 +410,36 @@ def subscores_html(match: dict) -> str:
             </div>
             """
         )
-    return one_line(f'<div class="cl-subgrid">{"".join(cards)}</div>')
+    return one_line(f'<div class="cl-subgrid">{"".join(cards)}</div>' + gate_note_html(match))
+
+
+def gate_note_html(match: dict) -> str:
+    """Explain, with the numbers, why the total is lower than the weighted sub-scores.
+
+    Experience and education only count in proportion to how relevant the CV is
+    to the job (matching_engine.relevance_gate). When that gate is open the four
+    sub-scores do add up to the total, so nothing is shown.
+    """
+    relevance = (match or {}).get("relevance") or {}
+    gate = relevance.get("gate")
+    score = relevance.get("score")
+    if gate is None or score is None:
+        return ""
+    gate_value = float(gate)
+    if gate_value >= 1.0:
+        return ""
+    return one_line(
+        f"""
+        <div class="cl-gate">
+          <b>ليه النسبة النهائية أقل من مجموع الدرجات الأربع؟</b>
+          درجة الخبرة والتعليم بتتضرب في معامل ملاءمة، والملاءمة هي متوسط درجة المهارات
+          والمسؤوليات بأوزانهم، وهنا {float(score):.1f}% وهي أقل من 50%.
+          المعامل = (الملاءمة ÷ 50)² = <code>{gate_value:.3f}</code>، يعني المحورين
+          دول بيدخلوا بـ {gate_value * 100:.1f}% من وزنهم.
+          باقي الدرجات (المهارات والمسؤوليات) بتتحسب كاملة.
+        </div>
+        """
+    )
 
 
 def _chips(items: Iterable, css: str) -> str:
