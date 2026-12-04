@@ -26,6 +26,7 @@ CSS = FONT_IMPORT + """
   --cl-bad-bg: #fee2e2;
 }
 html, body, .stApp, .stApp * { font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif; }
+html, body { color-scheme: light; }
 .stApp { direction: rtl; background: var(--cl-bg); color: var(--cl-ink); }
 .stApp [data-testid="stIconMaterial"], .stApp .material-icons,
 .stApp [class*="material-symbols"] { font-family: 'Material Symbols Rounded', 'Material Icons' !important; }
@@ -72,7 +73,11 @@ html, body, .stApp, .stApp * { font-family: 'Cairo', 'Segoe UI', Tahoma, sans-se
 }
 [data-testid="stFileUploaderDropzone"] { border: 2px dashed #94a3b8; border-radius: 14px; background: #f8fafc; }
 [data-testid="stFileUploaderDropzone"]:hover { border-color: var(--cl-brand); background: #f0fdfa; }
-.stTextArea textarea { border-radius: 14px; direction: rtl; }
+.stTextArea textarea { border-radius: 14px; direction: rtl; background: #ffffff !important; color: var(--cl-ink) !important; -webkit-text-fill-color: var(--cl-ink); border: 1px solid #cbd5e1; }
+.stTextArea textarea::placeholder { color: #94a3b8 !important; -webkit-text-fill-color: #94a3b8; }
+.stTextInput input { background: #ffffff !important; color: var(--cl-ink) !important; -webkit-text-fill-color: var(--cl-ink); }
+[data-testid="stFileUploaderFileName"] { color: var(--cl-ink) !important; }
+[data-testid="stFileUploaderDropzone"] button { background: #ffffff; color: var(--cl-ink); border: 1px solid var(--cl-line); }
 .stButton > button { border-radius: 14px; font-weight: 700; padding: .6rem 1.4rem; border: 1px solid var(--cl-line); }
 .stButton > button[kind="primary"] {
   background: linear-gradient(135deg, var(--cl-brand), var(--cl-brand-2)); border: none; color: #fff;

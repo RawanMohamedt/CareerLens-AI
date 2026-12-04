@@ -159,8 +159,13 @@ def save_submission(result: dict, original_name: str) -> Path:
 # 5. Pipeline
 # =====================================================
 
-def run_pipeline(cv_file, job_file, job_text: str) -> dict:
+def run_pipeline(cv_file, job_file, job_text: str, progress=None) -> dict:
 
+    def step(message: str) -> None:
+        if progress is not None:
+            progress(message)
+
+    step("1/4 قراءة السيرة الذاتية واستخراج بياناتها...")
     cv_result = analyze_cv_upload(cv_file)
 
     if not cv_result.get("ai_extracted_info"):
@@ -183,6 +188,7 @@ def run_pipeline(cv_file, job_file, job_text: str) -> dict:
         else job_text.strip()
     )
 
+    step("2/4 تحليل الوظيفة...")
     job_data = analyze_job_description(job_source)
 
     log.info(
@@ -192,6 +198,7 @@ def run_pipeline(cv_file, job_file, job_text: str) -> dict:
         job_data.get("provider"),
     )
 
+    step("3/4 مقارنة السيرة بالوظيفة...")
     match = match_cv_to_job(cv_result, job_data)
 
     log.info(
@@ -202,6 +209,7 @@ def run_pipeline(cv_file, job_file, job_text: str) -> dict:
         match.get("status"),
     )
 
+    step("4/4 تجهيز التوصيات...")
     advisor = build_advisor_section(match)
 
     return {
@@ -227,14 +235,17 @@ def handle_submit(cv_file, job_file, job_text: str) -> None:
     st.session_state.pop("confirmed_specialty", None)
     st.session_state.pop("show_specialty_picker", None)
 
-    with st.spinner("جاري تحليل السيرة الذاتية والوظيفة..."):
+    with st.spinner("جاري تحليل السيرة الذاتية والوظيفة...") as _:
+        status = st.empty()
 
         try:
             st.session_state["analysis"] = run_pipeline(
                 cv_file,
                 job_file,
-                job_text
+                job_text,
+                progress=status.info,
             )
+            status.empty()
 
         except Exception as error:
             log.exception(

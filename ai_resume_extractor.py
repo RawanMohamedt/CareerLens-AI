@@ -7,6 +7,7 @@ from typing import Callable, Optional
 
 from dotenv import load_dotenv
 from google import genai
+from google.genai import types as genai_types
 from groq import Groq
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
 
@@ -31,8 +32,26 @@ RETRYABLE_STATUS_CODES = frozenset({408, 409, 429, 500, 502, 503, 504})
 
 MAX_SKILL_LENGTH = 60
 
-gemini_client = genai.Client(api_key=GEMINI_API_KEY) if GEMINI_API_KEY else None
-groq_client = Groq(api_key=GROQ_API_KEY) if GROQ_API_KEY else None
+# Network calls must never wait forever: a stalled request would leave the
+# app spinning with no result and no error.
+REQUEST_TIMEOUT_SECONDS = 45
+
+gemini_client = (
+    genai.Client(
+        api_key=GEMINI_API_KEY,
+        http_options=genai_types.HttpOptions(
+            timeout=REQUEST_TIMEOUT_SECONDS * 1000,  # milliseconds
+            retry_options=genai_types.HttpRetryOptions(attempts=1),
+        ),
+    )
+    if GEMINI_API_KEY
+    else None
+)
+groq_client = (
+    Groq(api_key=GROQ_API_KEY, timeout=REQUEST_TIMEOUT_SECONDS, max_retries=0)
+    if GROQ_API_KEY
+    else None
+)
 
 
 # =====================================================

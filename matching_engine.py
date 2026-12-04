@@ -1,7 +1,12 @@
+import os
 import re
 from datetime import date
 
 import numpy as np
+
+# Do not let a slow model download hang the app (seconds).
+os.environ.setdefault("HF_HUB_DOWNLOAD_TIMEOUT", "30")
+os.environ.setdefault("HF_HUB_ETAG_TIMEOUT", "10")
 
 try:
     from sentence_transformers import SentenceTransformer, util
@@ -49,12 +54,19 @@ DEGREE_LEVELS = {
 }
 
 _model = None
+_model_failed = False
 
 
 def load_model():
     global _model
-    if _model is None and SentenceTransformer is not None:
-        _model = SentenceTransformer(MODEL_NAME)
+    global _model_failed
+    if _model is None and SentenceTransformer is not None and not _model_failed:
+        try:
+            _model = SentenceTransformer(MODEL_NAME)
+        except Exception:
+            # Offline or download failed: use the token-overlap fallback
+            # instead of failing or retrying on every call.
+            _model_failed = True
     return _model
 
 

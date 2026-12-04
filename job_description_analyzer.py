@@ -136,7 +136,7 @@ def analyze_with_gemini(prompt):
     client = genai.Client(
         api_key=api_key,
         http_options=types.HttpOptions(
-            timeout=30,
+            timeout=30000,  # milliseconds
             retry_options=types.HttpRetryOptions(attempts=1)
         )
     )
