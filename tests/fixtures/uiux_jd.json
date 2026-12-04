@@ -1,0 +1,34 @@
+{
+  "job_title": "Junior UI/UX Designer",
+  "seniority_level": "Junior",
+  "required_skills": [
+    "Strong portfolio showing web or mobile product work",
+    "Figma (auto layout, components, variants)",
+    "Design principles (typography, color, spacing, accessibility)",
+    "User research",
+    "Usability testing",
+    "Communication skills",
+    "Attention to detail",
+    "Support Arabic and English (RTL and LTR) versions"
+  ],
+  "preferred_skills": [
+    "Arabic RTL design",
+    "Prototyping in Figma",
+    "HTML",
+    "CSS"
+  ],
+  "responsibilities": [
+    "Create user flows, wireframes and high-fidelity UI designs in Figma",
+    "Turn product requirements into clear, usable interfaces",
+    "Contribute to and maintain our design system and component library",
+    "Conduct usability tests and turn findings into design improvements",
+    "Design responsive layouts for web and mobile",
+    "Work with developers to make sure designs are implemented correctly"
+  ],
+  "experience_requirements": [
+    "0-2 years of experience in UI/UX design"
+  ],
+  "education_requirements": [
+    "Bachelor's degree in Design, Computer Science, or a related field, or equivalent practical experience"
+  ]
+}

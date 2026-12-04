@@ -1,0 +1,44 @@
+{
+  "cleaned_text": "Alex Student. UI/UX designer, student.\nSUMMARY\nStudent UI/UX designer who designs mobile and web interfaces in Figma, with a focus on user research and usability.\nSKILLS\nTools: Figma - Primary Tool, Adobe XD\nDesign: Wireframing, Prototyping, Typography, Layout and Spacing, User Research, Usability Testing\nSoft Skills: Communication, Teamwork, Attention to Detail\nPROJECTS\nFood delivery app: Designed screens in Figma using reusable components, ran usability testing with five users.\nPortfolio website: Built a responsive layout with consistent typography and spacing in Figma.\nEDUCATION\nBachelor of Computer Science, Example University",
+  "ai_extracted_info": {
+    "skills": [
+      "Figma",
+      "Adobe XD",
+      "Wireframing",
+      "Prototyping",
+      "Typography",
+      "Layout and Spacing",
+      "User Research",
+      "Usability Testing"
+    ],
+    "soft_skills": [
+      "Communication",
+      "Teamwork",
+      "Attention to Detail"
+    ],
+    "education": [
+      {
+        "degree": "Bachelor of Computer Science",
+        "institution": "Example University",
+        "dates": "2022 - 2026",
+        "grade": null
+      }
+    ],
+    "experience": [],
+    "projects": [
+      {
+        "name": "Food delivery app",
+        "description": [
+          "Designed screens in Figma using reusable components",
+          "Ran usability testing with five users"
+        ]
+      },
+      {
+        "name": "Portfolio website",
+        "description": [
+          "Built a responsive layout with consistent typography and spacing in Figma"
+        ]
+      }
+    ]
+  }
+}

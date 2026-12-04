@@ -375,10 +375,20 @@ SKILL_ALIASES = [
     (r"\bapis\b", "api"),
     (r"\b(?:sql|relational) databases?\b", "sql"),
     (r"\brdbms\b", "sql"),
+    (r"\bcolour\b", "color"),
+    (r"\bcolours\b", "color"),
 ]
 
 # Trailing words that only describe the kind of skill ("Python Programming").
-_GENERIC_SKILL_SUFFIX = re.compile(r"\s+(?:programming|framework|language)$")
+_GENERIC_SKILL_SUFFIX = re.compile(r"\s+(?:programming|framework|language|skills?)$")
+
+# Leading words that only say how much or what kind of knowledge is wanted
+# ("Good communication skills", "Basic knowledge of user research").
+_SKILL_LEAD_IN = re.compile(
+    r"^(?:(?:good|strong|solid|basic|excellent|advanced|proficient in|proficiency in|expert in|"
+    r"knowledge of|understanding of|experience with|experience in|familiarity with|"
+    r"hands on experience with)\s+)+"
+)
 
 # A specific tool that satisfies a more general requirement.
 # One direction only: PostgreSQL covers "SQL", but "SQL" never covers "PostgreSQL".
@@ -402,6 +412,7 @@ def canonical_skill(text):
     norm = normalize_text(text)
     for pat, repl in SKILL_ALIASES:
         norm = re.sub(pat, repl, norm)
+    norm = _SKILL_LEAD_IN.sub("", norm)
     norm = _GENERIC_SKILL_SUFFIX.sub("", norm)
     return " ".join(norm.split())
 
@@ -412,7 +423,7 @@ def split_alternatives(requirement):
     Compound requirements ('Figma: a, b, c') and plain skills are returned whole.
     """
     text = clean_text(requirement)
-    if ":" in text:
+    if ":" in text or "(" in text:
         return [text]
     parts = [p.strip() for p in _OR_SPLIT.split(text) if p.strip()]
     return parts if len(parts) > 1 else [text]
@@ -429,6 +440,54 @@ def _expand_candidates(candidate_clean):
         for implied in SKILL_IMPLIES.get(canon, []):
             expanded.append((implied, original, canon))
     return expanded
+
+
+_TRAILING_PARENS = re.compile(r"^(?P<head>[^()]+?)\s*\((?P<inner>[^()]+)\)\s*$")
+
+
+def parse_compound_requirement(requirement):
+    """
+    Split a requirement written as a head skill plus qualifiers into (head, parts).
+
+    "Figma (auto layout, components, variants)" -> ("Figma", ["auto layout", "components", "variants"])
+    "Expert in Figma: components, variants"      -> ("Expert in Figma", ["components", "variants"])
+    Returns None for a plain skill, or when there is only one qualifier
+    ("Accessibility (WCAG)"), where the head skill alone decides.
+    """
+    text = clean_text(requirement)
+    head = inner = None
+    match = _TRAILING_PARENS.match(text)
+    if match:
+        head, inner = match.group("head"), match.group("inner")
+    elif ":" in text:
+        head, inner = text.split(":", 1)
+    if not head or not inner:
+        return None
+    parts = [
+        re.sub(r"^and\s+", "", p.strip(), flags=re.I)
+        for p in re.split(r",|;|\band\b", inner)
+    ]
+    parts = [p for p in parts if normalize_text(p)]
+    if len(parts) < 2:
+        return None
+    return head.strip(), parts
+
+
+def _singular(term):
+    return term[:-1] if len(term) > 4 and term.endswith("s") and not term.endswith("ss") else term
+
+
+def _part_found(part, candidate_canons, full_canon):
+    """Is one qualifier (e.g. 'components') in the CV skills or CV text? Plural forms count."""
+    canon = canonical_skill(part)
+    if not canon:
+        return False
+    for variant in {canon, _singular(canon)}:
+        if any(contains_phrase(c, variant) for c in candidate_canons):
+            return True
+        if contains_phrase(full_canon, variant):
+            return True
+    return False
 
 
 def explain_skill_requirement(requirement, candidate_clean, full_cv_text=""):
@@ -453,16 +512,43 @@ def explain_skill_requirement(requirement, candidate_clean, full_cv_text=""):
     full_canon = canonical_skill(full_cv_text or " ".join(candidate_clean))
     alternatives = split_alternatives(req)
 
-    # Compound requirements keep their existing rule.
-    if len(alternatives) == 1 and ":" in req and "," in req:
-        status = _evaluate_compound_requirement(req, cand_norms, normalize_text(full_cv_text or " ".join(candidate_clean)))
-        result["status"] = status
-        result["method"] = "compound"
-        result["reason"] = {
-            "matched": "Most of the listed sub-skills appear in the CV.",
-            "review": "Only some of the listed sub-skills appear in the CV.",
-            "missing": "None of the listed sub-skills were found in the CV.",
-        }[status]
+    # A head skill with qualifiers: the head decides if the skill is known,
+    # the qualifiers say how much of the requirement is covered.
+    compound = parse_compound_requirement(req)
+    if compound:
+        head, parts = compound
+        head_result = explain_skill_requirement(head, candidate_clean, full_cv_text)
+        head_ok = head_result["status"] == "matched"
+        cand_canons = [c for c, _, _ in candidates]
+        found = [p for p in parts if _part_found(p, cand_canons, full_canon)]
+        missing = [p for p in parts if p not in found]
+        ratio = len(found) / len(parts)
+
+        if head_ok and ratio >= 0.6:
+            status = "matched"
+        elif head_ok or ratio >= 0.3:
+            status = "review"
+        else:
+            status = "missing"
+
+        if status == "matched":
+            reason = f"'{head_result['matched_with']}' found; covers {', '.join(found)}"
+            reason += f" (not found: {', '.join(missing)})." if missing else "."
+        elif status == "review":
+            lead = f"'{head_result['matched_with']}' found" if head_ok else f"'{head}' not found"
+            reason = (
+                f"Partial: {lead}; found {', '.join(found) or 'none of the details'}"
+                f"; not found: {', '.join(missing) or 'none'}."
+            )
+        else:
+            reason = f"'{head}' and its details ({', '.join(parts)}) were not found in the CV."
+        result.update(
+            status=status,
+            matched_with=head_result["matched_with"] if head_ok else None,
+            method="compound",
+            reason=reason,
+            parts={"found": found, "missing": missing},
+        )
         return result
 
     for alt in alternatives:
@@ -855,6 +941,10 @@ def match_cv_to_job(cv_data, job_requirements):
     sections = cv_data.get("sections", {})
 
     cand_skills = ai_info.get("skills") or cv_data.get("skills") or sections.get("skills", [])
+    # Soft skills are stored separately by the CV extractor but jobs ask for them as skills.
+    cand_skills = to_list(cand_skills) + [
+        s for s in to_list(ai_info.get("soft_skills")) if s not in to_list(cand_skills)
+    ]
     cand_exp_items = ai_info.get("experience") or ai_info.get("work_experience") or sections.get("experience", [])
     cand_projects = ai_info.get("projects") or sections.get("projects", [])
     cand_edu = ai_info.get("education") or sections.get("education", [])
