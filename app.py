@@ -570,19 +570,25 @@ def render_match(
         ui.section_html("مطابقة المهارات المطلوبة"),
         unsafe_allow_html=True,
     )
-    st.markdown(
-        ui.skills_html(
-            skills_result.get("matched_required_skills", []),
-            skills_result.get("review_required_skills", []),
-            skills_result.get("missing_required_skills", []),
-        ),
-        unsafe_allow_html=True,
+    skill_groups = (
+        skills_result.get("matched_required_skills", []),
+        skills_result.get("review_required_skills", []),
+        skills_result.get("missing_required_skills", []),
     )
+    summary_line = ui.skills_summary(*skill_groups)
+    if summary_line:
+        st.caption(summary_line)
+    st.markdown(ui.skills_html(*skill_groups), unsafe_allow_html=True)
 
     resp_rows = ui.responsibilities_html(resp_result)
 
     if resp_rows:
-        with st.expander("تفاصيل مطابقة المسؤوليات"):
+        resp_summary = ui.responsibilities_summary(resp_result)
+        with st.expander(
+            "تفاصيل مطابقة المسؤوليات"
+            + (f" ({resp_summary})" if resp_summary else "")
+        ):
+            st.caption(ui.RESPONSIBILITIES_NOTE)
             st.markdown(resp_rows, unsafe_allow_html=True)
 
     st.markdown(

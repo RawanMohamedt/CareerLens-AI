@@ -425,9 +425,9 @@ def skills_html(matched, review, missing) -> str:
 
     return one_line(
         '<div class="cl-skillgrid">'
-        + col("ok", "متطابقة", "", matched, "cl-chip-ok")
-        + col("review", "تحتاج مراجعة", "", review, "cl-chip-review")
-        + col("missing", "ناقصة", "", missing, "cl-chip-missing")
+        + col("ok", "مهارات متطابقة", "", matched, "cl-chip-ok")
+        + col("review", "مهارات تحتاج مراجعة", "", review, "cl-chip-review")
+        + col("missing", "مهارات ناقصة", "", missing, "cl-chip-missing")
         + "</div>"
     )
 
@@ -441,7 +441,7 @@ def responsibilities_html(block: dict) -> str:
         rows.append(f'<div class="cl-resp"><span class="cl-resp-s ok">{esc(pct)}</span><span class="cl-resp-t">{esc(text)}</span></div>')
     for item in block.get("missing_responsibilities") or []:
         text = item.get("responsibility") if isinstance(item, dict) else item
-        rows.append(f'<div class="cl-resp"><span class="cl-resp-s no">ناقصة</span><span class="cl-resp-t">{esc(text)}</span></div>')
+        rows.append(f'<div class="cl-resp"><span class="cl-resp-s no">غير مغطّاة</span><span class="cl-resp-t">{esc(text)}</span></div>')
     return one_line("".join(rows)) if rows else ""
 
 
@@ -451,3 +451,28 @@ def resource_html(skill: str, explanation: str, name: str, url: str) -> str:
         f'<div class="cl-res"><div><h4>{esc(skill or "—")}</h4>'
         f'<p>{esc(explanation)}</p></div>{link}</div>'
     )
+
+
+def skills_summary(matched, review, missing) -> str:
+    """One sentence that counts the required skills in each group."""
+    m, r, x = len(matched or []), len(review or []), len(missing or [])
+    total = m + r + x
+    if not total:
+        return ""
+    return f"من {total} مهارة مطلوبة: {m} متطابقة، {r} تحتاج مراجعة، {x} ناقصة."
+
+
+def responsibilities_summary(block: dict) -> str:
+    """Counts for the responsibilities check, worded apart from missing skills."""
+    covered = len(block.get("matched_responsibilities") or [])
+    not_covered = len(block.get("missing_responsibilities") or [])
+    total = covered + not_covered
+    if not total:
+        return ""
+    return f"{covered} من {total} مسؤولية مغطّاة في السيرة."
+
+
+RESPONSIBILITIES_NOTE = (
+    "المسؤوليات بتتقارن بالمعنى مع خبراتك ومشاريعك. غير مغطّاة يعني مفيش جزء في السيرة "
+    "قريب كفاية من المسؤولية دي. ده مش نقص مهارة وبيتحسب في درجة المسؤوليات بس."
+)
