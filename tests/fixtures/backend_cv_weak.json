@@ -1,0 +1,31 @@
+{
+  "cleaned_text": "Graphic designer. Figma, Photoshop, Illustrator, branding.",
+  "ai_extracted_info": {
+    "skills": [
+      "Figma",
+      "Photoshop",
+      "Illustrator",
+      "Branding"
+    ],
+    "education": [
+      {
+        "degree": "Bachelor of Fine Arts",
+        "institution": "Cairo University",
+        "dates": "2022 - 2026",
+        "grade": null
+      }
+    ],
+    "experience": [
+      {
+        "title": "Graphic Design Intern",
+        "company": "Studio Nine",
+        "dates": "Jun 2025 - Aug 2025",
+        "description": [
+          "Designed logos and posters",
+          "Prepared brand guidelines for clients"
+        ]
+      }
+    ],
+    "projects": []
+  }
+}
