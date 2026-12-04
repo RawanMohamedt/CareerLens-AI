@@ -1,7 +1,11 @@
 import os
 import re
 import json
+import copy
+import hashlib
 import logging
+import threading
+from collections import OrderedDict
 
 from dotenv import load_dotenv
 from google import genai
@@ -277,7 +281,7 @@ LIST_KEYS = (
 )
 
 
-def analyze_job_description(job_description):
+def _analyze_uncached(job_description):
     """
     The requirement lists are read from the job text itself (jd_structure), so the
     same text always gives the same lists. The model only supplies title, field,
@@ -305,4 +309,56 @@ def analyze_job_description(job_description):
         result["lists_source"] = "text"
     else:
         result["lists_source"] = "model"
+    return result
+
+
+# ==========================================
+# 7. Cache: the same pasted job text gives the same analysis within a process
+# ==========================================
+
+_CACHE: "OrderedDict[str, dict]" = OrderedDict()
+_CACHE_LOCK = threading.Lock()
+_CACHE_STATS = {"hits": 0, "misses": 0}
+CACHE_MAX_ENTRIES = 128
+
+
+def jd_cache_key(job_description):
+    """Hash of the text with case and whitespace ignored."""
+    normalised = " ".join(str(job_description).lower().split())
+    return hashlib.sha256(normalised.encode("utf-8")).hexdigest()
+
+
+def jd_cache_info():
+    with _CACHE_LOCK:
+        return {**_CACHE_STATS, "size": len(_CACHE), "max_entries": CACHE_MAX_ENTRIES}
+
+
+def jd_cache_clear():
+    with _CACHE_LOCK:
+        _CACHE.clear()
+        _CACHE_STATS.update(hits=0, misses=0)
+
+
+def analyze_job_description(job_description):
+    """Cached entry point. A failed analysis is never cached; a result is returned as a copy."""
+    if not isinstance(job_description, str) or not job_description.strip():
+        raise ValueError("Job description cannot be empty.")
+
+    key = jd_cache_key(job_description)
+    with _CACHE_LOCK:
+        if key in _CACHE:
+            _CACHE.move_to_end(key)
+            _CACHE_STATS["hits"] += 1
+            result = copy.deepcopy(_CACHE[key])
+            result["cache"] = "hit"
+            return result
+        _CACHE_STATS["misses"] += 1
+
+    result = _analyze_uncached(job_description)
+
+    with _CACHE_LOCK:
+        _CACHE[key] = copy.deepcopy(result)
+        while len(_CACHE) > CACHE_MAX_ENTRIES:
+            _CACHE.popitem(last=False)
+    result["cache"] = "miss"
     return result
