@@ -266,8 +266,9 @@ CV + job text -> document extraction -> cleaning -> CV extraction (LLM)
 -> final score -> skill gap priorities -> learning roadmap -> results
 ```
 
-Models: Groq `openai/gpt-oss-20b` with Gemini `gemini-flash-latest` as fallback
-for extraction, and a local `all-MiniLM-L6-v2` for similarity. Scoring, gap
+Models: CV extraction tries Gemini `gemini-flash-latest` first and Groq
+`openai/gpt-oss-20b` second; job analysis tries Groq first and Gemini second.
+Similarity uses a local `all-MiniLM-L6-v2`. Scoring, gap
 priorities and the roadmap use no LLM.
 
 ## Deployment
