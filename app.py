@@ -543,13 +543,22 @@ def render_match(
         unsafe_allow_html=True,
     )
 
+    gate_open = float((match.get("relevance") or {}).get("gate", 1.0)) >= 1.0
+    overview_note = (
+        "النسبة النهائية مجموع أربع درجات فرعية بأوزان مختلفة، "
+        "كل واحدة موضحة تحت عشان تعرفي القوة والضعف فين."
+        if gate_open
+        else "النسبة النهائية مجموع أربع درجات فرعية بأوزان مختلفة، "
+        "ومعاها معامل ملاءمة بيقلّل وزن الخبرة والتعليم لأن السيرة بعيدة عن الوظيفة "
+        "(الشرح بالأرقام تحت الدرجات)."
+    )
+
     st.markdown(
         ui.overview_html(
             score_value,
             job.get("job_title"),
             status_label,
-            "النسبة النهائية مجموع أربع درجات فرعية بأوزان مختلفة، "
-            "كل واحدة موضحة تحت عشان تعرفي القوة والضعف فين.",
+            overview_note,
         ),
         unsafe_allow_html=True,
     )
