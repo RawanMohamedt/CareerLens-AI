@@ -73,3 +73,18 @@ def test_429_without_hint_keeps_the_short_delay(sleeps):
     fn, _ = _flaky(_Err(429))
     ex._call_with_transient_retry("Groq", fn, "s", "u")
     assert sleeps == [ex.RETRY_DELAY_SECONDS]
+
+
+def test_keeps_waiting_through_a_second_rate_limit(sleeps):
+    fn, state = _flaky(_Err(429, {"retry-after": "5"}), fail_times=2)
+    assert ex._call_with_transient_retry("Groq", fn, "s", "u") == "ok"
+    assert state["n"] == 3
+    assert sleeps == [6.0, 6.0]
+
+
+def test_total_wait_is_capped(sleeps):
+    fn, state = _flaky(_Err(429, {"retry-after": "40"}), fail_times=5)
+    with pytest.raises(_Err):
+        ex._call_with_transient_retry("Groq", fn, "s", "u")
+    assert sleeps == [41.0]
+    assert state["n"] == 2

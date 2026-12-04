@@ -25,7 +25,7 @@ GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-flash-latest")
 GROQ_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-20b")
 
 MAX_OUTPUT_TOKENS = 16384
-MAX_PROVIDER_ATTEMPTS = 2
+MAX_PROVIDER_ATTEMPTS = 3
 MAX_REPAIR_ATTEMPTS = 2
 RETRY_DELAY_SECONDS = 1.5
 RETRYABLE_STATUS_CODES = frozenset({408, 409, 429, 500, 502, 503, 504})
@@ -405,6 +405,7 @@ def _status_code(error: Exception) -> Optional[int]:
 
 
 MAX_RATE_LIMIT_WAIT_SECONDS = 45.0
+MAX_TOTAL_RATE_LIMIT_WAIT_SECONDS = 60.0
 _DURATION_PART_RE = re.compile(r"(\d+(?:\.\d+)?)\s*(ms|h|m|s)")
 _UNIT_SECONDS = {"ms": 0.001, "s": 1.0, "m": 60.0, "h": 3600.0}
 
@@ -442,6 +443,7 @@ def _call_with_transient_retry(
     system_prompt: str,
     user_message: str,
 ) -> str:
+    waited = 0.0
     for attempt in range(1, MAX_PROVIDER_ATTEMPTS + 1):
         try:
             return fn(system_prompt, user_message)
@@ -460,10 +462,13 @@ def _call_with_transient_retry(
                         logger.warning("%s rate limited for %.0fs, not waiting.", name, wait)
                         raise
                     delay = max(delay, wait + 1.0)
+                    if waited + delay > MAX_TOTAL_RATE_LIMIT_WAIT_SECONDS:
+                        raise
             logger.warning(
                 "%s transient error (status=%s), retrying in %.1fs.", name, status, delay
             )
             time.sleep(delay)
+            waited += delay
     raise RuntimeError("unreachable")
 
 
