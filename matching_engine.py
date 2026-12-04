@@ -1080,17 +1080,125 @@ def get_degree_level(degree_text):
     return max(best_lvl, _compact_degree_level(degree_text), _arabic_degree_level(degree_text))
 
 
+# An education entry only earns its degree level when the degree is finished.
+# These four states are read from the entry's dates and wording.
+EDUCATION_COMPLETED = "completed"
+EDUCATION_IN_PROGRESS = "in_progress"
+EDUCATION_EXPECTED = "expected"
+EDUCATION_UNKNOWN = "unknown"
+
+# Word boundaries matter here: a plain substring check would read "now" inside
+# "knowledge" and call the degree unfinished.
+_EDUCATION_PROGRESS_RE = re.compile(
+    r"\b(?:present|current|currently|now|ongoing|to date|till date|in progress|in-progress|"
+    r"pursuing|pursued|studying|student)\b|حتى الآن|الحالية|جاري",
+    re.I,
+)
+_EDUCATION_EXPECTED_RE = re.compile(
+    r"\b(?:expected|anticipat\w*|graduating|will graduate)\b|متوقع",
+    re.I,
+)
+_EDUCATION_DONE_RE = re.compile(
+    r"\b(?:graduated|completed|awarded|obtained)\b|تخرج",
+    re.I,
+)
+_YEAR_RE = re.compile(r"(?:19|20)\d{2}")
+
+_EDUCATION_DATE_KEYS = ("dates", "date", "years", "graduation_date")
+_EDUCATION_STATUS_KEYS = ("status", "education_status", "state")
+_EDUCATION_IGNORED_KEYS = {
+    "dates", "date", "years", "graduation_date", "grade", "institution",
+    "status", "education_status", "state",
+}
+
+
+def _education_text(entry):
+    """Degree text and status/date text of one education entry (dict or string)."""
+    if not isinstance(entry, dict):
+        text = clean_text(entry)
+        return text, text
+
+    degree = ""
+    for key in ("degree", "qualification", "field", "program", "title"):
+        degree = clean_text(entry.get(key))
+        if degree:
+            break
+    extra = " ".join(
+        clean_text(entry.get(key))
+        for key in _EDUCATION_DATE_KEYS + _EDUCATION_STATUS_KEYS
+        if clean_text(entry.get(key))
+    )
+    if not degree:
+        degree = clean_text({
+            k: v for k, v in entry.items() if str(k).lower() not in _EDUCATION_IGNORED_KEYS
+        })
+    return degree, extra
+
+
+def education_status(entry, today=None):
+    """
+    Status of one education entry: completed, in_progress, expected or unknown.
+
+    "BSc Computer Science, 2021 - Present" is in progress and "BSc, 2018 - 2022"
+    is completed. An entry with no dates is unknown: nothing on it says the degree
+    is unfinished, so it keeps the credit it always had.
+    """
+    today = today or date.today()
+    degree, extra = _education_text(entry)
+    blob = f"{degree} {extra}".strip()
+    if not blob:
+        return EDUCATION_UNKNOWN
+
+    if _EDUCATION_EXPECTED_RE.search(blob):
+        return EDUCATION_EXPECTED
+    if _EDUCATION_PROGRESS_RE.search(blob):
+        return EDUCATION_IN_PROGRESS
+    if _EDUCATION_DONE_RE.search(blob):
+        return EDUCATION_COMPLETED
+
+    years = [int(y) for y in _YEAR_RE.findall(blob)]
+    if not years:
+        return EDUCATION_UNKNOWN
+    if max(years) > today.year:
+        return EDUCATION_EXPECTED
+    return EDUCATION_COMPLETED
+
+
+def earned_degree_level(entry):
+    """Degree level an entry earns: 0 while the degree is in progress or expected."""
+    if education_status(entry) in (EDUCATION_IN_PROGRESS, EDUCATION_EXPECTED):
+        return 0
+    degree, _ = _education_text(entry)
+    return get_degree_level(degree)
+
+
+def _education_status_summary(entries):
+    """Status of the highest degree named on the CV."""
+    best_level = -1
+    best_status = EDUCATION_UNKNOWN
+    for entry in to_list(entries):
+        level = get_degree_level(_education_text(entry)[0])
+        status = education_status(entry)
+        if level > best_level or (level == best_level and level > 0 and status == EDUCATION_COMPLETED):
+            best_level, best_status = level, status
+    return best_status
+
+
 def evaluate_education_match(candidate_education, job_education_reqs):
     candidate_education = to_list(candidate_education)
     job_education_reqs = to_list(job_education_reqs)
 
     c_texts = [clean_text(e) for e in candidate_education if clean_text(e)]
-    c_max_degree = max([get_degree_level(t) for t in c_texts] + [0])
+    # The dates that say whether a degree is finished are dropped by clean_text,
+    # so the level is read from the entry itself.
+    c_max_degree = max([earned_degree_level(e) for e in candidate_education] + [0])
+    c_status = _education_status_summary(candidate_education)
 
     if not job_education_reqs:
         return {
             "score": 100.0,
             "detected_candidate_degree_level": c_max_degree,
+            "candidate_education_status": c_status,
             "details": "No explicit education requirements specified in job description."
         }
 
@@ -1098,6 +1206,7 @@ def evaluate_education_match(candidate_education, job_education_reqs):
         return {
             "score": 50.0,
             "detected_candidate_degree_level": 0,
+            "candidate_education_status": EDUCATION_UNKNOWN,
             "details": "No education details found on candidate CV."
         }
 
@@ -1118,6 +1227,7 @@ def evaluate_education_match(candidate_education, job_education_reqs):
     return {
         "score": round(final_score, 2),
         "detected_candidate_degree_level": c_max_degree,
+        "candidate_education_status": c_status,
         "degree_level_match_score": degree_score,
         "field_match_score": round(field_score, 2),
         "details": f"Degree level match: {degree_score}%, Field match: {round(field_score, 2)}%"

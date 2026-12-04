@@ -128,9 +128,10 @@ def test_degree_levels(text, level):
     assert me.get_degree_level(text) == level
 
 
-@pytest.mark.xfail(strict=True, reason="Review finding: a degree still in progress counts as earned")
 def test_degree_in_progress_is_not_counted_as_earned():
-    assert me.get_degree_level("BSc Computer Science, 2021 - Present") == 0
+    assert me.earned_degree_level("BSc Computer Science, 2021 - Present") == 0
+    assert me.education_status("BSc Computer Science, 2021 - Present") == "in_progress"
+    assert me.get_degree_level("BSc Computer Science, 2021 - Present") == 1  # the name is still a bachelor's
 
 
 # ---- explanation matches the score ----------------------------------------
