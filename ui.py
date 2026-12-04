@@ -474,7 +474,13 @@ def responsibilities_html(block: dict) -> str:
         rows.append(f'<div class="cl-resp"><span class="cl-resp-s ok">{esc(pct)}</span><span class="cl-resp-t">{esc(text)}</span></div>')
     for item in block.get("missing_responsibilities") or []:
         text = item.get("responsibility") if isinstance(item, dict) else item
-        rows.append(f'<div class="cl-resp"><span class="cl-resp-s no">غير مغطّاة</span><span class="cl-resp-t">{esc(text)}</span></div>')
+        sim = item.get("similarity") if isinstance(item, dict) else None
+        if sim is not None:
+            pct = f"{float(sim) * 100:.0f}%" if float(sim) <= 1 else f"{float(sim):.0f}%"
+            badge = f"غير مغطّاة · {pct}"
+        else:
+            badge = "غير مغطّاة"
+        rows.append(f'<div class="cl-resp"><span class="cl-resp-s no">{esc(badge)}</span><span class="cl-resp-t">{esc(text)}</span></div>')
     return one_line("".join(rows)) if rows else ""
 
 
@@ -506,6 +512,8 @@ def responsibilities_summary(block: dict) -> str:
 
 
 RESPONSIBILITIES_NOTE = (
-    "المسؤوليات بتتقارن بالمعنى مع خبراتك ومشاريعك. غير مغطّاة يعني مفيش جزء في السيرة "
-    "قريب كفاية من المسؤولية دي. ده مش نقص مهارة وبيتحسب في درجة المسؤوليات بس."
+    "المسؤوليات محور لوحده، غير محور المهارات: «مهارات ناقصة» بتعدّ مهارات مطلوبة بالاسم مش موجودة "
+    "في سيرتك، أما المسؤوليات فبتتقارن بالمعنى مع خبراتك ومشاريعك. «غير مغطّاة» يعني أقرب جزء في "
+    "السيرة تشابهه مع المسؤولية دي أقل من الحد المطلوب، والنسبة اللي جنبها هي درجة التشابه دي. "
+    "ده مش نقص مهارة، وبيتحسب في درجة المسؤوليات بس."
 )
