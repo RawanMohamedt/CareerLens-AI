@@ -1,0 +1,23 @@
+UI/UX Designer
+Source: https://digitalforms.recruitee.com/o/uiux-designer
+Summary of the posting, paraphrased. A consulting company hires a UI/UX designer for web and mobile products.
+
+Responsibilities:
+- Turn business goals into user flows, information architecture and interaction models
+- Create wireframes, prototypes and high-fidelity screens for web and mobile
+- Plan and run UX research such as interviews and usability tests
+- Build and maintain design systems
+- Prepare handoffs for developers
+- Present design decisions to clients
+
+Requirements:
+- Figma
+- Wireframing and prototyping
+- User research and usability testing
+- Design systems
+- Accessibility (WCAG)
+- Portfolio with end-to-end case studies
+- Good English
+
+Experience: 3+ years in UI/UX or product design
+Education: Not specified

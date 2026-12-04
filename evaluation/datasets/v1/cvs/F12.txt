@@ -1,0 +1,29 @@
+Candidate F12
+Senior Product Designer
+Email: candidate@example.com
+
+SUMMARY
+Senior designer with 8 years designing B2B software and design systems.
+
+EDUCATION
+B.Sc. in Human-Computer Interaction, Fictional State University, 2018
+
+EXPERIENCE
+Senior Product Designer - Stackline Software (fictional) (Jan 2021 - Present)
+- Owned the design system: components, tokens and atomic design guidelines
+- Designed and prototyped complex enterprise dashboards
+- Ran usability tests and iterated with product and engineering
+- Led accessibility improvements across the product
+
+UX Designer - Stackline Software (fictional) (Jul 2018 - Dec 2020)
+- Designed B2B admin tools and workflows
+
+SKILLS
+- Design systems
+- Design tokens
+- Atomic design
+- Figma
+- Prototyping
+- Usability testing
+- Accessibility
+- B2B enterprise UX

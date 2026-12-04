@@ -1,0 +1,21 @@
+Senior UX Designer (Design System team)
+Source: https://job-boards.greenhouse.io/tanium/jobs/8357171
+Summary of the posting, paraphrased. A software company hires a senior UX designer to own its design system.
+
+Responsibilities:
+- Design repeatable patterns and components used by designers and engineers
+- Design and prototype interfaces for enterprise software
+- Run user research and usability testing and iterate on designs
+- Work with product managers and engineers
+- Document design decisions
+
+Requirements:
+- Design systems
+- Design tokens and atomic design
+- UI and UX design for B2B enterprise products
+- Prototyping
+- Usability testing
+- Accessibility
+
+Experience: 5+ years in UI/UX design, in a design system role
+Education: Bachelor's degree in interaction design, HCI, computer science or a related field

@@ -1,0 +1,58 @@
+cv_skill,requirement,label
+Python,Python,same
+JS,JavaScript,same
+Postgres,PostgreSQL,same
+Node.js,NodeJS,same
+React.js,React,same
+K8s,Kubernetes,same
+PostgreSQL,SQL,same
+MySQL,SQL,same
+Amazon Web Services,AWS,same
+scikit-learn,Scikit-learn,same
+Machine learning,ML,same
+Natural Language Processing,NLP,same
+Large language models,LLMs,same
+GitHub,Version control,same
+Google Analytics,GA4,same
+UI/UX design,UX/UI design,same
+User research,UX research,same
+Python Programming,Python,same
+TypeScript,TS,same
+REST APIs,RESTful APIs,same
+Unit testing,Writing unit tests,same
+CI/CD,Continuous integration,same
+Search engine optimization,SEO,same
+Email marketing,Email campaigns,same
+Figma,Figma,same
+Machine Learning,Deep Learning,related
+Python,Django,related
+HTML,React,related
+SQL,Database administration,related
+JavaScript,TypeScript,related
+MySQL,PostgreSQL,related
+TensorFlow,PyTorch,related
+Docker,Kubernetes,related
+Flask,FastAPI,related
+Java,Spring Boot,related
+Figma,Adobe XD,related
+Google Ads,Meta Ads,related
+Pandas,Machine learning,related
+Node.js,Express,related
+AWS,Azure,related
+Scikit-learn,Deep Learning,related
+PHP,Laravel,related
+SEO,Paid advertising,related
+Prototyping,Usability testing,related
+Excel,Data analysis,related
+Python,Photoshop,different
+Figma,Kubernetes,different
+Copywriting,PostgreSQL,different
+Accounting,React,different
+SEO,Docker,different
+Java,JavaScript,different
+C,C++,different
+Sales,Machine learning,different
+Linux,Social media management,different
+Tableau,Django,different
+Public speaking,FastAPI,different
+Excel,Kafka,different

@@ -1,0 +1,26 @@
+Candidate F14
+Junior Data Scientist
+Email: candidate@example.com
+
+SUMMARY
+Data scientist with 1.5 years of experience in analytics pipelines and machine learning.
+
+EDUCATION
+B.Sc. in Statistics, Fictional State University, 2025
+
+EXPERIENCE
+Data Scientist - Riverbend Media (fictional) (Jun 2025 - Present)
+- Built Airflow pipelines that load campaign data into SQL tables
+- Trained scikit-learn classification and clustering models for audience groups
+- Built dashboards in Tableau and presented findings to the sales team
+- Prototyped a text classification workflow with embeddings
+
+SKILLS
+- Python
+- SQL
+- scikit-learn
+- Machine learning
+- Airflow
+- dbt
+- Tableau
+- Data visualisation
