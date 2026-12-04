@@ -86,7 +86,7 @@ SHORT_DEGREE_CODES = {
 _NOT_A_DEGREE_AFTER = frozenset({
     "office", "excel", "word", "powerpoint", "project", "sql", "access", "teams",
     "windows", "dos", "visual", "azure", "visio", "outlook", "sharepoint",
-    "dynamics", "crm", "project",
+    "dynamics", "crm",
 })
 
 # Words that link a code to the degree it names ("MS in Computer Science").
