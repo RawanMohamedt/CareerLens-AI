@@ -62,9 +62,11 @@ def test_specific_tool_covers_general_skill_but_not_the_other_way():
     assert _status(["SQL"], "PostgreSQL") == "missing"
 
 
-@pytest.mark.xfail(strict=True, reason="Review finding: a CV skill inside a longer requirement counts as a match")
 def test_sql_does_not_cover_sql_server_administration():
-    assert _status(["SQL"], "SQL Server Administration") == "missing"
+    # A broad skill inside a longer requirement is a partial hit at most: never a match.
+    status = _status(["SQL"], "SQL Server Administration")
+    assert status in {"missing", "review"}
+    assert status != "matched"
 
 
 # ---- experience ------------------------------------------------------------

@@ -608,6 +608,32 @@ def _part_found(part, candidate_canons, full_canon):
     return False
 
 
+# Words that only describe the kind of skill. A requirement that is a CV skill plus
+# one of these ("Python development") is still the same skill.
+_FILLER_WORDS = {"development", "programming", "scripting", "experience", "knowledge",
+                 "proficiency", "basics", "fundamentals", "tools", "technologies", "technology"}
+
+
+def _is_more_general(cv_canon, req_canon):
+    """True when the CV skill is only a broader part of the requirement.
+
+    "sql" is more general than "sql server administration" (its words are a strict
+    part of the requirement and the rest is more than filler) and than "postgresql"
+    (SKILL_IMPLIES lists one tool covering the general skill, never the reverse).
+    """
+    if not cv_canon or not req_canon or cv_canon == req_canon:
+        return False
+    if cv_canon in SKILL_IMPLIES.get(req_canon, []):
+        return True
+    if any(cv_canon in SKILL_IMPLIES.get(t, []) for t in req_canon.split()):
+        return True
+    cv_tokens, req_tokens = cv_canon.split(), req_canon.split()
+    if len(cv_tokens) < len(req_tokens) and contains_phrase(req_canon, cv_canon):
+        extra = [t for t in req_tokens if t not in cv_tokens]
+        return any(t not in _FILLER_WORDS for t in extra)
+    return False
+
+
 def explain_skill_requirement(requirement, candidate_clean, full_cv_text="", contact_info=None):
     """
     Decide one required skill and say why.
@@ -681,6 +707,7 @@ def explain_skill_requirement(requirement, candidate_clean, full_cv_text="", con
         )
         return result
 
+    partial = None  # a broader CV skill seen for a more specific requirement
     for alt in alternatives:
         alt_canon = canonical_skill(alt)
         if not alt_canon:
@@ -698,6 +725,11 @@ def explain_skill_requirement(requirement, candidate_clean, full_cv_text="", con
             elif contains_phrase(canon, alt_canon):
                 method, why = "contained", f"CV skill '{original}' includes '{alt}'."
             elif short and contains_phrase(alt_canon, canon):
+                if _is_more_general(canon, alt_canon):
+                    # "SQL" is part of "SQL Server Administration" but does not show it.
+                    if partial is None:
+                        partial = (alt, original)
+                    continue
                 method, why = "contained", f"Requirement '{alt}' includes CV skill '{original}'."
             else:
                 continue
@@ -716,6 +748,16 @@ def explain_skill_requirement(requirement, candidate_clean, full_cv_text="", con
                 reason=f"'{alt}' appears in the CV text but not in the skills list.",
             )
             return result
+
+    if partial is not None:
+        alt, original = partial
+        result.update(
+            status="review",
+            matched_with=original,
+            method="partial",
+            reason=f"CV skill '{original}' is only part of '{alt}'; it does not show the full skill. Needs a human check.",
+        )
+        return result
 
     result["reason"] = "No CV skill matches by name, alias or alternative."
     return result
@@ -776,12 +818,27 @@ def evaluate_skills_match(candidate_skills, job_required_skills, job_optional_sk
                 entry = explanations.get(t_skill)
                 if entry is not None:
                     entry["similarity"] = round(max_sim, 2)
-                if max_sim >= SKILL_MATCH_THRESHOLD:
+                # A broader CV skill ("SQL") is not enough for a specific requirement
+                # ("SQL Server Administration"): it can raise a review, never a match.
+                req_canon = canonical_skill(t_skill)
+                match_sim = max_sim
+                if col is not None:
+                    specific = [i for i, c in enumerate(c_valid)
+                                if not _is_more_general(canonical_skill(c), req_canon)]
+                    if len(specific) < len(c_valid):
+                        best_i = max(specific, key=lambda i: float(col[i]), default=None)
+                        spec_sim = float(col[best_i]) if best_i is not None else 0.0
+                        if spec_sim >= SKILL_MATCH_THRESHOLD:
+                            best_cv, match_sim = c_valid[best_i], spec_sim
+                        else:
+                            # only a broader skill is close: at most a review
+                            match_sim = min(max_sim, SKILL_MATCH_THRESHOLD - 1e-6)
+                if match_sim >= SKILL_MATCH_THRESHOLD:
                     matched_req.append(t_skill)
                     if entry is not None:
                         entry.update(status="matched", matched_with=best_cv, method="semantic",
                                      reason=f"'{best_cv}' is semantically close to '{t_skill}' ({max_sim:.2f}).")
-                elif max_sim >= SKILL_REVIEW_THRESHOLD:
+                elif match_sim >= SKILL_REVIEW_THRESHOLD:
                     review_req.append(t_skill)
                     if entry is not None:
                         entry.update(status="review", matched_with=best_cv, method="semantic",
