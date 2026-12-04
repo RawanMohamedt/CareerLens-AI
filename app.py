@@ -14,16 +14,26 @@ import streamlit as st
 import security
 import ui
 
+
+def _env_float(name: str, default: float) -> float:
+    """Read a float setting, falling back to the default on a bad value
+    instead of crashing at import time with a raw ValueError."""
+    try:
+        return float(os.getenv(name, str(default)))
+    except ValueError:
+        return default
+
+
 # Every analysis is kept here as JSON: the CV text, the contact details and the
 # result. The folder is git-ignored. Files older than OUTPUT_RETENTION_DAYS are
 # deleted when the app starts and after each analysis (0 turns this off).
 OUTPUT_DIR = Path("outputs")
-OUTPUT_RETENTION_DAYS = float(os.getenv("OUTPUT_RETENTION_DAYS", "7"))
-MAX_UPLOAD_BYTES = int(float(os.getenv("API_MAX_UPLOAD_MB", "10")) * 1024 * 1024)
+OUTPUT_RETENTION_DAYS = _env_float("OUTPUT_RETENTION_DAYS", 7)
+MAX_UPLOAD_BYTES = int(_env_float("API_MAX_UPLOAD_MB", 10) * 1024 * 1024)
 LOG_FILE = Path("careerlens.log")
 UPLOAD_TYPES = ["pdf", "docx", "txt"]
 # Longest a single analysis may take before the page shows a retry message.
-ANALYSIS_TIMEOUT_SECONDS = float(os.getenv("ANALYSIS_TIMEOUT_SECONDS", "90"))
+ANALYSIS_TIMEOUT_SECONDS = _env_float("ANALYSIS_TIMEOUT_SECONDS", 90)
 
 SPECIALTIES = [
     "Python Backend Developer",
@@ -495,7 +505,7 @@ def save_specialty(
 
     log.info(
         "Specialty confirmed | file=%s | suggested=%s | confirmed=%s | corrected=%s",
-        cv_result.get("original_file_name"),
+        security.short_ref(cv_result.get("original_file_name")),
         suggested,
         confirmed,
         confirmed != suggested,
