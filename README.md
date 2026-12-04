@@ -8,6 +8,31 @@ as an HTTP API (FastAPI) that a backend can call.
 The interface is in Arabic. The code, the tests and this file are in English,
 with an Arabic summary at the end.
 
+## Project summary
+
+**Problem.** A candidate or recruiter wants to know how well a CV fits a job and
+what is missing.
+
+**Approach.** Language models read the CV and the job text into structured data.
+A rule-based engine, with a small local sentence-similarity model, turns that
+data into a score out of 100 with a reason for every required skill. Missing
+skills get a priority and links to official documentation.
+
+**Result on a small test.** On 24 fictional English CV and job pairs the system
+gave the expected verdict in 17 (71%), was never more than one step away, and
+never called a non-fit suitable. It is stricter than the expected verdicts on
+near matches. See `evaluation/reports/baseline-v0.md`.
+
+**Limits.** Small, fictional, English-only evaluation with a single run, so it
+shows direction and not real-world accuracy. Provider output varies by a few
+points between runs. Three known scoring issues are documented and not fixed
+yet (`docs/architecture.md`). The web app is a demo with one shared password.
+
+**More documents.** `docs/architecture.md` (pipeline, models, deployment),
+`docs/api.md` (HTTP API), `docs/demo-script.md` (presentation steps and what to
+avoid), `docs/viva-questions.md` (likely questions with answers) and
+`docs/career-classifier-review.md`.
+
 ## What it does
 
 1. **Reads the CV.** PDF (including hyperlinks embedded in the file), DOCX
@@ -27,7 +52,8 @@ with an Arabic summary at the end.
    a seniority gap warning, and an explanation of what the score is based on
    (see below).
 5. **Suggests what to learn next.** One official documentation link per missing
-   skill, with a short Arabic note on why it matters.
+   skill, with a short Arabic note on why it matters. The API also returns a
+   priority for each gap and an ordered learning roadmap.
 6. **Asks the candidate to confirm the specialty**, and keeps the confirmed value
    with the analysis.
 
@@ -192,7 +218,7 @@ python evaluation/embedding_comparison.py
 
 What it reports: extraction precision/recall/F1 against gold answers, verdict accuracy and macro F1, false accepts, how far wrong cases are, score separation (AUC), ranking agreement, stability across repeats, and a before/after comparison that lists improvements and regressions.
 
-Baseline on 24 English fictional pairs: 17 of 24 correct (71%), no false accepts, never more than one step off. The system is stricter than the labels on near matches. This is a small fictional set: it shows direction, not real-world accuracy.
+Baseline on 24 English fictional pairs: 17 of 24 correct (71%), macro F1 0.72, no false accepts, never more than one step off. The 7 wrong cases are all too strict (a fit called weaker than expected), 6 of them "partial" fits called not suitable. The expected verdicts were fixed before the run and the scoring was not tuned to them. The set is small, fictional, English-only and was run once, so it shows direction, not real-world accuracy.
 
 Embedding models (`evaluation/reports/embedding_comparison.md`): no tested model is clearly better than the current all-MiniLM-L6-v2 on both skills and responsibilities, so it stays. Thresholds are not changed from this small set.
 
@@ -211,6 +237,11 @@ Embedding models (`evaluation/reports/embedding_comparison.md`): no tested model
 | `job_description_analyzer.py`, `jd_structure.py` | Job description analysis and the lists read from the text |
 | `matching_engine.py` | Scoring, skill explanations, degree levels, relevance |
 | `learning_advisor.py` | Learning resources, restricted to a list of official domains |
+| `skill_roadmap.py` | Gap priorities and the ordered learning roadmap (no LLM) |
+| `security.py` | Upload checks, size caps, rate limit, log redaction, file cleanup |
+| `monitoring.py` | Optional in-memory counters for provider calls, failures and timing |
+| `evaluation/` | Fictional dataset, metrics, replay, stability and embedding comparison |
+| `docs/` | Architecture, API, demo script, likely questions, classifier review |
 | `parallel.py` | Runs the CV and the job analysis at the same time |
 | `api.py` | FastAPI service |
 | `career_classifier.py` | Optional LLM specialty classifier, not used by the app and not evaluated (see `docs/career-classifier-review.md`) |
@@ -225,8 +256,8 @@ Embedding models (`evaluation/reports/embedding_comparison.md`): no tested model
   text, the contact details and the result, so treat it as personal data. The
   folder is git-ignored. Files older than `OUTPUT_RETENTION_DAYS` (default 7) are
   deleted when the app starts and after each analysis; set it to `0` to turn the
-  cleanup off. The page tells the user that the CV goes to an outside AI provider
-  and how long the result is kept.
+  cleanup off. Tell anyone who uploads a CV that it is sent to an outside AI provider
+  for extraction and kept in `outputs/` for the retention period.
 - Uploads are checked by their real content, not only the extension: a renamed
   file, a damaged or password protected file, a file over `API_MAX_UPLOAD_MB`
   (10) and a PDF over 15 pages are refused with a clear message. The text sent

@@ -1,6 +1,6 @@
 # Embedding model comparison
 
-Dataset: datasets/v1 (57 skill pairs, 26 responsibility pairs, labeled by a person).
+Dataset: datasets/v1 (57 skill pairs, 26 responsibility pairs, labels fixed in advance).
 Positive = the CV text really covers the job text. The app uses 0.72 for skills and 0.48 for responsibilities.
 
 | model | skills F1 at 0.72 (P/R) | skills best F1 (thr) | skills AUC | resp. F1 at 0.48 (P/R) | resp. best F1 (thr) | resp. AUC | s per 100 pairs | size MB |

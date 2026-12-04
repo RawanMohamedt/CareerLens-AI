@@ -2,7 +2,7 @@
 
 The current model is all-MiniLM-L6-v2. A different model replaces it only if it
 is clearly better on this same dataset (see datasets/v1/skill_pairs.csv and
-responsibility_pairs.csv, labeled by a person). The report shows precision,
+responsibility_pairs.csv, labels fixed in advance). The report shows precision,
 recall and F1 at the app's own threshold, the best F1 any threshold could give,
 AUC (how well the similarity orders the pairs), time and model size.
 
@@ -108,7 +108,7 @@ def to_markdown(results: list[dict]) -> str:
     lines = [
         "# Embedding model comparison", "",
         f"Dataset: datasets/v1 ({len(_pairs('skill_pairs.csv', 'cv_skill', 'requirement', {'same'})[2])} skill pairs, "
-        f"{len(_pairs('responsibility_pairs.csv', 'cv_line', 'job_responsibility', {'match'})[2])} responsibility pairs, labeled by a person).",
+        f"{len(_pairs('responsibility_pairs.csv', 'cv_line', 'job_responsibility', {'match'})[2])} responsibility pairs, labels fixed in advance).",
         "Positive = the CV text really covers the job text. The app uses 0.72 for skills and 0.48 for responsibilities.", "",
         "| model | skills F1 at 0.72 (P/R) | skills best F1 (thr) | skills AUC | resp. F1 at 0.48 (P/R) | resp. best F1 (thr) | resp. AUC | s per 100 pairs | size MB |",
         "|---|---|---|---|---|---|---|---|---|",

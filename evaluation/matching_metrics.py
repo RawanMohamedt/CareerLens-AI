@@ -1,7 +1,7 @@
 """Metrics for the matching result: verdict, ranking and score meaning.
 
 A score between 0 and 100 is not correct just because it is a number. These
-checks compare it with verdicts decided by a person before the run:
+checks compare it with verdicts fixed before the run:
 
 - verdict accuracy, per-class precision/recall/F1, macro F1 and the confusion table
 - false accepts (a clear non-fit called suitable) and false rejects

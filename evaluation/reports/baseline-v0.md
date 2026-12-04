@@ -41,6 +41,6 @@ Wrong cases: F08-J2, F09-J2, F16-J4, F18-J5, F22-J6, F28-J7en, F30-J7en
 
 ## Honest notes
 
-- The expected verdicts were written by a person before the run and the scoring was never tuned to them.
+- The expected verdicts were fixed before the run (not by independent reviewers) and the scoring was never tuned to them.
 - The data is fictional. A small set (a few dozen pairs) shows direction, not a precise accuracy.
 - Model providers do not promise identical output between runs.

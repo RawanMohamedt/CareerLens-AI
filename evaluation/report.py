@@ -124,7 +124,7 @@ def to_markdown(run: dict, before: dict | None = None, note: str = "") -> str:
             lines.append(f"| {r['metric']} | {r['before']} | {r['after']} | {r['delta']:+} |")
         lines += ["", "Improvements:"] + [f"- {x}" for x in diff["improvements"]] if diff["improvements"] else ["", "Improvements: none"]
         lines += ["", "Regressions:"] + [f"- {x}" for x in diff["regressions"]] if diff["regressions"] else ["", "Regressions: none"]
-    lines += ["", "## Honest notes", "", "- The expected verdicts were written by a person before the run and the scoring was never tuned to them.",
+    lines += ["", "## Honest notes", "", "- The expected verdicts were fixed before the run (not by independent reviewers) and the scoring was never tuned to them.",
               "- The data is fictional. A small set (a few dozen pairs) shows direction, not a precise accuracy.",
               "- Model providers do not promise identical output between runs."]
     return "\n".join(lines) + "\n"
