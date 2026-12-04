@@ -14,7 +14,7 @@ from skill_extractor import extract_skills_and_entities
 from cv_section_parser import parse_cv_sections
 from ai_resume_extractor import extract_resume_with_ai
 from extraction_backfill import backfill_from_text
-from security import limit_text, short_ref
+from security import detect_prompt_injection, limit_text, short_ref
 
 logger = logging.getLogger(__name__)
 
@@ -37,6 +37,11 @@ def analyze_cv(file_path: str | Path) -> dict[str, Any]:
     raw_text = limit_text(extract_text(str(path)), int(os.getenv("API_MAX_TEXT_CHARS", "60000")))
     if not raw_text or not raw_text.strip():
         raise ValueError("No text could be extracted from the CV.")
+
+    # Instruction-like text in a CV is only flagged. It is still treated as data.
+    security_flags = detect_prompt_injection(raw_text)
+    if security_flags:
+        logger.warning("Instruction-like text found in file %s: %s", short_ref(path.name), security_flags)
 
     cleaned_text = clean_cv_text_advanced(raw_text)
     if not cleaned_text or not cleaned_text.strip():
@@ -76,6 +81,7 @@ def analyze_cv(file_path: str | Path) -> dict[str, Any]:
         "ai_extracted_info": ai_info,
         "ai_extraction_status": AI_SUCCESS if ai_error is None else AI_FAILED,
         "ai_extraction_error": ai_error,
+        "security_flags": security_flags,
     }
 
 
