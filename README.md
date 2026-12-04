@@ -201,8 +201,19 @@ the job description, so a job with no education line is visibly scored on less.
   `.streamlit/secrets.toml`. Neither is in the repository.
 - Each analysis is written to `outputs/<id>_analysis.json`. That file holds the CV
   text, the contact details and the result, so treat it as personal data. The
-  folder is git-ignored and nothing deletes old files: remove them with
-  `rm -rf outputs` when they are no longer needed.
+  folder is git-ignored. Files older than `OUTPUT_RETENTION_DAYS` (default 7) are
+  deleted when the app starts and after each analysis; set it to `0` to turn the
+  cleanup off. The page tells the user that the CV goes to an outside AI provider
+  and how long the result is kept.
+- Uploads are checked by their real content, not only the extension: a renamed
+  file, a damaged or password protected file, a file over `API_MAX_UPLOAD_MB`
+  (10) and a PDF over 15 pages are refused with a clear message. The text sent
+  to the models is capped (`API_MAX_TEXT_CHARS`, default 60000).
+- Logs never carry CV text. File names are logged as a short hash, and emails,
+  phone numbers and keys are removed from log lines and error traces.
+- The API needs `API_KEY` when `APP_ENV=production` (it refuses requests without
+  one) and limits each key to `API_RATE_LIMIT_PER_MINUTE` calls (default 30). See
+  `docs/api.md`.
 - The HTTP API keeps nothing on disk. Uploaded files are deleted after the request.
 - No CV, and no example taken from a real person, is in this repository.
 
@@ -235,4 +246,4 @@ CareerLens بيقرا السيرة الذاتية (PDF أو DOCX أو TXT) وت�
 `pytest`. للـ API: `uvicorn api:app --port 8000` والتفاصيل في `docs/api.md`.
 
 كل تحليل بيتحفظ في `outputs/` كملف JSON فيه نص السيرة وبيانات التواصل، فالملف ده
-بيانات شخصية ولازم يتمسح لما مايبقاش له لزوم، وهو مش مرفوع على الريبو.
+بيانات شخصية، وهو مش مرفوع على الريبو. الملفات الأقدم من 7 أيام بتتمسح تلقائيًا (`OUTPUT_RETENTION_DAYS`).

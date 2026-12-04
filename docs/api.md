@@ -16,6 +16,10 @@ uvicorn api:app --host 0.0.0.0 --port 8000
 |---|---|---|
 | `GROQ_API_KEY`, `GEMINI_API_KEY` | none | Provider keys. Never put them in code. `/health` shows whether each one is set. |
 | `API_KEY` | not set | When set, `/v1/analyze` requires the header `X-API-Key: <value>`. Set it in any shared environment. |
+| `APP_ENV` | not set | Set to `production` to make `API_KEY` mandatory. Without a key the service then answers 503 `api_key_not_configured` instead of running open. |
+| `API_RATE_LIMIT_PER_MINUTE` | 30 | Calls per minute for each API key (or each client address when there is no key). Returns 429 `rate_limited` above it. `0` turns it off. |
+| `API_MAX_PDF_PAGES` | 15 | Longest accepted PDF. Returns 413 `too_many_pages`. |
+| `API_MAX_TEXT_CHARS` | 60000 | Text sent to the models is cut at this length, so one huge file cannot use up the provider quota. |
 | `API_TIMEOUT_SECONDS` | 120 | Longest time one analysis may take. Returns 504 after that. |
 | `API_MAX_UPLOAD_MB` | 10 | Largest accepted file. Returns 413 above it. |
 | `API_WORKERS` | 2 | Analyses that run at the same time. |
@@ -319,6 +323,11 @@ Every error has the same body: `{"error": {"code": "...", "message": "..."}}`.
 | 400 | `unreadable_file` | No text could be read (scanned image PDF, damaged file) | Ask for another file |
 | 401 | `unauthorized` | `API_KEY` is set and the header is missing or wrong | Fix the header |
 | 413 | `file_too_large` | File above `API_MAX_UPLOAD_MB` | Show the size limit |
+| 413 | `too_many_pages` | PDF above `API_MAX_PDF_PAGES` | Ask for a shorter CV |
+| 422 | `content_mismatch` | The content is not what the extension says (a renamed file) | Ask for the real file |
+| 422 | `corrupt_file` / `encrypted_file` | Damaged file, or a password protected PDF | Ask for another file |
+| 429 | `rate_limited` | Too many calls in a minute | Wait the seconds in the message |
+| 503 | `api_key_not_configured` | `APP_ENV=production` and no `API_KEY` | Set `API_KEY` on the server |
 | 415 | `unsupported_file_type` | Not PDF, DOCX or TXT | Show the allowed types |
 | 422 | `missing_job_description` | No `job_text` and no `job_file` | Ask for the job description |
 | 502 | `provider_failed` | Groq and Gemini both failed (key, quota, network) | Retry later, check `/health` and the keys |
