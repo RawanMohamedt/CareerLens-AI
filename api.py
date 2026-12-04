@@ -5,7 +5,11 @@ Run:   uvicorn api:app --host 0.0.0.0 --port 8000
 Keys:  GROQ_API_KEY and GEMINI_API_KEY (read by the analyzers), optional
        API_KEY (when set, every request to /v1/analyze must send it in the
        X-API-Key header), API_TIMEOUT_SECONDS (default 120) and
-       API_MAX_UPLOAD_MB (default 10).
+       API_MAX_UPLOAD_MB (default 10), API_MAX_PDF_PAGES (default 15),
+       API_MAX_TEXT_CHARS (default 60000) and API_RATE_LIMIT_PER_MINUTE
+       (default 30 per API key, or per client address when there is no key).
+       Set APP_ENV=production to make API_KEY mandatory: without it the
+       service refuses requests instead of running open.
 
 The service only calls the existing modules and keeps nothing on disk.
 """
@@ -21,10 +25,17 @@ from concurrent.futures import ThreadPoolExecutor, TimeoutError as FutureTimeout
 from pathlib import Path
 from typing import Any, Optional
 
-from fastapi import Depends, FastAPI, File, Form, Header, HTTPException, UploadFile
+from fastapi import Depends, FastAPI, File, Form, Header, HTTPException, Request, UploadFile
 from fastapi.responses import JSONResponse
 
+import security
+
 logger = logging.getLogger("careerlens.api")
+# Never write emails, phone numbers or keys to the log, even inside an error.
+security.install_log_redaction(
+    "careerlens", "careerlens.api", "main", "ai_resume_extractor",
+    "job_description_analyzer", "skill_extractor", "career_classifier",
+)
 
 ALLOWED_EXTENSIONS = {".pdf", ".docx", ".txt"}
 STATUS_MEANING = {
@@ -53,6 +64,30 @@ def _max_upload_bytes() -> int:
     return int(float(os.getenv("API_MAX_UPLOAD_MB", "10")) * 1024 * 1024)
 
 
+def _max_pdf_pages() -> int:
+    return int(os.getenv("API_MAX_PDF_PAGES", str(security.DEFAULT_MAX_PDF_PAGES)))
+
+
+def _max_text_chars() -> int:
+    return int(os.getenv("API_MAX_TEXT_CHARS", str(security.DEFAULT_MAX_TEXT_CHARS)))
+
+
+def _is_production() -> bool:
+    return os.getenv("APP_ENV", "").strip().lower() in {"production", "prod"}
+
+
+_limiter: Optional[security.RateLimiter] = None
+
+
+def _rate_limiter() -> security.RateLimiter:
+    """One limiter per process, rebuilt if the configured limit changes."""
+    global _limiter
+    limit = int(os.getenv("API_RATE_LIMIT_PER_MINUTE", "30"))
+    if _limiter is None or _limiter.limit != limit:
+        _limiter = security.RateLimiter(limit, 60.0)
+    return _limiter
+
+
 class ApiError(Exception):
     def __init__(self, status_code: int, code: str, message: str):
         self.status_code, self.code, self.message = status_code, code, message
@@ -75,10 +110,20 @@ async def _http_error_handler(_request, exc: HTTPException):
     )
 
 
-def require_api_key(x_api_key: Optional[str] = Header(default=None)) -> None:
+def require_api_key(request: Request, x_api_key: Optional[str] = Header(default=None)) -> None:
     expected = os.getenv("API_KEY")
+    if not expected and _is_production():
+        # Running open in production is a mistake, so refuse instead of serving.
+        logger.error("APP_ENV=production but API_KEY is not set; refusing requests.")
+        raise ApiError(503, "api_key_not_configured", "The service is not configured. Set API_KEY.")
     if expected and not hmac.compare_digest(x_api_key or "", expected):
         raise HTTPException(status_code=401, detail="Missing or wrong X-API-Key header.")
+
+    # Count calls per key, or per client address when the service has no key.
+    who = f"key:{security.short_ref(x_api_key)}" if expected else f"ip:{request.client.host if request.client else 'unknown'}"
+    wait = _rate_limiter().check(who)
+    if wait:
+        raise ApiError(429, "rate_limited", f"Too many requests. Try again in {int(wait)} seconds.")
 
 
 # =====================================================
@@ -280,18 +325,19 @@ async def analyze(
         raise ApiError(415, "unsupported_file_type", "cv_file must be a PDF, DOCX or TXT file.")
     limit = _max_upload_bytes()
     cv_bytes = await _read_upload(cv_file, limit, "cv_file")
-    if not cv_bytes:
-        raise ApiError(400, "empty_file", "cv_file is empty.")
+    _validate(cv_bytes, cv_name, limit, "cv_file")
 
     job_source = (job_text or "").strip()
     if job_file is not None and job_file.filename:
         if Path(job_file.filename).suffix.lower() not in ALLOWED_EXTENSIONS:
             raise ApiError(415, "unsupported_file_type", "job_file must be a PDF, DOCX or TXT file.")
         job_bytes = await _read_upload(job_file, limit, "job_file")
+        _validate(job_bytes, job_file.filename, limit, "job_file")
         try:
             job_source = await _run(_file_text, job_bytes, job_file.filename)
         except Exception:
             raise ApiError(400, "unreadable_file", "job_file could not be read.")
+    job_source = security.limit_text(job_source, _max_text_chars())
     if not job_source:
         raise ApiError(422, "missing_job_description", "Send job_text or job_file with the job description.")
 
@@ -304,8 +350,9 @@ async def analyze(
     except ValueError as error:
         raise ApiError(400, "unreadable_file", str(error))
     except RuntimeError as error:
+        # The provider's own message can carry account details, so it stays in the log.
         logger.exception("provider failure | request=%s", request_id)
-        raise ApiError(502, "provider_failed", str(error))
+        raise ApiError(502, "provider_failed", "The analysis providers could not finish the request. Try again later.")
     except Exception:
         logger.exception("analysis failed | request=%s", request_id)
         raise ApiError(500, "internal_error", "Unexpected error. See the service log with the request_id.")
@@ -313,6 +360,23 @@ async def analyze(
     seconds = time.monotonic() - started
     logger.info("analyzed | request=%s | seconds=%.1f", request_id, seconds)
     return build_response(raw, seconds, request_id)
+
+
+_UPLOAD_STATUS = {
+    "unsupported_file_type": 415,
+    "file_too_large": 413,
+    "empty_file": 400,
+    "too_many_pages": 413,
+}
+
+
+def _validate(data: bytes, filename: str, limit: int, field: str) -> None:
+    """Check an upload by content and turn a rejection into an API error."""
+    try:
+        security.validate_upload(data, filename, max_bytes=limit, max_pdf_pages=_max_pdf_pages())
+    except security.UploadRejected as rejected:
+        status = _UPLOAD_STATUS.get(rejected.code, 422)
+        raise ApiError(status, rejected.code, f"{field}: {rejected.message}")
 
 
 async def _run(func, *args):
