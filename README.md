@@ -1,36 +1,238 @@
-CareerLens-AI (Updated & Fixed Edition)
-نظام متكامل لتحليل السير الذاتية (PDF, DOCX, TXT) ومطابقتها مع توصيف الوظائف (Job Descriptions) وتقديم توصيات تعليمية مخصصة لكل التخصصات (UI/UX Design, Backend, Frontend, Mobile, Data/AI, DevOps, ERP/Odoo).
-أهم التحديثات والإصلاحات المدمجة
-استخراج الروابط المدمجة في الـ PDF (/Annots): استخراج روابط Behance وLinkedIn والمشاريع المدمجة خلف النصوص في ملفات PDF.
-إصلاح استخراج أرقام الهواتف المصرية والدولية: التقاط صيغ 01012345678 و+201112768894 وكافة الصيغ الدولية، ودعم النقطة . في معرفات LinkedIn، وإضافة حقل portfolio.
-توسيع قاموس المهارات (skill_extractor.py): دعم مهارات وأدوات UI/UX Design (Figma, Auto Layout, Wireframing, Prototyping, User Research, Design Systems, WCAG, Arabic RTL) بالإضافة لتخصصات البرمجة والبيانات.
-تطوير محرك المطابقة (matching_engine.py): تقييم المهارات الفرعية للمتطلبات المركبة، وتنبيه فرق الأقدمية (Seniority Gap)، والتمييز بين الخبرة العملية والمشاريع الطلابية.
-تحديث المستشار التعليمي (learning_advisor.py): دعم مصادر التعلم الرسمية للتصميم والبرمجة (Figma Help, Material Design 3, NN/g, W3C, Python, FastAPI, Docker, Odoo).
-طريقة التشغيل
+# CareerLens
 
-1. ثبّتي المكتبات:
-   pip install -r requirements.txt
-   (اختياري: لنسخة torch أخف على CPU، شغّلي pip install -r requirements-cpu.txt الأول)
-2. انسخي .env.example إلى .env وحطي GEMINI_API_KEY و GROQ_API_KEY.
-3. اعملي ملف .streamlit/secrets.toml فيه: APP_PASSWORD = "كلمة-السر"
-4. شغّلي التطبيق:
-   streamlit run app.py
+CareerLens reads a CV and a job description, scores how well the candidate fits
+the job, explains every required skill that was matched or missed, and points to
+official documentation for each gap. It runs as an Arabic web app (Streamlit) and
+as an HTTP API (FastAPI) that a backend can call.
 
-تشغيل الاختبارات:
-   pip install pytest
-   pytest
+The interface is in Arabic. The code, the tests and this file are in English,
+with an Arabic summary at the end.
 
-كيف يُحسب السكور (How the score is computed)
+## What it does
 
-السكور النهائي من 100 مجموع أربعة محاور بالأوزان دي (معرّفة في WEIGHTS داخل matching_engine.py):
+1. **Reads the CV.** PDF (including hyperlinks embedded in the file), DOCX
+   (paragraphs and tables) and TXT. The text is cleaned, split into sections, and
+   searched for contact details (email, phone, LinkedIn, GitHub, portfolio).
+2. **Extracts the CV as structured data.** A language model returns name, summary,
+   education, experience, projects, skills, soft skills, languages and
+   certificates as JSON. The answer is validated against a schema, sent back once
+   with the validation error if it is wrong, and retried on the second provider if
+   the first fails. A text check afterwards adds skills and certificates the model
+   missed, and lists what it added.
+3. **Reads the job description.** The requirement, responsibility, nice-to-have,
+   years and education lists are read from the lines under the matching headings,
+   so the same text always gives the same lists. The model supplies the job title,
+   field and seniority, and fills the lists only when the text has no headings.
+4. **Scores the fit.** Four weighted axes with a reason for every required skill,
+   a seniority gap warning, and an explanation of what the score is based on
+   (see below).
+5. **Suggests what to learn next.** One official documentation link per missing
+   skill, with a short Arabic note on why it matters.
+6. **Asks the candidate to confirm the specialty**, and keeps the confirmed value
+   with the analysis.
 
-| المحور | الوزن | بيقيس إيه |
-|---|---|---|
-| المهارات (skills) | 45% | المهارات المطلوبة اللي موجودة في الـ CV، ومعاها بونص لحد 10 نقاط للمهارات المفضلة |
-| المسؤوليات (responsibilities) | 25% | تشابه كل نقطة في خبرات ومشاريع الـ CV مع مسؤوليات الوظيفة |
-| الخبرة (experience) | 20% | سنين خبرة المرشح (من تواريخ الوظائف) مقابل المطلوب في الوظيفة |
-| التعليم (education) | 10% | مستوى الدرجة (60%) وتطابق التخصص (40%) |
+## Install
 
-درجة الخبرة والتعليم بتتحسب بنسبة من وزنها حسب ملاءمة السيرة للوظيفة (متوسط درجة المهارات والمسؤوليات): لو الملاءمة 50% أو أكتر بيتحسبوا كامل، ولو أقل بيتضربوا في (الملاءمة ÷ 50)². عشان كده النسبة النهائية ممكن تكون أقل من مجموع الدرجات الأربع بأوزانها، والواجهة والـ API بيوضحوا المعامل ده (`relevance.gate`).
+Python 3.10 or newer.
 
-لو الوظيفة تطلب 3 سنين خبرة أو أكتر والمرشح عنده أقل من نصفها، بيظهر تحذير فجوة أقدمية (seniority_warning) والحالة بتبقى "Not Accepted". حقل evaluation_coverage بيوضح نسبة الأوزان اللي اتحسبت من متطلبات موجودة فعلاً في توصيف الوظيفة.
+```bash
+pip install -r requirements.txt
+```
+
+On a machine without a GPU, install the smaller CPU build of PyTorch first:
+
+```bash
+pip install -r requirements-cpu.txt
+pip install -r requirements.txt
+```
+
+The first analysis downloads the sentence-embedding model
+(`sentence-transformers/all-MiniLM-L6-v2`, about 90 MB). Run one analysis before
+a demo so the download is not part of it.
+
+## Configure
+
+Provider keys go in environment variables, never in the code:
+
+```bash
+cp .env.example .env        # then fill GEMINI_API_KEY and GROQ_API_KEY
+```
+
+The web app asks for a password before it shows anything. It reads that password
+from Streamlit secrets, not from `.env`:
+
+```bash
+cp .streamlit/secrets.toml.example .streamlit/secrets.toml   # then set APP_PASSWORD
+```
+
+## Run the web app
+
+```bash
+streamlit run app.py
+```
+
+## Run the tests
+
+```bash
+pip install -r requirements-api.txt   # includes the API extras the tests import
+pytest
+```
+
+The tests do not call a provider and do not download the embedding model, so they
+run offline in about two seconds. They cover the scoring contract, the job
+description contract, skill matching, the degree levels, the rate-limit waits and
+every API error path.
+
+## Run the HTTP API
+
+```bash
+pip install -r requirements-api.txt
+export GROQ_API_KEY=...  GEMINI_API_KEY=...
+export API_KEY=choose-a-secret        # optional: require X-API-Key on /v1/analyze
+uvicorn api:app --host 0.0.0.0 --port 8000
+```
+
+`GET /health` reports whether the provider keys are set. `POST /v1/analyze` takes
+`cv_file` plus `job_text` or `job_file` and returns the score, the four sub-scores,
+each required skill with a reason, the learning resources and the extracted
+candidate data.
+
+`docs/api.md` has the full request, a real response, the error table and notes for
+a backend and a frontend, in English and Arabic.
+
+## How the score is computed
+
+The overall score is out of 100 and adds four axes (`WEIGHTS` in
+`matching_engine.py`):
+
+| Axis | Weight | What it measures |
+| --- | --- | --- |
+| Skills | 45 | Required skills found in the CV, plus up to 10 bonus points for the nice-to-haves |
+| Responsibilities | 25 | How close each job responsibility is to the closest line of the CV's experience or projects |
+| Experience | 20 | Years of experience taken from the job dates, compared with the years the job asks for |
+| Education | 10 | Degree level (60%) and how close the field is (40%) |
+
+**Skills.** Each requirement is matched by name, alias, an implied tool
+(PostgreSQL covers SQL), containment, an alternative in the requirement
+("FastAPI or Django"), a compound requirement ("Figma: auto layout, variants"),
+a portfolio link for a portfolio requirement, or sentence similarity. A
+requirement that is only partly there counts as a half and is listed as "needs a
+human look". The axis score is `(matched + 0.5 x review) / required x 100`, plus
+`matched nice-to-haves / nice-to-haves x 10`.
+
+**Responsibilities.** Every bullet of the CV's experience and projects is compared
+with every responsibility, and each responsibility keeps its best match. The axis
+score is the average of those best matches. When the job asks for three years or
+more and the CV has projects but no jobs, the axis is multiplied by 0.65.
+
+**Experience.** `min(candidate years / required years, 1) x 100`. Overlapping jobs
+are merged so parallel work is not counted twice. No minimum in the job means 100.
+
+**Education.** Degree level is 100 when the CV meets the level the job asks for, 75
+when it is one level below, 50 otherwise. That part is 60% of the axis; the other
+40% is how close the field is. Degrees written as `B.Sc.`, `B.S.`, `MBA`, `Ph.D.`
+or in Arabic are read.
+
+**The relevance rule.** Experience and education are the two axes that a CV from
+another field can collect without matching anything, so they count in proportion
+to how relevant the CV is. Relevance is the weighted average of the skills and
+responsibilities scores, over the axes the job actually gave requirements for. At
+50 or above, both axes count fully. Below 50 they are multiplied by
+`(relevance / 50)²`. Weights, thresholds and statuses do not change.
+
+That is why the overall score can be lower than the four sub-scores added with
+their weights, and the app and the API both show the multiplier
+(`score.relevance.gate`).
+
+A worked example, with made-up numbers:
+
+| Axis | Score | Weight |
+| --- | --- | --- |
+| Skills | 80 | 45 |
+| Responsibilities | 50 | 25 |
+| Experience | 100 | 20 |
+| Education | 100 | 10 |
+
+Relevance is `(80 x 45 + 50 x 25) / 70 = 69.3`, so the multiplier is 1 and the
+total is `(80 x 45 + 50 x 25 + 100 x 20 + 100 x 10) / 100 = 78.5`.
+
+If the same CV scores 20 on skills and 20 on responsibilities, relevance is 20,
+the multiplier is `(20 / 50)² = 0.16`, and the total becomes
+`(20 x 45 + 20 x 25 + (100 x 20 + 100 x 10) x 0.16) / 100 = 18.8`.
+
+**Status.** A seniority gap (the job asks for three years or more and the CV has
+less than half of it) blocks acceptance whatever the score.
+
+| Overall score | Status |
+| --- | --- |
+| 85 and above | Accepted for Interview |
+| 60 to 84.99 | Potentially Suitable |
+| 40 to 59.99 | Needs Review |
+| Below 40 | Rejected |
+| Any score, with a seniority gap | Not Accepted (Seniority / Skill Gap) |
+
+`evaluation_coverage` reports the share of the weights that had requirements in
+the job description, so a job with no education line is visibly scored on less.
+
+## Project layout
+
+| File | What it holds |
+| --- | --- |
+| `app.py` | Streamlit page, password gate, the pipeline and the results screen |
+| `ui.py` | HTML and CSS for the results, all values escaped |
+| `main.py` | `analyze_cv`: extraction, cleaning, sections, contacts, model extraction, backfill |
+| `cv_extractor.py` | PDF, DOCX and TXT text extraction |
+| `cv_cleaner.py`, `cv_section_parser.py`, `contact_extractor.py` | Text cleaning, section splitting, contact details |
+| `skill_extractor.py` | Skill dictionary and spaCy phrase matching |
+| `ai_resume_extractor.py` | Schema, prompt, provider calls, validation, repair, retries |
+| `extraction_backfill.py` | Adds what the model missed, and records what it added |
+| `job_description_analyzer.py`, `jd_structure.py` | Job description analysis and the lists read from the text |
+| `matching_engine.py` | Scoring, skill explanations, degree levels, relevance |
+| `learning_advisor.py` | Learning resources, restricted to a list of official domains |
+| `parallel.py` | Runs the CV and the job analysis at the same time |
+| `api.py` | FastAPI service |
+| `career_classifier.py` | Optional specialty classifier, used by `scripts/check_career_classifier.py` |
+| `tests/` | pytest suite and fixtures |
+| `scripts/` | Manual checks that call a real provider |
+
+## Data and privacy
+
+- Provider keys and the app password are read from the environment and from
+  `.streamlit/secrets.toml`. Neither is in the repository.
+- Each analysis is written to `outputs/<id>_analysis.json`. That file holds the CV
+  text, the contact details and the result, so treat it as personal data. The
+  folder is git-ignored and nothing deletes old files: remove them with
+  `rm -rf outputs` when they are no longer needed.
+- The HTTP API keeps nothing on disk. Uploaded files are deleted after the request.
+- No CV, and no example taken from a real person, is in this repository.
+
+## Limits worth knowing
+
+- One analysis makes two provider calls and takes about 10 to 60 seconds. Free
+  provider tiers are rate limited per minute and per day, and the app waits for a
+  short reset before retrying.
+- Providers do not promise identical output even at temperature 0, so the same CV
+  and job can move by a few points between runs.
+- If the embedding model cannot be downloaded, matching falls back to word overlap
+  and the scores are not comparable with the normal ones.
+- The web app is protected by one shared password and keeps state in the browser
+  session. It is built for a demo, not for many users at once.
+
+## بالعربي
+
+CareerLens بيقرا السيرة الذاتية (PDF أو DOCX أو TXT) وتوصيف الوظيفة، ويطلع نسبة
+تقارب من 100 على أربع محاور: المهارات 45%، المسؤوليات 25%، سنوات الخبرة 20%،
+والتعليم 10%. كل مهارة مطلوبة بيظهر سبب مطابقتها أو نقصها، وفيه تحذير لو الوظيفة
+بتطلب خبرة أكبر من اللي في السيرة، ومصدر رسمي واحد لكل مهارة ناقصة.
+
+درجة الخبرة والتعليم بتتحسب بنسبة من وزنها حسب ملاءمة السيرة للوظيفة: لو الملاءمة
+50% أو أكتر بيتحسبوا كامل، ولو أقل بيتضربوا في (الملاءمة ÷ 50)². عشان كده النسبة
+النهائية ممكن تكون أقل من مجموع الدرجات الأربع بأوزانها.
+
+للتشغيل: `pip install -r requirements.txt`، وبعدها حطي المفاتيح في `.env` وكلمة
+السر في `.streamlit/secrets.toml` (فيه ملف مثال لكل واحد فيهم)، وبعدها
+`streamlit run app.py`. للاختبارات: `pip install -r requirements-api.txt` وبعدها
+`pytest`. للـ API: `uvicorn api:app --port 8000` والتفاصيل في `docs/api.md`.
+
+كل تحليل بيتحفظ في `outputs/` كملف JSON فيه نص السيرة وبيانات التواصل، فالملف ده
+بيانات شخصية ولازم يتمسح لما مايبقاش له لزوم، وهو مش مرفوع على الريبو.
