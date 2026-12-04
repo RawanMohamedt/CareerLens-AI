@@ -149,6 +149,27 @@ def test_cv_experience_bullets_are_used_for_responsibilities(cv, jd):
     assert with_exp > without_exp
 
 
+def test_uncovered_responsibility_carries_its_similarity():
+    result = engine.evaluate_responsibilities_match(
+        ["Built data dashboards with Python and SQL"],
+        [],
+        ["Design responsive layouts for web and mobile in Figma"],
+    )
+    assert result["matched_responsibilities"] == []
+    (item,) = result["missing_responsibilities"]
+    assert item["responsibility"] == "Design responsive layouts for web and mobile in Figma"
+    assert item["similarity"] is not None
+    assert item["similarity"] < engine.RESPONSIBILITY_THRESHOLD
+
+
+def test_covered_responsibility_keeps_its_similarity():
+    text = "Design responsive layouts for web and mobile"
+    result = engine.evaluate_responsibilities_match([text], [], [text])
+    (item,) = result["matched_responsibilities"]
+    assert item["similarity"] >= engine.RESPONSIBILITY_THRESHOLD
+    assert result["missing_responsibilities"] == []
+
+
 def test_overall_score_uses_weights(cv, jd):
     result = match_cv_to_job(cv, jd)
     s = result["sub_scores"]
