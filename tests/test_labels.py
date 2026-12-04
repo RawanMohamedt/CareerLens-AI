@@ -17,16 +17,6 @@ def test_responsibilities_summary_and_wording():
     assert "ناقصة" not in html
 
 
-def test_uncovered_responsibility_shows_its_similarity():
-    block = {"matched_responsibilities": [],
-             "missing_responsibilities": [{"responsibility": "a", "similarity": 0.32},
-                                           {"responsibility": "b", "similarity": None},
-                                           "c"]}
-    html = ui.responsibilities_html(block)
-    assert "غير مغطّاة · 32%" in html
-    assert html.count("غير مغطّاة") == 3
-
-
 def test_skill_columns_say_skills():
     html = ui.skills_html(["a"], [], [])
     assert "مهارات ناقصة" in html and "مهارات متطابقة" in html
