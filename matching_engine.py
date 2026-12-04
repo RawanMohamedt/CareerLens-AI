@@ -446,8 +446,9 @@ def best_semantic_match(candidate_items, target_items):
 # Spelling variants mapped to one canonical form, applied to CV skills,
 # required skills and CV text alike. Each pair is (regex on normalized text, replacement).
 SKILL_ALIASES = [
-    (r"\bjs\b", "javascript"),
-    (r"\bts\b", "typescript"),
+    # A standalone "JS" or "TS" only: "Node.js" and "Vue.js" must keep their ".js".
+    (r"(?<![a-z0-9.])js\b", "javascript"),
+    (r"(?<![a-z0-9.])ts\b", "typescript"),
     (r"\bpostgres\b", "postgresql"),
     (r"\bk8s\b", "kubernetes"),
     (r"\brestful\b", "rest"),
@@ -1034,6 +1035,55 @@ def relevance_gate(skills_score, responsibilities_score, has_skills=True, has_re
     return round(relevance, 2), round(gate, 4)
 
 
+def explain_score(sub_scores, gate, overall_score, relevance, seniority_warning=None, covered=None):
+    """
+    Show how the overall score is built, without changing it.
+
+    Each axis gives points = score * weight / total weight, and experience and
+    education are multiplied by the relevance gate first. The points add up to
+    the overall score (up to rounding), so a reader can follow the arithmetic.
+    Also lists the plain reasons why the score is not higher.
+    """
+    total_weight = sum(WEIGHTS.values())
+    axes = {}
+    for axis, weight in WEIGHTS.items():
+        multiplier = gate if axis in ("experience", "education") else 1.0
+        points = sub_scores[axis] * weight * multiplier / total_weight
+        axes[axis] = {
+            "score": sub_scores[axis],
+            "weight_percent": weight,
+            "gate_multiplier": round(multiplier, 4),
+            "points": round(points, 2),
+            "max_points": round(weight / total_weight * 100, 2),
+        }
+    reasons = []
+    if relevance < RELEVANCE_FULL_CREDIT:
+        reasons.append(
+            f"Relevance is {relevance}, below {RELEVANCE_FULL_CREDIT:g}, so experience and education "
+            f"count at {gate * 100:.0f}% of their weight."
+        )
+    for axis, info in axes.items():
+        lost = info["max_points"] - info["points"]
+        if lost >= 5:
+            reasons.append(f"{axis.capitalize()} gave {info['points']} of {info['max_points']} points.")
+    if seniority_warning:
+        reasons.append(seniority_warning)
+    if covered is not None:
+        uncovered = [a for a, ok in covered.items() if not ok]
+        if uncovered:
+            reasons.append(
+                "The job gave no requirements for: " + ", ".join(uncovered) + " (these score a free 100)."
+            )
+    return {
+        "axes": axes,
+        "points_total": round(sum(a["points"] for a in axes.values()), 2),
+        "overall_score": overall_score,
+        "relevance": relevance,
+        "gate": gate,
+        "reasons_score_is_not_higher": reasons,
+    }
+
+
 def match_cv_to_job(cv_data, job_requirements):
     job_requirements = normalize_job_requirements(job_requirements)
     ai_info = cv_data.get("ai_extracted_info") or {}
@@ -1132,6 +1182,9 @@ def match_cv_to_job(cv_data, job_requirements):
         "seniority_warning": seniority_warning,
         "sub_scores": sub_scores,
         "relevance": {"score": relevance, "gate": gate},
+        "score_explanation": explain_score(
+            sub_scores, gate, overall_score, relevance, seniority_warning, covered
+        ),
         "breakdown": {
             "skills": skills_res,
             "responsibilities": resp_res,

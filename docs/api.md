@@ -61,6 +61,7 @@ curl -X POST http://localhost:8000/v1/analyze \
 | `score.meaning.ar` / `.en` | Text to show the user for that status. |
 | `score.fit_level`, `score.summary`, `score.evaluation_coverage`, `score.seniority_warning` | Extra context. Coverage is the share of the weights backed by requirements the job actually gave. |
 | `score.relevance.score` / `score.relevance.gate` | How close the CV is to the job (the weighted average of the skills and responsibilities scores) and the multiplier it puts on experience and education. `gate` is `1` at relevance 50 or above; below that it is `(relevance / 50)²`. When `gate` is below 1 the overall score is **lower** than the four sub-scores added with their weights, by design. |
+| `score.explanation` | How the overall score is built: per axis `score`, `weight_percent`, `gate_multiplier`, `points` and `max_points`, then `points_total` (equals `score.overall` up to rounding) and `reasons_score_is_not_higher`, a short list of plain reasons. It only explains the score, it does not change it. |
 | `sub_scores.{skills,responsibilities,experience,education}` | `score` (0 to 100), `weight_percent` (45, 25, 20, 10) and a one-line `details`. |
 | `skills.matched / review / missing` | One item per required skill: `requirement`, `matched_with`, `method`, `reason`, and for compound requirements `parts.found` / `parts.missing`. `review` means partly found, needs a human look. |
 | `skills.optional_matched / optional_missing` | Nice-to-have skills. |
