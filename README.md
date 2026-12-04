@@ -78,8 +78,7 @@ pip install -r requirements-api.txt   # includes the API extras the tests import
 pytest
 ```
 
-The tests do not call a provider and do not download the embedding model, so they
-run offline in about two seconds. They cover the scoring contract, the job
+The tests do not call a provider and run offline in about ten seconds. They cover the scoring contract, the job
 description contract, skill matching, the degree levels, the rate-limit waits and
 every API error path.
 
@@ -239,6 +238,31 @@ Embedding models (`evaluation/reports/embedding_comparison.md`): no tested model
   `docs/api.md`.
 - The HTTP API keeps nothing on disk. Uploaded files are deleted after the request.
 - No CV, and no example taken from a real person, is in this repository.
+
+## Architecture
+
+The full diagram, the model table and the deployment review are in
+`docs/architecture.md`. In short:
+
+```
+CV + job text -> document extraction -> cleaning -> CV extraction (LLM)
+                                     -> job analysis (headings + LLM)
+-> skill / responsibility matching -> experience / education matching
+-> final score -> skill gap priorities -> learning roadmap -> results
+```
+
+Models: Groq `openai/gpt-oss-20b` with Gemini `gemini-flash-latest` as fallback
+for extraction, and a local `all-MiniLM-L6-v2` for similarity. Scoring, gap
+priorities and the roadmap use no LLM.
+
+## Deployment
+
+- Web app: `streamlit run app.py` (set `APP_PASSWORD` in Streamlit secrets).
+- API: `APP_ENV=production API_KEY=... uvicorn api:app --host 0.0.0.0 --port 8000`.
+- `GET /health` checks the process and that provider keys are set. It does not
+  call a provider.
+- Run one analysis before a demo so the embedding model is downloaded.
+- Review of each area: `docs/architecture.md`.
 
 ## Limits worth knowing
 
