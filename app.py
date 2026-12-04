@@ -11,12 +11,15 @@ from pathlib import Path
 
 import streamlit as st
 
+import security
 import ui
 
 # Every analysis is kept here as JSON: the CV text, the contact details and the
-# result. The folder is git-ignored and nothing deletes old files, so clear it
-# when the data is no longer needed (see the README).
+# result. The folder is git-ignored. Files older than OUTPUT_RETENTION_DAYS are
+# deleted when the app starts and after each analysis (0 turns this off).
 OUTPUT_DIR = Path("outputs")
+OUTPUT_RETENTION_DAYS = float(os.getenv("OUTPUT_RETENTION_DAYS", "7"))
+MAX_UPLOAD_BYTES = int(float(os.getenv("API_MAX_UPLOAD_MB", "10")) * 1024 * 1024)
 LOG_FILE = Path("careerlens.log")
 UPLOAD_TYPES = ["pdf", "docx", "txt"]
 # Longest a single analysis may take before the page shows a retry message.
@@ -62,6 +65,7 @@ def start_warm_up() -> bool:
 
 
 start_warm_up()
+security.purge_old_files(OUTPUT_DIR, OUTPUT_RETENTION_DAYS)
 
 
 # =====================================================
@@ -84,6 +88,9 @@ def get_logger() -> logging.Logger:
         logger.addHandler(handler)
         logger.propagate = False
 
+    # Emails, phone numbers and keys are removed from every log line.
+    security.install_log_redaction("careerlens", "main", "ai_resume_extractor", "job_description_analyzer",
+                                   "skill_extractor", "career_classifier")
     return logger
 
 
@@ -165,6 +172,24 @@ def save_upload_to_temp(uploaded) -> Path:
         return Path(tmp.name)
 
 
+def check_upload(uploaded) -> None:
+    """Reject a file that is not what its name says, is damaged, too big or too long."""
+    security.validate_upload(
+        bytes(uploaded.getbuffer()), uploaded.name, max_bytes=MAX_UPLOAD_BYTES
+    )
+
+
+UPLOAD_ERRORS_AR = {
+    "unsupported_file_type": "نوع الملف مش مدعوم. ارفعي PDF أو DOCX أو TXT.",
+    "empty_file": "الملف فاضي.",
+    "file_too_large": "الملف كبير. الحد الأقصى 10 ميجا.",
+    "too_many_pages": "الملف فيه صفحات كتير. الحد الأقصى 15 صفحة.",
+    "content_mismatch": "محتوى الملف مش بيطابق امتداده. تأكدي إنه ملف حقيقي.",
+    "corrupt_file": "الملف تالف ومقدرناش نفتحه.",
+    "encrypted_file": "الملف عليه كلمة سر. ارفعي نسخة من غير كلمة سر.",
+}
+
+
 def read_upload_text(uploaded) -> str:
     tmp_path = save_upload_to_temp(uploaded)
 
@@ -212,7 +237,14 @@ def run_pipeline(cv_file, job_file, job_text: str, progress=None) -> dict:
         if progress is not None:
             progress(message)
 
-    job_source = (
+    for uploaded in (cv_file, job_file):
+        if uploaded is not None:
+            try:
+                check_upload(uploaded)
+            except security.UploadRejected as rejected:
+                raise ValueError(UPLOAD_ERRORS_AR.get(rejected.code, rejected.message))
+
+    job_source = security.limit_text(
         read_upload_text(job_file)
         if job_file
         else job_text.strip()
@@ -232,10 +264,11 @@ def run_pipeline(cv_file, job_file, job_text: str, progress=None) -> dict:
         )
 
     saved_path = save_submission(cv_result, cv_file.name)
+    security.purge_old_files(OUTPUT_DIR, OUTPUT_RETENTION_DAYS)
 
     log.info(
         "CV analyzed | file=%s | status=%s | saved=%s",
-        cv_file.name,
+        security.short_ref(cv_file.name),
         cv_result.get("ai_extraction_status"),
         saved_path.name,
     )
@@ -252,7 +285,7 @@ def run_pipeline(cv_file, job_file, job_text: str, progress=None) -> dict:
 
     log.info(
         "Matching done | cv=%s | score=%s | coverage=%s | status=%s",
-        cv_file.name,
+        security.short_ref(cv_file.name),
         match.get("matching_score"),
         match.get("evaluation_coverage"),
         match.get("status"),
@@ -299,7 +332,7 @@ def handle_submit(cv_file, job_file, job_text: str) -> None:
         except Exception as error:
             log.exception(
                 "Pipeline failed | cv=%s",
-                cv_file.name
+                security.short_ref(cv_file.name)
             )
 
             if isinstance(error, AnalysisTimeout):
@@ -706,6 +739,11 @@ with col_job:
         )
 
         st.caption("لو رفعتي ملف للوظيفة، هيتاخد بدل النص.")
+
+st.caption(
+    f"الخصوصية: السيرة بتتبعت لخدمة ذكاء اصطناعي خارجية للتحليل، ونتيجة التحليل بتتحفظ على السيرفر "
+    f"وبتتمسح تلقائيًا بعد {OUTPUT_RETENTION_DAYS:g} أيام."
+)
 
 if st.button("حلل وقارن", type="primary", use_container_width=True):
     handle_submit(
