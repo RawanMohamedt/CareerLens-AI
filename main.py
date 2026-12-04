@@ -13,6 +13,7 @@ from contact_extractor import extract_contact_info
 from skill_extractor import extract_skills_and_entities
 from cv_section_parser import parse_cv_sections
 from ai_resume_extractor import extract_resume_with_ai
+from extraction_backfill import backfill_from_text
 
 logger = logging.getLogger(__name__)
 
@@ -56,6 +57,7 @@ def analyze_cv(file_path: str | Path) -> dict[str, Any]:
         ai_info = extract_resume_with_ai(cleaned_text)
         if ai_info is None:
             raise RuntimeError("AI extraction returned no result.")
+        ai_info = backfill_from_text(ai_info, nlp_info["skills"], cleaned_text, sections)
     except Exception as error:
         ai_error = str(error) or type(error).__name__
         logger.warning("AI extraction failed for %s: %s", path.name, ai_error)
