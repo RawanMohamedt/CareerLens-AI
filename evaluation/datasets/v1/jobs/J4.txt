@@ -1,0 +1,22 @@
+Junior Data Scientist
+Source: https://jobs.seedtag.com/jobs/8550768-junior-data-scientist
+Summary of the posting, paraphrased. An advertising technology company hires a junior data scientist for its insights team.
+
+Responsibilities:
+- Build and maintain data pipelines for campaign and audience analysis
+- Develop analytical models for audience profiling and content analysis
+- Turn analyses into data products using dbt and Airflow
+- Prototype LLM-based workflows using embeddings, classification and clustering
+- Design experiments to check that automated insights are accurate
+- Present findings with clear charts and recommendations
+
+Requirements:
+- Python
+- SQL
+- Machine learning
+- Data pipelines (Airflow or dbt)
+- Data visualisation
+- Communication of findings
+
+Experience: 0-2 years
+Education: Bachelor's degree in a quantitative field

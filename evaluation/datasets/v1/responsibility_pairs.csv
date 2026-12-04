@@ -1,0 +1,27 @@
+cv_line,job_responsibility,label
+Built REST APIs with Python and FastAPI,Design and build backend REST APIs,match
+Deployed services on AWS with Docker,Own services from design to production and keep them reliable,match
+Mentored junior engineers and led a team of 5,Mentor other engineers and raise code quality,match
+Ran user interviews and usability tests and wrote up findings,Conduct user research and usability testing,match
+"Designed wireframes, prototypes and high-fidelity screens in Figma",Create wireframes and prototypes for web and mobile products,match
+Built churn models with scikit-learn and XGBoost,Build and evaluate machine learning models,match
+Wrote SQL reports and Python notebooks,Analyze data with SQL and Python,match
+Managed a 100k monthly ad budget on Google and Meta,Plan and run paid advertising campaigns,match
+Built a RAG chatbot with FAISS and a large language model,Build retrieval pipelines with vector databases,match
+Wrote unit tests with pytest,Write automated tests for backend services,match
+Presented results to management with dashboards,Present findings to stakeholders,match
+Ran email campaigns and social media,Run email and social media campaigns,match
+Built and maintained a design system with components and guidelines,Maintain and extend the design system,match
+Moved the monolith to services on Docker,"Design distributed, event-driven systems",no
+Wrote SQL reports and Python notebooks,Manage Kubernetes clusters in production,no
+Managed a 100k monthly ad budget on Google and Meta,Build machine learning models,no
+Designed mobile screens in Figma,Build backend REST APIs,no
+Led a team of 4 marketers,Write unit tests for backend services,no
+Built churn models with scikit-learn and XGBoost,Design wireframes and prototypes,no
+Handled customer calls and invoices,Build retrieval pipelines with vector databases,no
+Worked in a team to deliver projects,Build machine learning models,no
+Responsible for development and maintenance of systems,Design database schemas,no
+Prepared monthly financial statements,Create evaluation pipelines for language models,no
+Fixed bugs in a Flask application,Lead large multi-engineer backend projects,no
+Wrote small REST endpoints,Own services from design to production and keep them reliable,no
+Made clickable prototypes,Run user interviews and write research reports,no

@@ -1,0 +1,26 @@
+Candidate F05
+Senior Data Scientist
+Email: candidate@example.com
+
+SUMMARY
+Data scientist with 6 years building forecasting and churn models.
+
+EDUCATION
+M.Sc. in Statistics, Fictional State University, 2018
+
+EXPERIENCE
+Senior Data Scientist - Sunrise Analytics (fictional) (Jan 2020 - Present)
+- Built churn models with scikit-learn and XGBoost
+- Presented results to management with dashboards
+
+Data Analyst - Sunrise Analytics (fictional) (Sep 2018 - Dec 2019)
+- Wrote SQL reports and Python notebooks
+
+SKILLS
+- Python
+- SQL
+- scikit-learn
+- XGBoost
+- Pandas
+- Tableau
+- Statistics

@@ -1,0 +1,33 @@
+cv_id,job_id,expected,field,level,language,note
+F01,J1,suitable,backend,senior,en,"Senior Python backend, full match"
+F02,J1,partial,backend,mid,en,"Mid-level Django developer, 3 years, missing distributed systems and cloud"
+F03,J1,not_suitable,backend,junior,en,Junior with 6 months internship against a senior role
+F04,J1,partial,backend,senior,en,"Senior Java backend, adjacent stack, no Python"
+F05,J1,not_suitable,data,senior,en,"Senior data scientist, adjacent field, no service work"
+F06,J1,not_suitable,marketing,senior,en,Marketing manager against a backend role
+F07,J2,suitable,uiux,mid,en,"UI/UX designer, 4 years, full match"
+F08,J2,partial,uiux,junior,en,"Junior designer, 1 year, little research or design system work"
+F09,J2,partial,design,mid,en,"Graphic designer, adjacent field, no UX practice"
+F10,J2,not_suitable,backend,mid,en,Backend developer against a design role
+F11,J2,partial,uiux,mid,en,"UX researcher, strong research, little UI or Figma"
+F12,J3,suitable,uiux,senior,en,Senior designer with design system and B2B experience
+F13,J3,not_suitable,uiux,junior,en,Junior designer against a senior design-system role
+F14,J4,suitable,data,junior,en,"Junior data scientist, full match"
+F15,J4,partial,data,junior,en,"Data analyst, SQL and BI but little Python or machine learning"
+F16,J4,partial,data,junior,en,"Fresh graduate with ML projects, no SQL or pipelines"
+F17,J4,not_suitable,finance,senior,en,Accountant against a data science role
+F18,J5,suitable,ai,student,en,"CS student with NLP, LLM and RAG projects"
+F19,J5,not_suitable,frontend,student,en,Frontend student with no AI work
+F20,J5,suitable,ai,student,ar,"Arabic CV, AI student, English job"
+F21,J6,suitable,marketing,mid,en,"Digital marketer, 3 years, full match"
+F22,J6,partial,marketing,mid,en,"Social media specialist, no paid ads or SEO"
+F23,J6,not_suitable,sales,mid,en,Sales representative against a marketing role
+F24,J8,suitable,marketing,mid,ar,"Arabic CV, digital marketer, Arabic job"
+F25,J8,not_suitable,design,mid,ar,"Arabic CV, graphic designer, marketing job"
+F26,J8,partial,marketing,mid,ar,"Arabic CV, social media only, no paid ads"
+F27,J7,suitable,backend,mid,ar,"Arabic CV, Node.js backend, Arabic job"
+F28,J7,partial,backend,mid,ar,"PHP/Laravel developer, adjacent stack (Arabic job text)"
+F28,J7en,partial,backend,mid,en,"PHP/Laravel developer, adjacent stack (English job text)"
+F29,J7,not_suitable,finance,mid,ar,"Arabic CV, accountant, backend job"
+F30,J7,partial,backend,senior,ar,"Senior Python backend, strong engineer but different stack (Arabic job text)"
+F30,J7en,partial,backend,senior,en,"Senior Python backend, strong engineer but different stack (English job text)"

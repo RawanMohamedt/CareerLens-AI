@@ -1,0 +1,22 @@
+Candidate F19
+Frontend Student
+Email: candidate@example.com
+
+SUMMARY
+Computer science student who builds websites.
+
+EDUCATION
+B.Sc. in Computer Science (in progress, 3rd year), Fictional State University
+
+PROJECTS
+Portfolio site
+- Built with React and CSS
+Weather app
+- Used a public weather API with JavaScript
+
+SKILLS
+- JavaScript
+- React
+- HTML
+- CSS
+- Git

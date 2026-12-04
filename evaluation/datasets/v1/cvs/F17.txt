@@ -1,0 +1,20 @@
+Candidate F17
+Senior Accountant
+Email: candidate@example.com
+
+SUMMARY
+Accountant with 8 years in audit and bookkeeping.
+
+EDUCATION
+B.Com. in Accounting, Fictional State University, 2018
+
+EXPERIENCE
+Senior Accountant - Oakwood Trading (fictional) (Jan 2020 - Present)
+- Prepared monthly financial statements
+- Led year-end audits
+
+SKILLS
+- Excel
+- Accounting software
+- Audit
+- Tax

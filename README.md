@@ -174,6 +174,29 @@ less than half of it) blocks acceptance whatever the score.
 `evaluation_coverage` reports the share of the weights that had requirements in
 the job description, so a job with no education line is visibly scored on less.
 
+## Evaluation
+
+The `evaluation/` folder measures the system on a small **fictional** dataset (no real CVs). Details are in `evaluation/datasets/v1/`.
+
+```bash
+# live run (calls the LLM providers, so it uses the API quota); save the extractions for later replays
+python evaluation/run_evaluation.py --save-extractions --label my-run
+# replay the matching offline from saved extractions (no LLM calls)
+python evaluation/run_evaluation.py --mode replay --extractions evaluation/extractions --label replay
+# only compute metrics from an existing results file, compare with an earlier run
+python evaluation/run_evaluation.py --mode metrics --run results.json --before evaluation/reports/baseline-v0.json
+# repeat the same cases to measure stability
+python evaluation/run_evaluation.py --repeat 3
+# compare embedding models on labeled skill and responsibility pairs
+python evaluation/embedding_comparison.py
+```
+
+What it reports: extraction precision/recall/F1 against gold answers, verdict accuracy and macro F1, false accepts, how far wrong cases are, score separation (AUC), ranking agreement, stability across repeats, and a before/after comparison that lists improvements and regressions.
+
+Baseline on 24 English fictional pairs: 17 of 24 correct (71%), no false accepts, never more than one step off. The system is stricter than the labels on near matches. This is a small fictional set: it shows direction, not real-world accuracy.
+
+Embedding models (`evaluation/reports/embedding_comparison.md`): no tested model is clearly better than the current all-MiniLM-L6-v2 on both skills and responsibilities, so it stays. Thresholds are not changed from this small set.
+
 ## Project layout
 
 | File | What it holds |

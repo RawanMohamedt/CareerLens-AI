@@ -1,0 +1,28 @@
+Candidate F30
+Senior Python Engineer
+Email: candidate@example.com
+
+SUMMARY
+Backend engineer with 7 years in Python services and REST APIs.
+
+EDUCATION
+B.Sc. in Computer Science, Fictional State University, 2019
+
+EXPERIENCE
+Senior Python Engineer - Northwind Freight (fictional) (Jan 2021 - Present)
+- Built FastAPI services and REST APIs
+- Designed PostgreSQL schemas
+- Wrote automated tests with pytest
+
+Python Developer - Bluebird Pay (fictional) (Jul 2019 - Dec 2020)
+- Built Django REST APIs
+
+SKILLS
+- Python
+- FastAPI
+- Django
+- REST APIs
+- PostgreSQL
+- pytest
+- Docker
+- Git

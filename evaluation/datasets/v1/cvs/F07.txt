@@ -1,0 +1,30 @@
+Candidate F07
+Product Designer
+Email: candidate@example.com
+
+SUMMARY
+Product designer with 4 years designing web and mobile apps.
+
+EDUCATION
+B.A. in Interaction Design, Fictional Design College, 2022
+
+EXPERIENCE
+Product Designer - Clearpath Apps (fictional) (Feb 2022 - Present)
+- Designed wireframes, prototypes and high-fidelity screens in Figma
+- Ran user interviews and usability tests and wrote up findings
+- Built and maintained a design system with components and guidelines
+- Checked designs against WCAG accessibility guidance and handed specs to developers
+
+PROJECTS
+Budget app redesign
+- End-to-end case study from research to launch, in portfolio
+
+SKILLS
+- Figma
+- Wireframing
+- Prototyping
+- User research
+- Usability testing
+- Design systems
+- Accessibility
+- English (fluent)
