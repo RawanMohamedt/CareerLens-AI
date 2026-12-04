@@ -642,10 +642,7 @@ def render_match(
     st.markdown(ui.subscores_html(match), unsafe_allow_html=True)
 
     st.markdown(
-        ui.section_html(
-            "مطابقة المهارات المطلوبة",
-            "المهارات المطلوبة بالاسم في الوظيفة — محور غير محور المسؤوليات اللي تحت",
-        ),
+        ui.section_html("مطابقة المهارات المطلوبة"),
         unsafe_allow_html=True,
     )
     skill_groups = (
