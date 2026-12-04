@@ -8,6 +8,8 @@ from google import genai
 from groq import Groq
 from google.genai import types
 
+from jd_structure import parse_job_structure
+
 load_dotenv()
 
 logger = logging.getLogger(__name__)
@@ -236,7 +238,7 @@ def analyze_with_gemini(prompt):
 # 5. Main Analysis Function
 # ==========================================
 
-def analyze_job_description(job_description):
+def _analyze_with_model(job_description):
 
     if not isinstance(job_description, str) or not job_description.strip():
         raise ValueError("Job description cannot be empty.")
@@ -264,3 +266,43 @@ def analyze_job_description(job_description):
             f"Groq error: {groq_error}. "
             f"Gemini error: {gemini_error}."
         ) from gemini_error
+
+# ==========================================
+# 6. Public entry: lists come from the text, the model fills the rest
+# ==========================================
+
+LIST_KEYS = (
+    "required_skills", "preferred_skills", "responsibilities",
+    "experience_requirements", "education_requirements",
+)
+
+
+def analyze_job_description(job_description):
+    """
+    The requirement lists are read from the job text itself (jd_structure), so the
+    same text always gives the same lists. The model only supplies title, field,
+    seniority and the other descriptive fields, and fills the lists when the text
+    has no headings to read them from.
+    """
+    if not isinstance(job_description, str) or not job_description.strip():
+        raise ValueError("Job description cannot be empty.")
+
+    structured = parse_job_structure(job_description)
+    has_structure = any(structured[k] for k in ("required_skills", "responsibilities"))
+
+    try:
+        result = _analyze_with_model(job_description)
+    except Exception:
+        if not has_structure:
+            raise
+        logger.warning("Model analysis failed; using the lists read from the text only.")
+        first_line = next((l.strip() for l in job_description.splitlines() if l.strip()), "")
+        result = {"job_title": first_line[:80], "provider": "text"}
+
+    if has_structure:
+        for key in LIST_KEYS:
+            result[key] = structured[key]
+        result["lists_source"] = "text"
+    else:
+        result["lists_source"] = "model"
+    return result
